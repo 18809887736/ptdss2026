@@ -3,6 +3,8 @@
 > 依据：《000-中广核电力交易辅助决策系统项目需求规格说明书V2.1.md》（41 个业务事件 + 补充规约）
 >
 > 调研日期：2026-12-16。Star 数、协议、最近更新时间通过 GitHub API 获取，会随时间变化，引用前请复核。
+>
+> 2026-12-24 更新：底座定为 **RuoYi v3.9.3**（Spring Boot 3 分支，依据本地工程 `Cgn-Ptds`）；第 1、2、3、4、7、8 节及两张第二版图同步修订，Star 数未重新获取。
 
 ## 0. 与第一版的区别
 
@@ -22,7 +24,7 @@
    - **电价预测**有了国内起点：[ronaldowzy/price_forecast](https://github.com/ronaldowzy/price_forecast)（山东 15 分钟实时电价，含采集、训练、预测、回测、Excel 报告）。
    - **滚动撮合、报价、复盘**可参考 vnpy、exchange-core、nexa-bidkit、nexa-backtest，第一版中这部分基本只能自研。
    - **交易日历、网架热力图、多维聚合表、填报页**有更合适的组件：FullCalendar、AntV L7、AntV S2 / VTable、Univer。
-4. 技术栈定为 **业务后台 Spring Boot + 前端展示 Vue 3**（均不限版本）。后台底座不再受 Spring Boot 2.7 限制，**JeecgBoot 主线（Spring Boot 4.1 / JDK 17 / 原生 Ant Design Vue）与 ruoyi-vue-pro `master-jdk17` / `master-jdk25` 均可选**，见第 4 节。算法服务仍用 Python（FastAPI），由 Spring Boot 通过 REST 调用。
+4. 技术栈：**业务后台 Spring Boot + 前端展示 Vue 3**（调研时不限版本）。**后台底座定为 RuoYi v3.9.3**（Spring Boot 3 分支，MIT；工程为仓库内 `Cgn-Ptds`）：后端 Spring Boot 3.5.16 / JDK 17 / MyBatis，前端 Vue 3.5 + Element Plus。调研时的备选 JeecgBoot、ruoyi-vue-pro 不再采用，见第 4 节。算法服务仍用 Python（FastAPI），由 Spring Boot 通过 REST 调用。
 
 ## 2. 图解
 
@@ -34,7 +36,7 @@
 
 ![业务流程闭环图（第二版）](docs/github-research/business-loop-v2.svg)
 
-> 第二版图已加入 price_forecast、AntV L7 / S2、FullCalendar、Univer、exchange-core、Temporal、docling、RapidOCR 等组件；绿色为可复用开源，橙色为需自研（副标题为可参考的项目）。底座选型以第 4 节为准。
+> 第二版图已加入 price_forecast、AntV L7 / S2、FullCalendar、Univer、exchange-core、Temporal、docling、RapidOCR 等组件；绿色为可复用开源，橙色为需自研（副标题为可参考的项目）。底座框已于 2026-12-24 改为 RuoYi v3.9.3，详见第 4 节。
 >
 > 第一版图（`architecture.svg`、`business-loop.svg`）保留不变，供《GitHub可利用项目调研.md》引用。
 
@@ -48,11 +50,47 @@
 | 4 交易申报 | 18 省内现货申报、19 省间现货申报、20 集中竞价申报、21 滚动撮合申报、22 挂牌交易申报 | KLineChart、★exchange-core（撮合 / 盘口参考）、★nexa-bidkit（报价曲线结构参考）、Flowable / ★warm-flow、xxl-job / ★Temporal（定时申报） | 买五卖五盘口、各省申报格式、申报对接 |
 | 5 出清跟踪 | 23 中长期交易出清、24 省内现货出清、25 省间现货出清 | ECharts、vxe-table、★VTable | 出清数据口径 |
 | 6 结算复盘 | 26 对标分析、27 结算单管理、28 结算单分类汇总、29 中长期策略复盘、30 省间现货复盘、31 省内现货复盘、32 预测功率调整复盘、35 电费结算单填报、36 结算科目数据维护 | pdfplumber、Camelot、★tabula-java、★docling、PaddleOCR / ★RapidOCR、Apache POI、★Univer（事件 35）、★AntV S2（聚合维度拖拽）、★nexa-backtest、★DuckDB（聚合计算） | 结算单模板解析、偏差回收 / 考核 / 滚动盈亏计费逻辑 |
-| 平台基础 | 40 用户管理、41 角色管理 | JeecgBoot / ruoyi-vue-pro（二选一）、★RuoYi-Vue-Plus | — |
+| 平台基础 | 40 用户管理、41 角色管理 | **RuoYi v3.9.3**（已选定底座，工程 `Cgn-Ptds`：用户、角色、菜单、部门、岗位、字典、日志、定时任务、代码生成） | — |
 
-## 4. 后台底座（Spring Boot + Vue 3，不限版本）
+## 4. 后台底座（已选定：RuoYi v3.9.3）
 
-### 4.1 Java 底座分支核查（2026-12-16，读取各分支 pom.xml）
+### 4.1 选定底座：RuoYi v3.9.3（Spring Boot 3 分支）
+
+2026-12-24 确定。底座采用若依官方 [RuoYi-Vue](https://github.com/yangzongzhuan/RuoYi-Vue) v3.9.3 的 Spring Boot 3 分支（MIT），已落地为仓库内的 `Cgn-Ptds/`：包名、模块名由 `ruoyi` 改为 `com.cgn.ptds` / `cgn-ptds-*`，`LICENSE` 保留 RuoYi 版权声明。下表各项均取自 `Cgn-Ptds/` 的 `pom.xml`、`package.json`、`README.md`；Star 数未重新获取。
+
+| 项 | 实际取值 |
+|---|---|
+| 版本 | 3.9.3 |
+| JDK | 17 |
+| Spring Boot | 3.5.16 |
+| 安全与鉴权 | Spring Security + JWT（jjwt 0.13.0） |
+| ORM | MyBatis（mybatis-spring-boot-starter 3.0.5）+ PageHelper 2.1.1；不含 MyBatis-Plus |
+| 连接池 | Druid 1.2.28（`druid-spring-boot-3-starter`） |
+| 数据库与缓存 | MySQL 8.0（`mysql-connector-j`，库名 `cgn_ptds`）、Redis |
+| 定时任务 | Quartz（`cgn-ptds-quartz` 模块，前端带 Cron 表达式组件） |
+| Excel | Apache POI 6.0.0（`poi-ooxml`）+ `ExcelUtil` |
+| 接口文档 | springdoc-openapi 2.10.0 |
+| 前端 | Vue 3.5.46、Element Plus 2.14.4、Vue Router 4.6.5、Pinia 3.0.4、ECharts 6.1.0 |
+| 前端构建 | Vite 6.4.6、sass-embedded、unplugin-auto-import；JavaScript，非 TypeScript |
+
+| 模块 | 内容 | 可直接支撑 |
+|---|---|---|
+| `cgn-ptds-admin` | 启动入口 `CgnPtdsApplication`，系统、监控、通用接口（文件上传 / 下载） | 文件上传 |
+| `cgn-ptds-framework` | Security、缓存、MyBatis、数据源等框架配置 | — |
+| `cgn-ptds-system` | 用户、角色、菜单、部门、岗位、字典、参数、通知公告 | 事件 40、41 |
+| `cgn-ptds-common` | 工具类、注解、异常、统一返回、`ExcelUtil` | Excel 导入导出 |
+| `cgn-ptds-quartz` | Quartz 定时任务及管理页 | 采集与批处理的定时触发 |
+| `cgn-ptds-generator` | 代码生成（Velocity）；前端另有表单构建器 `tool/build` | 配置类页面（事件 33–39） |
+
+底座自带：操作日志、登录日志、在线用户、缓存与服务器监控、Druid 监控页、通知公告、富文本、通用上传组件、字典标签、分页与右栏工具条。
+
+底座不含、需自行补的部分：
+
+- 工作流引擎（超阈值申报审批 → Flowable / warm-flow）。
+- 在线表单、报表等低代码能力（只有代码生成器和表单构建器）。
+- 全部电力交易业务模块：`cgn-ptds-ui/src/views` 目前只有 `system`、`monitor`、`tool` 三类页面，首页只列了“市场分析 · 交易决策 · 交易申报 · 出清结算 · 复盘分析”五个规划模块。
+
+### 4.2 备选底座分支核查（2026-12-16，读取各分支 pom.xml；最终未采用）
 
 | 项目 | 分支 | Spring Boot | JDK | 最近提交 |
 |---|---|---|---|---|
@@ -65,29 +103,35 @@
 
 - JeecgBoot 前端在同仓库 `jeecgboot-vue3/`（Vue3 + Ant Design Vue），低代码能力强（在线表单、报表、大屏）。
 - ruoyi-vue-pro 三条主线每月同步发布；前端 [yudaocode/yudao-ui-admin-vben](https://github.com/yudaocode/yudao-ui-admin-vben)（939，MIT，vben5 + Ant Design Vue）或 [yudao-ui-admin-vue3](https://github.com/yudaocode/yudao-ui-admin-vue3)（4.0k，MIT，Element Plus）。
-- 两者代码无关、基础设施各成一套，只能二选一作底座。
+- 两者代码无关、基础设施各成一套，当时只能二选一作底座。2026-12-24 底座定为 RuoYi v3.9.3 后，两者仅作备选记录。
+- 若甲方坚持 Spring Boot 2.7，所选底座（Spring Boot 3.5.16）不满足，需回到上表重新决策：其中只有 ruoyi-vue-pro `master` 仍在维护（JeecgBoot `springboot2` 已停更约一年）。
 
-### 4.2 其他 Spring Boot / Vue 3 底座与组件
+### 4.3 其他 Spring Boot / Vue 3 底座与组件
 
 | 层 | 项目 | Star / 协议 | 说明 |
 |---|---|---|---|
-| Spring Boot | [dromara/RuoYi-Vue-Plus](https://github.com/dromara/RuoYi-Vue-Plus) | 2.9k MIT | 多租户，集成 Sa-Token、WarmFlow，可作第三选择 |
-| Spring Boot | [dromara/Sa-Token](https://github.com/dromara/Sa-Token) | 19.1k Apache-2.0 | 认证鉴权（JWT、单点登录） |
-| Spring Boot | [baomidou/mybatis-plus](https://github.com/baomidou/mybatis-plus) | 17.5k Apache-2.0 | ORM（需求指定） |
+| Spring Boot | [dromara/RuoYi-Vue-Plus](https://github.com/dromara/RuoYi-Vue-Plus) | 2.9k MIT | 多租户，集成 Sa-Token、WarmFlow；未采用（底座选官方 RuoYi v3.9.3） |
+| Spring Boot | [dromara/Sa-Token](https://github.com/dromara/Sa-Token) | 19.1k Apache-2.0 | 认证鉴权（JWT、单点登录）；底座已用 Spring Security + JWT，无需引入 |
+| Spring Boot | [baomidou/mybatis-plus](https://github.com/baomidou/mybatis-plus) | 17.5k Apache-2.0 | ORM；需求原文写 MyBatis-Plus，底座实际用 MyBatis + PageHelper，见第 7 节第 1 条 |
 | Spring Boot | [alibaba/nacos](https://github.com/alibaba/nacos) | 33.6k Apache-2.0 | 注册与配置中心（如采用 Spring Cloud 微服务） |
-| 前端（Vue3） | [vbenjs/vue-vben-admin](https://github.com/vbenjs/vue-vben-admin)、[soybeanjs/soybean-admin](https://github.com/soybeanjs/soybean-admin)、[pure-admin/vue-pure-admin](https://github.com/pure-admin/vue-pure-admin) | 33.9k / 15.4k / 20.8k，均 MIT | |
-| Vue 3 前端 | [yudaocode/yudao-ui-admin-vben](https://github.com/yudaocode/yudao-ui-admin-vben)、[yudaocode/yudao-ui-admin-vue3](https://github.com/yudaocode/yudao-ui-admin-vue3) | 939 / 4.0k，均 MIT | ruoyi-vue-pro 配套前端（Ant Design Vue / Element Plus） |
-| 审批流 | [flowable/flowable-engine](https://github.com/flowable/flowable-engine)、[dromara/warm-flow](https://github.com/dromara/warm-flow) | 9.7k / 648，均 Apache-2.0 | 超阈值申报审批 |
+| 前端（Vue3） | [vbenjs/vue-vben-admin](https://github.com/vbenjs/vue-vben-admin)、[soybeanjs/soybean-admin](https://github.com/soybeanjs/soybean-admin)、[pure-admin/vue-pure-admin](https://github.com/pure-admin/vue-pure-admin) | 33.9k / 15.4k / 20.8k，均 MIT | 其他 Vue 3 后台模板；底座前端已用 RuoYi-Vue3，不采用 |
+| Vue 3 前端 | [yudaocode/yudao-ui-admin-vben](https://github.com/yudaocode/yudao-ui-admin-vben)、[yudaocode/yudao-ui-admin-vue3](https://github.com/yudaocode/yudao-ui-admin-vue3) | 939 / 4.0k，均 MIT | ruoyi-vue-pro 配套前端（Ant Design Vue / Element Plus）；随 ruoyi-vue-pro 一并不采用 |
+| 前端（Vue3） | [element-plus/element-plus](https://github.com/element-plus/element-plus) | MIT（Star 未复核） | 底座 `cgn-ptds-ui` 自带 2.14.4，UI 组件库不用 Ant Design Vue |
+| 审批流 | [flowable/flowable-engine](https://github.com/flowable/flowable-engine)、[dromara/warm-flow](https://github.com/dromara/warm-flow) | 9.7k / 648，均 Apache-2.0 | 超阈值申报审批；底座不含工作流引擎，需自行集成 |
 
-### 4.3 选型建议
+### 4.4 选型结论与影响
 
-| 看重的方面 | 建议 |
+底座定为 RuoYi v3.9.3（`Cgn-Ptds`）。对后续开发的影响：
+
+| 方面 | 结论 |
 |---|---|
-| 前端原生 Ant Design Vue、配置类页面多、想用低代码提效 | JeecgBoot `main` |
-| 业务逻辑复杂（申报、复盘计费）、BPM 规范、MIT 协议 | ruoyi-vue-pro `master-jdk17` + yudao-ui-admin-vben |
-| 前端组件库偏好 Element Plus | ruoyi-vue-pro + yudao-ui-admin-vue3 |
-
-若甲方坚持 Spring Boot 2.7，则只有 ruoyi-vue-pro `master` 仍在维护（JeecgBoot `springboot2` 已停更约一年）。
+| 版本 | Spring Boot 3.5.16 / JDK 17，不在 2.7 停更线上；与需求原文的差异见第 7 节第 1 条 |
+| 协议 | MIT，可闭源二开；分发时保留 `LICENSE` 中的版权与许可声明 |
+| 用户与权限（事件 40、41） | 底座自带，直接沿用 |
+| 配置类页面（事件 33–39） | 用底座代码生成器和表单构建器出第一版，再补业务校验；没有在线表单、报表 |
+| 定时任务 | 底座自带 Quartz 与管理页，单体定时任务可直接用；跨服务（算法、采集）的可靠编排仍按 5.2 选型 |
+| 超阈值申报审批 | 底座不含工作流引擎，需集成 Flowable / warm-flow |
+| 未采用 | JeecgBoot（低代码：在线表单、报表、大屏）、ruoyi-vue-pro（BPM 规范、MIT）、RuoYi-Vue-Plus（多租户、WarmFlow） |
 
 ## 5. 可利用项目清单
 
@@ -250,17 +294,21 @@ Vue 3 接入：ECharts 用 vue-echarts，S2 用 `@antv/s2-vue`，VTable 用 `@vi
 
 ## 7. 风险与注意事项
 
-1. **版本**：放开版本后可用 Spring Boot 3.5 / 4.1 等受支持版本，但需与甲方确认是否修改需求中的“Spring Boot 2.7.x”约束；坚持 2.7 则存在上游不再修复漏洞的问题。
-2. **协议**：GPL / AGPL / LGPL / MPL 及 NOASSERTION 项目在交付客户前需逐个确认；MPL-2.0 修改文件需开源该文件，LGPL 需动态链接。
-3. **模型权重**：marker / surya 等模型权重另有商用限制。
-4. **数据采集合规**：爬取交易中心与公众号数据须遵守平台规定；涉及 UKey 登录的，建议走官方接口，不使用第三方自动登录工具。
-5. **地图合规**：网架地图使用带审图号的合规底图。
-6. **领域项目成熟度**：电力领域项目普遍 Star 少、以欧美规则为主，只宜参考架构与数据结构，业务规则需按各省细则自研。
+1. **版本与技术栈**：底座实际为 Spring Boot 3.5.16 / JDK 17 / MyBatis，前端为 JavaScript + Element Plus；需求原文写的是 Spring Boot 2.7 + MyBatis-Plus + TypeScript + Ant Design Vue（`docs/中广核电力交易辅助决策系统-开发文档.md` 判断为套用其他子项目的模板文字，并约定以实际工程为准）。交付前需与甲方书面确认，避免验收时按原文比对。
+2. **底座遗留的上游默认配置**（2026-12-24 核对 `Cgn-Ptds`）：`token.secret` 仍是 RuoYi 上游默认值；Druid 监控页登录名仍是 `ruoyi`；`application-druid.yml` 中数据库密码为明文；上传路径是 Windows 路径 `D:/cgn-ptds/uploadPath`；初始化数据含若依演示菜单、公告、演示账号 `ry` 和 3 条指向 `ryTask.*` 的示例定时任务（`sql/cgn_ptds_clean_demo_data.sql` 可清理）；工程无测试、无前端锁文件、无 CI。上线前须逐项处理。
+3. **上游同步**：上游 `v3.9.3` 标签的 `pom.xml` 已是 Spring Boot 4.1.2（2026-12-24 读取 GitHub 仓库 `yangzongzhuan/RuoYi-Vue`），与本地 3.5.16 不同；合并上游改动时对准 Spring Boot 3 分支，并按本地改名（`ruoyi` → `cgn-ptds`）做映射，不能直接覆盖。
+4. **协议**：GPL / AGPL / LGPL / MPL 及 NOASSERTION 项目在交付客户前需逐个确认；MPL-2.0 修改文件需开源该文件，LGPL 需动态链接。
+5. **模型权重**：marker / surya 等模型权重另有商用限制。
+6. **数据采集合规**：爬取交易中心与公众号数据须遵守平台规定；涉及 UKey 登录的，建议走官方接口，不使用第三方自动登录工具。
+7. **地图合规**：网架地图使用带审图号的合规底图。
+8. **领域项目成熟度**：电力领域项目普遍 Star 少、以欧美规则为主，只宜参考架构与数据结构，业务规则需按各省细则自研。
 
 ## 8. 后续待办
 
 - [ ] 克隆 price_forecast，用山东样例跑通训练、预测、回测，评估可复用程度
-- [ ] 与甲方确认 Spring Boot 版本约束能否放开，据此在 JeecgBoot `main` 与 ruoyi-vue-pro `master-jdk17` 间定底座
+- [x] 底座定为 RuoYi v3.9.3（2026-12-24，`Cgn-Ptds`：Spring Boot 3.5.16 / JDK 17 / Vue 3.5 + Element Plus）
+- [ ] 与甲方书面确认技术栈以实际工程为准（需求原文为 Spring Boot 2.7 + MyBatis-Plus + TypeScript + Ant Design Vue）
+- [ ] 交付前处理底座遗留的上游默认配置（`token.secret`、Druid 监控页账号、数据库明文密码、Windows 上传路径、演示数据），见第 7 节第 2 条
 - [ ] 评估 AntV S2 / VTable 对“聚合维度自由拖动”复盘表的支持程度
 - [ ] 评估 exchange-core 用于滚动撮合模拟与买五卖五盘口的可行性
 - [x] 更新架构图与业务闭环图为第二版（`docs/github-research/architecture-v2.svg`、`business-loop-v2.svg`），第一版图保留
