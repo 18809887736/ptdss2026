@@ -15,6 +15,7 @@ const useUserStore = defineStore(
       id: '',
       name: '',
       nickName: '',
+      roleName: '',
       avatar: '',
       roles: [],
       permissions: []
@@ -54,7 +55,9 @@ const useUserStore = defineStore(
             }
             this.id = user.userId
             this.name = user.userName
-            this.nickName = user.nickName
+            // 昵称为空时退回登录账号：首页欢迎语、锁屏、导航栏都用这个值，不留空白
+            this.nickName = user.nickName || user.userName
+            this.roleName = user.roles && user.roles.length > 0 ? user.roles[0].roleName : ''
             this.avatar = avatar
             cache.session.set('pwrChrtype', res.pwdChrtype)
             /* 初始密码提示 */

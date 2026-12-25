@@ -33,7 +33,9 @@
       <el-dropdown @command="handleCommand" class="avatar-container right-menu-item hover-effect" trigger="hover">
         <div class="avatar-wrapper">
           <img :src="userStore.avatar" class="user-avatar" />
-          <span class="user-nickname"> {{ userStore.nickName }} </span>
+          <span class="user-nickname"> {{ displayName }} </span>
+          <!-- 角色名做成标签，和昵称区分开；角色名和昵称一样时只留一个，不然看起来像重复显示 -->
+          <span class="user-role" v-if="showRoleName">{{ userStore.roleName }}</span>
         </div>
         <template #dropdown>
           <el-dropdown-menu>
@@ -78,6 +80,11 @@ const appStore = useAppStore()
 const userStore = useUserStore()
 const lockStore = useLockStore()
 const settingsStore = useSettingsStore()
+
+/** 右上角显示的名字：有昵称用昵称，没有就退回登录账号，不留空白 */
+const displayName = computed(() => userStore.nickName || userStore.name)
+/** 角色名和显示的名字相同时不再重复显示 */
+const showRoleName = computed(() => !!userStore.roleName && userStore.roleName !== displayName.value)
 
 function toggleSideBar() {
   appStore.toggleSideBar()
@@ -280,6 +287,19 @@ async function toggleTheme(event) {
           bottom: 10px;
           font-size: 14px;
           font-weight: bold;
+        }
+
+        .user-role {
+          position: relative;
+          bottom: 10px;
+          margin-left: 8px;
+          padding: 1px 8px;
+          font-size: 12px;
+          line-height: 18px;
+          color: var(--el-text-color-secondary);
+          background: var(--el-fill-color-light);
+          border: 1px solid var(--el-border-color-lighter);
+          border-radius: 10px;
         }
 
         i {

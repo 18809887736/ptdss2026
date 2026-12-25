@@ -6,9 +6,11 @@ spring:
         druid:
             # 主库数据源
             master:
-                url: jdbc:mysql://localhost:3306/cgn_ptds?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
-                username: root
-                password: syth7777
+                # 地址/端口/库名/账号可由环境变量覆盖，默认本机开发配置
+                url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:cgn_ptds}?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
+                username: ${DB_USERNAME:root}
+                # 数据库密码由环境变量 DB_PASSWORD 注入，未配置时启动直接失败
+                password: ${DB_PASSWORD}
             # 从库数据源
             slave:
                 # 从数据源开关/默认关闭
@@ -46,9 +48,9 @@ spring:
                 # 设置白名单，不填则允许所有访问
                 allow:
                 url-pattern: /druid/*
-                # 控制台管理用户名和密码
-                login-username: ruoyi
-                login-password: 123456
+                # 控制台管理用户名和密码：密码由环境变量 DRUID_LOGIN_PASSWORD 注入，未配置时启动直接失败
+                login-username: ${DRUID_LOGIN_USERNAME:root}
+                login-password: ${DRUID_LOGIN_PASSWORD}
             filter:
                 stat:
                     enabled: true

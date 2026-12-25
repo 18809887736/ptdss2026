@@ -53,6 +53,11 @@
             <groupId>com.cgn.ptds</groupId>
             <artifactId>cgn-ptds-generator</artifactId>
         </dependency>
+        <!-- 业务模块-->
+        <dependency>
+            <groupId>com.cgn.ptds</groupId>
+            <artifactId>cgn-ptds-trade</artifactId>
+        </dependency>
 
     </dependencies>
 

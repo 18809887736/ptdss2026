@@ -1,5 +1,5 @@
 <template>
-  <div class="sidebar-logo-container" :class="{ 'collapse': collapse }">
+  <div class="sidebar-logo-container" :class="{ 'collapse': collapse, 'top-mode': settingsStore.navType == 3 }">
     <transition name="sidebarLogoFade">
       <router-link v-if="collapse" key="collapse" class="sidebar-logo-link" to="/">
         <img v-if="logo" :src="logo" class="sidebar-logo" />
@@ -96,6 +96,19 @@ const getLogoTextColor = computed(() => {
   &.collapse {
     .sidebar-logo {
       margin-right: 0px;
+    }
+  }
+
+  // 纯顶部导航：logo 按原比例显示，系统名加大一号
+  &.top-mode {
+    padding: 0 20px;
+
+    .sidebar-logo {
+      width: auto;
+    }
+
+    .sidebar-title {
+      font-size: 16px;
     }
   }
 }

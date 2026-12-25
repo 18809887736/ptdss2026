@@ -41,6 +41,17 @@
             <artifactId>pagehelper-spring-boot-starter</artifactId>
         </dependency>
 
+        <!-- MyBatis-Plus：业务模块的持久层。SqlSessionFactory 由这个 starter 自动配置，配置项在 application.yml 的 mybatis-plus 节 -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+        </dependency>
+        <!-- 分页插件要用的 SQL 解析模块。直接引 4.9 这一层，让它比 PageHelper 自带的 jsqlparser 4.7 优先，整个工程只用一个版本 -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-jsqlparser-4.9</artifactId>
+        </dependency>
+
         <!-- 自定义验证注解 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

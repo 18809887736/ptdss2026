@@ -1,0 +1,15 @@
+# 仓库根目录的忽略规则。Cgn-Ptds/ 下那份只管得到它自己里面的文件，管不到这里的 .idea
+
+# IDE 设置是本地文件，不入库
+.idea/
+*.iml
+
+# 操作系统生成的文件
+Thumbs.db
+.DS_Store
+
+# 本地环境配置（含密钥/密码，不入库）
+application-local.yml
+application-*.local.yml
+.env
+.env.*

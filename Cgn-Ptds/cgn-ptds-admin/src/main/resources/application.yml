@@ -53,6 +53,10 @@ spring:
     basename: i18n/messages
   profiles:
     active: druid
+  autoconfigure:
+    # 持久层用 MyBatis-Plus 的自动配置，关掉 mybatis-spring-boot-starter 自带的那一份（它是随 PageHelper 进来的），免得两边都去创建 SqlSessionFactory
+    # PageHelper 的自动配置要排在 MyBatis-Plus 之后才注册得上分页插件，现在靠的是自动配置按类名排序；PageHelperGuard 会在启动时检查，没注册上就直接不起
+    exclude: org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration
   # 文件上传
   servlet:
     multipart:
@@ -74,8 +78,8 @@ spring:
       port: 6379
       # 数据库索引
       database: 0
-      # 密码
-      password:
+      # 密码：由环境变量 REDIS_PASSWORD 注入，默认空（本机 Redis 无密码时不用配）
+      password: ${REDIS_PASSWORD:}
       # 连接超时时间
       timeout: 10s
       lettuce:
@@ -93,19 +97,22 @@ spring:
 token:
   # 令牌自定义标识
   header: Authorization
-  # 令牌密钥
-  secret: abcdefghijklmnopqrstuvwxyz
-  # 令牌有效期（默认30分钟）
-  expireTime: 30
+  # 令牌密钥：不写明文，由环境变量 TOKEN_SECRET 注入；未配置时启动直接失败（HS512 建议 64 字节以上随机串）
+  secret: ${TOKEN_SECRET}
+  # 令牌有效期（分钟）：默认 30，需要调整时用环境变量 TOKEN_EXPIRE_TIME 覆盖
+  expireTime: ${TOKEN_EXPIRE_TIME:30}
 
-# MyBatis配置
-mybatis:
-  # 搜索指定包别名
+# MyBatis-Plus配置（SqlSessionFactory 由 mybatis-plus-spring-boot3-starter 自动创建；系统管理模块的 XML 映射文件照常可用）
+mybatis-plus:
+  # 搜索指定包别名，XML 里的 resultType / parameterType 可以直接写类名
   typeAliasesPackage: com.cgn.ptds.**.domain
   # 配置mapper的扫描，找到所有的mapper.xml映射文件
   mapperLocations: classpath*:mapper/**/*Mapper.xml
   # 加载全局的配置文件
   configLocation: classpath:mybatis/mybatis-config.xml
+  global-config:
+    # 不打印 MyBatis-Plus 启动时的字符画
+    banner: false
 
 # PageHelper分页插件
 pagehelper:

@@ -18,6 +18,7 @@
         <java.version>17</java.version>
         <spring-boot.version>3.5.16</spring-boot.version>
         <mybatis-spring-boot.version>3.0.5</mybatis-spring-boot.version>
+        <mybatis-plus.version>3.5.15</mybatis-plus.version>
         <druid.version>1.2.28</druid.version>
         <yauaa.version>8.3.0</yauaa.version>
         <kaptcha.version>2.3.3</kaptcha.version>
@@ -69,6 +70,20 @@
                 <groupId>org.mybatis.spring.boot</groupId>
                 <artifactId>mybatis-spring-boot-starter</artifactId>
                 <version>${mybatis-spring-boot.version}</version>
+            </dependency>
+
+            <!-- MyBatis-Plus：业务模块的持久层，starter 负责 SqlSessionFactory 的自动配置 -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+
+            <!-- MyBatis-Plus 分页插件依赖的 SQL 解析模块 -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-jsqlparser-4.9</artifactId>
+                <version>${mybatis-plus.version}</version>
             </dependency>
 
             <!-- 获取系统信息 -->
@@ -176,6 +191,13 @@
                 <version>${cgn-ptds.version}</version>
             </dependency>
 
+            <!-- 交易业务模块-->
+            <dependency>
+                <groupId>com.cgn.ptds</groupId>
+                <artifactId>cgn-ptds-trade</artifactId>
+                <version>${cgn-ptds.version}</version>
+            </dependency>
+
         </dependencies>
     </dependencyManagement>
 
@@ -186,6 +208,8 @@
         <module>cgn-ptds-quartz</module>
         <module>cgn-ptds-generator</module>
         <module>cgn-ptds-common</module>
+        <!-- 【修改】原 cgn-ptds-business，统一命名为 trade，与开发文档一致 -->
+        <module>cgn-ptds-trade</module>
     </modules>
     <packaging>pom</packaging>
 
