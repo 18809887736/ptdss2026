@@ -21,3 +21,6 @@
 
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
+
+# Windows 的“来自网络”标记文件（Zone.Identifier），不属于仓库内容
+*Zone.Identifier
