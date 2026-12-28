@@ -1,0 +1,25 @@
+# 构建叠加层：只在开发机构建镜像时与 compose.yml 一起使用。
+#   docker compose -f compose.yml -f compose.build.yml build
+# 实验机上不需要这个文件：镜像由 deploy.sh 构建后传过去。
+# 两个 Dockerfile 的构建上下文都是仓库根目录 Cgn-Ptds/。
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: deploy/backend.Dockerfile
+      args:
+        MAVEN_IMAGE: ${MAVEN_IMAGE:-maven:3.9-eclipse-temurin-17}
+        JRE_IMAGE: ${JRE_IMAGE:-eclipse-temurin:17-jre}
+        MAVEN_MIRROR_URL: ${MAVEN_MIRROR_URL:-https://maven.aliyun.com/repository/public}
+        UBUNTU_MIRROR: ${UBUNTU_MIRROR:-mirrors.aliyun.com}
+    image: ${BACKEND_IMAGE:-cgn-ptds/backend:latest}
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/frontend.Dockerfile
+      args:
+        NODE_IMAGE: ${NODE_IMAGE:-node:22-alpine}
+        NGINX_IMAGE: ${NGINX_IMAGE:-nginx:stable-alpine}
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmmirror.com}
+    image: ${WEB_IMAGE:-cgn-ptds/web:latest}

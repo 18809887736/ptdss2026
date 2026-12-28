@@ -1,0 +1,13 @@
+# frontend.Dockerfile 专用的忽略规则：前端构建只需要 cgn-ptds-ui 和 Nginx 模板
+cgn-ptds-admin
+cgn-ptds-common
+cgn-ptds-framework
+cgn-ptds-generator
+cgn-ptds-quartz
+cgn-ptds-system
+sql
+bin
+cgn-ptds-ui/node_modules
+cgn-ptds-ui/dist
+deploy/data
+deploy/.env

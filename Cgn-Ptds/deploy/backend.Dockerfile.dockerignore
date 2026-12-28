@@ -1,0 +1,5 @@
+# backend.Dockerfile 专用的忽略规则：后端构建只需要 Maven 模块，不需要前端
+cgn-ptds-ui
+**/target
+deploy/data
+deploy/.env
