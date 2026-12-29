@@ -37,6 +37,9 @@ public class SecurityConfig
             .authorizeHttpRequests(requests -> requests
                 // 出错时容器会转发到 /error，放行它才能拿到真实的错误信息
                 .requestMatchers("/error").permitAll()
+                // POST 是发送短信的接口本身；GET 是内置演示页（浏览器地址栏只能发 GET，
+                // 直接打开时能看到可点击的演示，GET 本身不触发任何业务逻辑）
+                .requestMatchers(HttpMethod.GET, "/sms/sendCode").permitAll()
                 .requestMatchers(HttpMethod.POST, "/sms/sendCode").permitAll()
                 .anyRequest().authenticated())
             // 管理令牌过滤器不注册为 Bean，只挂在安全过滤链里，避免每个请求执行两遍

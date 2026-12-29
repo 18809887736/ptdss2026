@@ -28,11 +28,85 @@ import com.cgn.ptds.sms.service.ISmsService;
 @RequestMapping("/sms")
 public class SmsController
 {
+    /**
+     * GET /sms/sendCode 返回的演示页。自包含单文件，与接口同源，页面里的 fetch 不依赖 CORS 配置
+     */
+    private static final String DEMO_PAGE = """
+            <!doctype html>
+            <html lang="zh">
+            <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width,initial-scale=1">
+            <title>短信发送接口演示</title>
+            <style>
+              body { font-family:system-ui,'Microsoft YaHei',sans-serif; background:#f5f6f8; color:#24292f; margin:0; padding:36px; }
+              h1 { font-size:21px; margin:0 0 4px; }
+              .sub { color:#6a737d; font-size:14px; margin-bottom:24px; }
+              .card { background:#fff; border:1px solid #d8dee4; border-radius:8px; padding:16px 20px; margin:14px 0; max-width:760px; }
+              .label { color:#0969da; font-size:14px; margin-bottom:8px; }
+              pre { font-family:Consolas,monospace; font-size:16px; white-space:pre-wrap; margin:0; }
+              .muted { color:#8b949e; }
+              input { font-size:15px; padding:6px 10px; width:180px; border:1px solid #d8dee4; border-radius:6px; }
+              button { font-size:15px; padding:6px 18px; margin-left:8px; border:0; border-radius:6px; background:#0969da; color:#fff; cursor:pointer; }
+              small { color:#8b949e; font-size:12px; }
+            </style>
+            </head>
+            <body>
+            <h1>POST /sms/sendCode 浏览器演示</h1>
+            <div class="sub">本页面由短信服务自身返回。页面里的 JavaScript 用 fetch 发出真正的 POST 请求，返回结果原样显示。</div>
+
+            <div class="card">
+              <div class="label">页面打开时已自动发出的真实请求：手机号 0000000000（格式不合法）</div>
+              <pre id="auto" class="muted">请求中…</pre>
+            </div>
+
+            <div class="card">
+              <div class="label">换成别的号码再试（格式合法时返回「短信服务未启用」，因为还没配置腾讯云密钥）</div>
+              <input id="phone" value="13800138000" maxlength="11">
+              <button onclick="call(document.getElementById('phone').value.trim(), document.getElementById('out'))">发送</button>
+              <pre id="out" class="muted">还没发送</pre>
+            </div>
+
+            <p><small>GET 打开本页面不会发送短信；发送接口只接受 POST，且有每手机号 60 秒、每 IP 每分钟 10 次的限制。</small></p>
+
+            <script>
+            async function call(phone, el) {
+              el.textContent = '请求中…';
+              try {
+                const r = await fetch('/sms/sendCode', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ phonenumber: phone })
+                });
+                const j = await r.json();
+                el.textContent = 'HTTP ' + r.status + '   ' + JSON.stringify(j);
+              } catch (e) {
+                el.textContent = '请求失败：' + e;
+              }
+            }
+            call('0000000000', document.getElementById('auto'));
+            </script>
+            </body>
+            </html>
+            """;
+
     private final ISmsService smsService;
 
     public SmsController(ISmsService smsService)
     {
         this.smsService = smsService;
+    }
+
+    /**
+     * 内置演示页。浏览器地址栏只能发 GET，直接打开 /sms/sendCode 时返回这个自包含页面：
+     * 页面加载后自动发出一次真实请求（格式不合法的手机号，不会产生任何副作用），
+     * 页面里的 JavaScript 再用 fetch 发出真正的 POST 并显示返回结果。
+     * GET 本身不会发送短信，发送仍只接受 POST。
+     */
+    @GetMapping(value = "/sendCode", produces = "text/html;charset=UTF-8")
+    public String sendCodeDemoPage()
+    {
+        return DEMO_PAGE;
     }
 
     /**

@@ -119,3 +119,4 @@
 | 服务起不来，日志里有 Redis 连接错误 | Redis 没起来，或密码不一致 | 用 `./deploy.sh ps` 看 redis 是否 healthy，用 `./deploy.sh logs sms` 看原因 |
 | `docker compose up` 提示 `network cgn-ptds-sms was found but has incorrect label` | 已有同名网络，但不是由本 compose 创建的 | 执行 `docker network rm cgn-ptds-sms` 后重试 |
 | `deploy.sh verify` 只打印一行提示 | `SMS_BIND` 不是 `0.0.0.0`，服务没有对外发布 | 在能访问该地址的机器上检查 |
+| 浏览器打开 `http://<机>:8081/sms/sendCode` 显示一个演示页面 | 这是内置演示页（GET 返回页面，发送仍只接受 POST），属正常现象 | 在页面上点「发送」或用 curl 以 POST 调用 |

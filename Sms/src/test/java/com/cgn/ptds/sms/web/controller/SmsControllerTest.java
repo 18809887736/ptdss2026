@@ -1,6 +1,7 @@
 package com.cgn.ptds.sms.web.controller;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.CoreMatchers.containsString;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.never;
@@ -8,6 +9,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -67,6 +69,21 @@ class SmsControllerTest
                 .andExpect(jsonPath("$.msg").value("操作成功"));
 
         verify(smsService).sendCode(PHONE);
+    }
+
+    /**
+     * 浏览器地址栏直接打开发送接口（GET）：返回内置演示页，不触发任何业务逻辑。
+     * 页面与接口同源，演示页里的 fetch 不依赖 CORS 配置
+     */
+    @Test
+    void sendCode_getReturnsDemoPageWithoutCallingService() throws Exception
+    {
+        mockMvc.perform(get(SEND_CODE_URL))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.TEXT_HTML))
+                .andExpect(content().string(containsString("POST /sms/sendCode 浏览器演示")));
+
+        verify(smsService, never()).sendCode(any());
     }
 
     /**
