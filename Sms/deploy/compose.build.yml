@@ -1,0 +1,14 @@
+# 构建叠加层：只在开发机构建镜像时与 compose.yml 一起使用。
+#   docker compose -f compose.yml -f compose.build.yml build
+# 目标机上不需要这个文件：镜像由 deploy.sh 构建后传过去。
+# Dockerfile 的构建上下文是上一级目录 Sms/。
+services:
+  sms:
+    build:
+      context: ..
+      dockerfile: deploy/sms.Dockerfile
+      args:
+        MAVEN_IMAGE: ${MAVEN_IMAGE:-maven:3.9-eclipse-temurin-17}
+        JRE_IMAGE: ${JRE_IMAGE:-eclipse-temurin:17-jre}
+        MAVEN_MIRROR_URL: ${MAVEN_MIRROR_URL:-https://maven.aliyun.com/repository/public}
+    image: ${SMS_IMAGE:-cgn-ptds/sms:latest}

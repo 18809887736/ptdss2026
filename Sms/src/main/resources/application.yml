@@ -1,0 +1,63 @@
+server:
+  # 服务端口。容器里固定用 8080，对外端口由 compose 映射
+  port: 8080
+  shutdown: graceful
+
+spring:
+  application:
+    name: cgn-ptds-sms
+  lifecycle:
+    # 停止服务时最多等 20 秒，让正在处理的短信请求结束（腾讯云接口的连接超时是 60 秒，超时后会直接中断）
+    timeout-per-shutdown-phase: 20s
+  data:
+    redis:
+      # 地址
+      host: ${REDIS_HOST:localhost}
+      # 端口
+      port: ${REDIS_PORT:6379}
+      # 数据库索引
+      database: ${REDIS_DATABASE:0}
+      # 密码
+      password: ${REDIS_PASSWORD:}
+      # 连接超时时间
+      timeout: ${REDIS_TIMEOUT:10s}
+      lettuce:
+        pool:
+          # 连接池中的最小空闲连接
+          min-idle: 0
+          # 连接池中的最大空闲连接
+          max-idle: 8
+          # 连接池的最大数据库连接数
+          max-active: 8
+
+# 短信服务配置（腾讯云短信）
+# 密钥一律通过环境变量注入，不要写进仓库；本地运行时在启动配置里加同名环境变量，
+# Docker 部署时由 deploy/compose.yml 从 .env 透传。
+sms:
+  # 管理令牌。请求头 Authorization: Bearer <令牌> 与它一致时才能访问需要授权的接口（查询套餐余量）
+  admin-token: ${SMS_ADMIN_TOKEN:}
+  # 是否信任反向代理传来的 X-Forwarded-For、X-Real-IP。本服务直接对外时保持 false，放在 Nginx 等代理后面时改为 true，
+  # 否则限流会把所有请求都算成代理服务器的 IP
+  trust-proxy-headers: ${SMS_TRUST_PROXY_HEADERS:false}
+  # 是否启用短信功能，配置好下面的密钥后再改为 true
+  enabled: ${SMS_ENABLED:false}
+  tencent:
+    # 短信应用 SDK AppID
+    sdk-app-id: ${SMS_SDK_APP_ID:}
+    # 短信应用 AppKey，发送短信用
+    app-key: ${SMS_APP_KEY:}
+    # 验证码短信模板 ID，模板只需一个参数（验证码）
+    template-id: ${SMS_TEMPLATE_ID:}
+    # 短信签名内容
+    sign-name: ${SMS_SIGN_NAME:}
+    # 查询套餐余量用的接口密钥（CAM 的 SecretId / SecretKey），与发送短信用的 AppKey 不是同一组
+    secret-id: ${SMS_SECRET_ID:}
+    secret-key: ${SMS_SECRET_KEY:}
+  # 验证码有效期（分钟）。原系统是发送 2 小时后清理，这里保持一致
+  code-expire-minutes: 120
+  # 同一手机号两次发送验证码的最短间隔（秒），0 表示不限制
+  send-interval-seconds: 60
+  # 验证码位数
+  code-length: 6
+  # 同一验证码允许输错的最多次数，达到后验证码作废，0 表示不限制
+  max-error-count: 5

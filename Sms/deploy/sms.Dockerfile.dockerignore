@@ -1,0 +1,4 @@
+# sms.Dockerfile 专用的忽略规则：构建只需要源码，不需要本地产物和部署时的数据、密钥
+**/target
+deploy/.env
+deploy/data

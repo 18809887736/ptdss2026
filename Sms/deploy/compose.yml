@@ -1,0 +1,75 @@
+# Cgn-Ptds 短信服务的运行定义：在实验机（或任何装有 Docker Compose 的机器）上启动。
+# 构建在开发机上完成，见 compose.build.yml。本服务只用 Redis，不依赖 MySQL。
+# 用法：cp .env.example .env（填好密码和令牌）→ docker compose up -d
+name: cgn-ptds-sms
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "20m"
+    max-file: "5"
+
+services:
+  redis:
+    image: redis:${REDIS_VERSION:-7-alpine}
+    container_name: cgn-ptds-sms-redis
+    restart: unless-stopped
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_PASSWORD\" --appendonly yes"]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?请在 .env 中设置 REDIS_PASSWORD}
+    volumes:
+      - ${DATA_DIR:-./data}/redis:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" --no-auth-warning ping | grep -q PONG"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    mem_limit: ${REDIS_MEM_LIMIT:-128m}
+    networks: [ptdss-sms]
+    logging: *default-logging
+
+  sms:
+    image: ${SMS_IMAGE:-cgn-ptds/sms:latest}
+    container_name: cgn-ptds-sms
+    restart: unless-stopped
+    depends_on:
+      redis:
+        condition: service_healthy
+    # 应用停止时最多等 20 秒让正在处理的请求结束，Docker 的宽限期要比它长
+    stop_grace_period: 25s
+    environment:
+      TZ: Asia/Shanghai
+      JAVA_OPTS: ${SMS_JAVA_OPTS:--Xms128m -Xmx256m -XX:MaxMetaspaceSize=128m}
+      # 以下变量按 application.yml 里的占位符注入，不需要改动代码里的配置文件
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      REDIS_TIMEOUT: 10s
+      # 管理令牌：查询套餐余量等需要授权的接口用它
+      SMS_ADMIN_TOKEN: ${SMS_ADMIN_TOKEN:?请在 .env 中设置 SMS_ADMIN_TOKEN}
+      # 腾讯云短信参数。SMS_ENABLED 为 false 时短信功能关闭，发送接口只返回"短信服务未启用"
+      SMS_ENABLED: ${SMS_ENABLED:-false}
+      SMS_SDK_APP_ID: ${SMS_SDK_APP_ID:-}
+      SMS_APP_KEY: ${SMS_APP_KEY:-}
+      SMS_TEMPLATE_ID: ${SMS_TEMPLATE_ID:-}
+      SMS_SIGN_NAME: ${SMS_SIGN_NAME:-}
+      SMS_SECRET_ID: ${SMS_SECRET_ID:-}
+      SMS_SECRET_KEY: ${SMS_SECRET_KEY:-}
+      # 本服务前面有 Nginx 等反向代理时设为 true，限流才能拿到真实的来源 IP
+      SMS_TRUST_PROXY_HEADERS: ${SMS_TRUST_PROXY_HEADERS:-false}
+    ports:
+      - "${SMS_BIND:-0.0.0.0}:${SMS_PORT:-8081}:8080"
+    # 项目没有引入 actuator，用端口探测代替健康检查接口
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/8080'"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    mem_limit: ${SMS_MEM_LIMIT:-512m}
+    networks: [ptdss-sms]
+    logging: *default-logging
+
+networks:
+  ptdss-sms:
+    name: cgn-ptds-sms

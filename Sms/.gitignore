@@ -1,0 +1,13 @@
+# 编译产物
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# 本地日志
+*.log
