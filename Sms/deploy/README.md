@@ -88,6 +88,7 @@
 | `SMS_SDK_APP_ID`、`SMS_APP_KEY`、`SMS_TEMPLATE_ID`、`SMS_SIGN_NAME` | 腾讯云短信应用参数，含义见上一级目录的 README.md |
 | `SMS_SECRET_ID`、`SMS_SECRET_KEY` | 查询套餐余量用的接口密钥 |
 | `SMS_TRUST_PROXY_HEADERS` | 默认 `false`。服务前面有 Nginx 等反向代理时设为 `true` |
+| `SMS_CORS_ALLOWED_ORIGINS` | 允许浏览器跨源（CORS）直接调用接口的来源列表，逗号分隔，如 `http://127.0.0.1:8088`。留空不启用；填 `*` 表示允许任意来源。需要管理令牌的接口仍要令牌 |
 | `SMS_PORT` | 对外端口，默认 8081 |
 | `SMS_BIND` | 对外发布的网卡。默认 `0.0.0.0`，办公网和 Tailscale 都能访问；填 Tailscale 地址则只经 Tailscale 访问；只给本机的其他程序调用时填 `127.0.0.1` |
 | `DATA_DIR` | 数据目录，相对 `.env` 所在的目录 |

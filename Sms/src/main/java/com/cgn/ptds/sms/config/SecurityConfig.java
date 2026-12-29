@@ -3,6 +3,7 @@ package com.cgn.ptds.sms.config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
@@ -23,6 +24,12 @@ public class SecurityConfig
     public SecurityFilterChain securityFilterChain(HttpSecurity http, SmsProperties smsProperties,
             JsonAuthenticationEntryPoint authenticationEntryPoint) throws Exception
     {
+        // 配置了 sms.cors.allowed-origins 才接入跨域支持（规则见 CorsConfig）。
+        // 不配置时不接入，连预检请求都保持原来的行为：落到下面的鉴权链上按未认证处理
+        if (smsProperties.getCors().isConfigured())
+        {
+            http.cors(Customizer.withDefaults());
+        }
         return http
             // 用令牌认证，不用会话和表单
             .csrf(csrf -> csrf.disable())

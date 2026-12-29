@@ -44,6 +44,8 @@ class SmsPropertiesBindingTest
         assertThat(properties.getSendIntervalSeconds()).isEqualTo(60);
         assertThat(properties.getCodeLength()).isEqualTo(6);
         assertThat(properties.getMaxErrorCount()).isEqualTo(5);
+        assertThat(properties.getCors().getAllowedOrigins()).isEmpty();
+        assertThat(properties.getCors().isConfigured()).isFalse();
     }
 
     /**
@@ -55,11 +57,15 @@ class SmsPropertiesBindingTest
         SmsProperties properties = bindApplicationYml(Map.of("SMS_ADMIN_TOKEN", "unit-test-admin-token",
                 "SMS_TRUST_PROXY_HEADERS", "true", "SMS_ENABLED", "true", "SMS_SDK_APP_ID", "1400000000",
                 "SMS_APP_KEY", "unit-test-app-key", "SMS_TEMPLATE_ID", "123456", "SMS_SIGN_NAME", "单元测试签名",
-                "SMS_SECRET_ID", "AKIDunittest", "SMS_SECRET_KEY", "unit-test-secret-key"));
+                "SMS_SECRET_ID", "AKIDunittest", "SMS_SECRET_KEY", "unit-test-secret-key",
+                "SMS_CORS_ALLOWED_ORIGINS", "http://127.0.0.1:8088,http://127.0.0.1:8099"));
 
         assertThat(properties.getAdminToken()).isEqualTo("unit-test-admin-token");
         assertThat(properties.isTrustProxyHeaders()).isTrue();
         assertThat(properties.isEnabled()).isTrue();
+        assertThat(properties.getCors().getAllowedOrigins())
+                .containsExactly("http://127.0.0.1:8088", "http://127.0.0.1:8099");
+        assertThat(properties.getCors().isConfigured()).isTrue();
         SmsProperties.Tencent tencent = properties.getTencent();
         assertThat(tencent.getSdkAppId()).isEqualTo(1400000000);
         assertThat(tencent.getAppKey()).isEqualTo("unit-test-app-key");

@@ -53,6 +53,11 @@ sms:
     # 查询套餐余量用的接口密钥（CAM 的 SecretId / SecretKey），与发送短信用的 AppKey 不是同一组
     secret-id: ${SMS_SECRET_ID:}
     secret-key: ${SMS_SECRET_KEY:}
+  # 允许浏览器跨源（CORS）访问的来源列表，逗号分隔，例如 http://127.0.0.1:8088,https://ptds.example.com
+  # 留空不启用：接口行为与未配置时完全一样，跨源请求仍被浏览器拦截；填 * 表示允许任意来源。
+  # 即使启用了 CORS，需要管理令牌的接口仍要令牌，管理令牌不要放进浏览器前端
+  cors:
+    allowed-origins: ${SMS_CORS_ALLOWED_ORIGINS:}
   # 验证码有效期（分钟）。原系统是发送 2 小时后清理，这里保持一致
   code-expire-minutes: 120
   # 同一手机号两次发送验证码的最短间隔（秒），0 表示不限制

@@ -28,6 +28,8 @@ curl http://localhost:8080/sms/remainCount -H "Authorization: Bearer $SMS_ADMIN_
 
 发送验证码不需要鉴权，靠下面三条限制防止被刷：同一手机号 60 秒只能发一次；同一来源 IP 每分钟最多 10 次请求；验证码 2 小时有效，输错 5 次作废。这三个数值都可以在 `application.yml` 里调整。
 
+这些接口是给服务端之间调用的。浏览器页面（例如前端开发服务器）要跨源直接调用时，需要配置 CORS：给环境变量 `SMS_CORS_ALLOWED_ORIGINS` 一个逗号分隔的来源列表，例如 `http://127.0.0.1:8088,https://ptds.example.com`。配置后，列表内来源的预检请求直接放行、实际请求的响应会带上 `Access-Control-Allow-Origin`，列表外来源返回 403；填 `*` 表示允许任意来源。留空（默认）不启用，跨源请求保持被浏览器拦截，服务端行为与未配置时完全一样。注意：即使配置了 CORS，需要管理令牌的接口仍要令牌，管理令牌不要放进浏览器前端。
+
 ## 2. 配置
 
 配置在 `src/main/resources/application.yml` 的 `sms:` 段。密钥一律通过环境变量注入，不写进仓库：
@@ -42,6 +44,7 @@ curl http://localhost:8080/sms/remainCount -H "Authorization: Bearer $SMS_ADMIN_
 | `SMS_SECRET_ID`、`SMS_SECRET_KEY` | 空 | 查询套餐余量用的接口密钥（CAM 的 SecretId 和 SecretKey），与 AppKey 不是同一组 |
 | `SMS_ADMIN_TOKEN` | 空 | 管理令牌。不配置时需要授权的接口都无法访问 |
 | `SMS_TRUST_PROXY_HEADERS` | `false` | 是否信任反向代理传来的 `X-Forwarded-For`、`X-Real-IP`。放在 Nginx 等代理后面时设为 `true`，否则限流会把所有请求都算成代理的 IP |
+| `SMS_CORS_ALLOWED_ORIGINS` | 空 | 允许浏览器跨源（CORS）调用的来源列表，逗号分隔。留空不启用，`*` 表示允许任意来源 |
 | `REDIS_HOST`、`REDIS_PORT`、`REDIS_DATABASE` | `localhost`、`6379`、`0` | Redis 地址 |
 | `REDIS_PASSWORD`、`REDIS_TIMEOUT` | 空、`10s` | Redis 密码和连接超时 |
 
@@ -80,6 +83,7 @@ src/main/java/com/cgn/ptds/sms
 ├── annotation/RateLimiter.java      限流注解
 ├── aspectj/RateLimiterAspect.java   限流切面（Redis 脚本计数）
 ├── config/
+│   ├── CorsConfig.java              浏览器跨源（CORS）规则，来源列表来自配置
 │   ├── SecurityConfig.java          接口鉴权规则
 │   └── properties/SmsProperties.java  sms.* 配置项
 ├── constant/CacheConstants.java     Redis key 常量

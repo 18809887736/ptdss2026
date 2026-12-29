@@ -2,6 +2,8 @@ package com.cgn.ptds.sms.config.properties;
 
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import java.util.ArrayList;
+import java.util.List;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 import org.springframework.validation.annotation.Validated;
@@ -25,6 +27,9 @@ public class SmsProperties
 
     /** 腾讯云短信 */
     private Tencent tencent = new Tencent();
+
+    /** 浏览器跨源（CORS）访问配置 */
+    private Cors cors = new Cors();
 
     /** 验证码有效期（分钟） */
     @Min(1)
@@ -81,6 +86,16 @@ public class SmsProperties
     public void setTencent(Tencent tencent)
     {
         this.tencent = tencent;
+    }
+
+    public Cors getCors()
+    {
+        return cors;
+    }
+
+    public void setCors(Cors cors)
+    {
+        this.cors = cors;
     }
 
     public int getCodeExpireMinutes()
@@ -268,6 +283,35 @@ public class SmsProperties
         private static boolean hasText(String value)
         {
             return value != null && !value.isBlank();
+        }
+    }
+
+    /**
+     * 跨域（CORS）配置
+     */
+    public static class Cors
+    {
+        /** 允许跨源访问的来源列表。为空表示不启用（接口行为与未配置时完全一样），"*" 表示允许任意来源 */
+        private List<String> allowedOrigins = new ArrayList<>();
+
+        public List<String> getAllowedOrigins()
+        {
+            return allowedOrigins;
+        }
+
+        public void setAllowedOrigins(List<String> allowedOrigins)
+        {
+            this.allowedOrigins = allowedOrigins;
+        }
+
+        /**
+         * 是否配置了允许跨源的来源（忽略首尾空格后仍有条目）
+         *
+         * @return 是否配置了
+         */
+        public boolean isConfigured()
+        {
+            return allowedOrigins.stream().anyMatch(origin -> !origin.isBlank());
         }
     }
 }
