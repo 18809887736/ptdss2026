@@ -14,6 +14,10 @@ services:
     image: redis:${REDIS_VERSION:-7-alpine}
     container_name: cgn-ptds-sms-redis
     restart: unless-stopped
+    # Redis 进程在容器里使用的 uid:gid。默认 0:0（root，数据文件归 root，宿主机普通用户读不了）；
+    # 想让数据文件归宿主机用户时，在 .env 里设 REDIS_USER=<uid>:<gid>，
+    # 前提是 DATA_DIR 下的目录和文件已属于该 uid（可用临时容器 chown，见 deploy/README.md）
+    user: ${REDIS_USER:-0:0}
     command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_PASSWORD\" --appendonly yes"]
     environment:
       REDIS_PASSWORD: ${REDIS_PASSWORD:?请在 .env 中设置 REDIS_PASSWORD}

@@ -83,6 +83,7 @@
 |---|---|
 | `SMS_IMAGE` | 镜像标签，由 `deploy.sh push` 自动改写 |
 | `REDIS_PASSWORD` | Redis 密码 |
+| `REDIS_USER` | Redis 进程在容器里使用的 uid:gid，默认 `0:0`（root，数据文件归 root）。想让数据文件归宿主机用户时改成该用户的 uid:gid（如 `1000:1000`），并先把 `DATA_DIR` 下的内容 chown 给它；切换属主免 sudo 的办法见排障表 |
 | `SMS_ADMIN_TOKEN` | 管理令牌，不少于 32 位。调用查询套餐余量、校验验证码时放在请求头 `Authorization: Bearer <令牌>` |
 | `SMS_ENABLED` | 是否启用短信功能，默认 `false` |
 | `SMS_SDK_APP_ID`、`SMS_APP_KEY`、`SMS_TEMPLATE_ID`、`SMS_SIGN_NAME` | 腾讯云短信应用参数，含义见上一级目录的 README.md |
@@ -120,3 +121,4 @@
 | `docker compose up` 提示 `network cgn-ptds-sms was found but has incorrect label` | 已有同名网络，但不是由本 compose 创建的 | 执行 `docker network rm cgn-ptds-sms` 后重试 |
 | `deploy.sh verify` 只打印一行提示 | `SMS_BIND` 不是 `0.0.0.0`，服务没有对外发布 | 在能访问该地址的机器上检查 |
 | 浏览器打开 `http://<机>:8081/sms/sendCode` 显示一个演示页面 | 这是内置演示页（GET 返回页面，发送仍只接受 POST），属正常现象 | 在页面上点「发送」或用 curl 以 POST 调用 |
+| 打包 `Sms` 目录时报 `deploy/data` 下文件"拒绝访问" | Redis 数据文件归容器用户（默认 root）所有，宿主机普通用户读不了 | 不需要数据可跳过；需要时把 `DATA_DIR` 内容 chown 给宿主机用户。免 sudo 的办法：`docker run --rm -v <DATA_DIR绝对路径>:/data redis:7-alpine chown -R <uid>:<gid> /data`；根治则设 `REDIS_USER=<uid>:<gid>` 后 `up -d` |
