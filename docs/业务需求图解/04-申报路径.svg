@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="340" viewBox="0 0 680 340" role="img" style="max-width:100%;height:auto">
+<title>申报路径 / Declaration paths</title>
+<desc>上行是人工申报路径，AI 自动申报经虚线箭头直达推送交易中心。Top row: manual path; the AI path joins at the push step.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+<path class="ah" d="M2 1.5 L8 5 L2 8.5" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<style>
+text{font-family:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+.bg{fill:#ffffff}
+.t{font-size:14px;fill:#1a1a1a}
+.ts{font-size:12px;fill:#666666}
+.th{font-size:14px;font-weight:500;fill:#1a1a1a}
+.box{fill:#ffffff;stroke:rgba(11,11,11,.16);stroke-width:.5px}
+.sw{stroke:rgba(11,11,11,.55);stroke-width:1px}
+.arr{fill:none;stroke:#666666;stroke-width:1.5px}
+.ah{stroke:#666666}
+.c-purple>rect,rect.c-purple{fill:#EEEDFE;stroke:#534AB7;stroke-width:.5px}
+.c-purple>.th{fill:#3C3489}
+.c-purple>.ts{fill:#534AB7}
+.c-teal>rect,rect.c-teal{fill:#E1F5EE;stroke:#0F6E56;stroke-width:.5px}
+.c-teal>.th{fill:#085041}
+.c-teal>.ts{fill:#0F6E56}
+.c-blue>rect,rect.c-blue{fill:#E6F1FB;stroke:#185FA5;stroke-width:.5px}
+.c-blue>.th{fill:#0C447C}
+.c-blue>.ts{fill:#185FA5}
+.c-green>rect,rect.c-green{fill:#EAF3DE;stroke:#3B6D11;stroke-width:.5px}
+.c-green>.th{fill:#27500A}
+.c-green>.ts{fill:#3B6D11}
+.c-red>rect,rect.c-red{fill:#FCEBEB;stroke:#A32D2D;stroke-width:.5px}
+.c-red>.th{fill:#791F1F}
+.c-red>.ts{fill:#A32D2D}
+.c-gray>rect,rect.c-gray{fill:#EFEFEF;stroke:#5E5E5E;stroke-width:.5px}
+.c-gray>.th{fill:#444444}
+.c-gray>.ts{fill:#5E5E5E}
+@media (prefers-color-scheme:dark){
+.bg{fill:#191919}
+.t,.th{fill:#efefef}
+.ts{fill:#9c9c9c}
+.box{fill:#1f1f1f;stroke:rgba(255,255,255,.16)}
+.sw{stroke:rgba(255,255,255,.55)}
+.arr{stroke:#9c9c9c}
+.ah{stroke:#9c9c9c}
+.c-purple>rect,rect.c-purple{fill:#3C3489;stroke:#AFA9EC}
+.c-purple>.th{fill:#CECBF6}
+.c-purple>.ts{fill:#AFA9EC}
+.c-teal>rect,rect.c-teal{fill:#085041;stroke:#5DCAA5}
+.c-teal>.th{fill:#9FE1CB}
+.c-teal>.ts{fill:#5DCAA5}
+.c-blue>rect,rect.c-blue{fill:#0C447C;stroke:#85B7EB}
+.c-blue>.th{fill:#B5D4F4}
+.c-blue>.ts{fill:#85B7EB}
+.c-green>rect,rect.c-green{fill:#27500A;stroke:#97C459}
+.c-green>.th{fill:#C0DD97}
+.c-green>.ts{fill:#97C459}
+.c-red>rect,rect.c-red{fill:#791F1F;stroke:#F09595}
+.c-red>.th{fill:#F7C1C1}
+.c-red>.ts{fill:#F09595}
+.c-gray>rect,rect.c-gray{fill:#444444;stroke:#B3B3B3}
+.c-gray>.th{fill:#D1D1D1}
+.c-gray>.ts{fill:#B3B3B3}
+}
+</style>
+<rect class="bg" width="680" height="340"/>
+<g class="c-purple">
+<rect x="40" y="40" width="126" height="56" rx="8" stroke-dasharray="4 3"/>
+<text class="th" x="103" y="58" text-anchor="middle" dominant-baseline="central">人工提交申报单</text>
+<text class="ts" x="103" y="76" text-anchor="middle" dominant-baseline="central">Trader submits</text>
+</g>
+<line x1="169" y1="68" x2="191" y2="68" class="arr" marker-end="url(#arrow)"/>
+<g class="c-purple">
+<rect x="198" y="40" width="126" height="56" rx="8" stroke-dasharray="4 3"/>
+<text class="th" x="261" y="58" text-anchor="middle" dominant-baseline="central">交易主管审核</text>
+<text class="ts" x="261" y="76" text-anchor="middle" dominant-baseline="central">Approval</text>
+</g>
+<line x1="327" y1="68" x2="349" y2="68" class="arr" marker-end="url(#arrow)"/>
+<g class="c-purple">
+<rect x="356" y="40" width="126" height="56" rx="8" stroke-dasharray="4 3"/>
+<text class="th" x="419" y="58" text-anchor="middle" dominant-baseline="central">推送交易中心</text>
+<text class="ts" x="419" y="76" text-anchor="middle" dominant-baseline="central">Push to exchange</text>
+</g>
+<line x1="485" y1="68" x2="507" y2="68" class="arr" marker-end="url(#arrow)"/>
+<g class="c-purple">
+<rect x="514" y="40" width="126" height="56" rx="8"/>
+<text class="th" x="577" y="58" text-anchor="middle" dominant-baseline="central">结束后不可改</text>
+<text class="ts" x="577" y="76" text-anchor="middle" dominant-baseline="central">Locked, no edits</text>
+</g>
+<line x1="419" y1="148" x2="419" y2="108" class="arr" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<g class="c-teal">
+<rect x="304" y="150" width="230" height="56" rx="8" stroke-dasharray="4 3"/>
+<text class="th" x="419" y="168" text-anchor="middle" dominant-baseline="central">AI 连续申报</text>
+<text class="ts" x="419" y="186" text-anchor="middle" dominant-baseline="central">09:20 auto, skips review</text>
+</g>
+<rect class="box sw" x="40" y="238" width="18" height="12" rx="3" stroke-dasharray="3 2"/>
+<text class="ts" x="66" y="244" dominant-baseline="central">虚线框 = 〔推定〕，待业务确认 / dashed = presumed, to be confirmed</text>
+<rect class="box sw" x="40" y="262" width="18" height="12" rx="3"/>
+<text class="ts" x="66" y="268" dominant-baseline="central">实线框 = 文档明文 / solid = stated in the doc</text>
+<text class="ts" x="66" y="292" dominant-baseline="central">原需求只写超阈值申报需主管审批 / original text: only over-threshold cases need approval</text>
+</svg>

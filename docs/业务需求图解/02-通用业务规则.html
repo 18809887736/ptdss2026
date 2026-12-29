@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>通用业务规则 / General business rules</title>
+<style>
+:root{--font-sans:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;--bg:#fafaf9;--surface-2:#ffffff;--bg-neutral:rgba(11,11,11,.05);--text-primary:#1a1a1a;--text-secondary:#666666;--text-muted:#878787;--border:rgba(11,11,11,.10);--border-strong:rgba(11,11,11,.16);--border-stronger:rgba(11,11,11,.40);--fill-primary:#191919;--on-primary:#ffffff;--fill-ghost-hover:rgba(11,11,11,.05);--fill-ghost-selected:rgba(11,11,11,.10);--bg-accent:rgba(37,125,224,.12);--text-accent:#185fa5;--bg-danger:rgba(226,75,74,.12);--text-danger:#a32d2d;--bg-warning:#faeeda;--text-warning:#854f0b;--radius:8px}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--surface-2:#1f1f1f;--bg-neutral:rgba(255,255,255,.08);--text-primary:#efefef;--text-secondary:#9c9c9c;--text-muted:#878787;--border:rgba(255,255,255,.10);--border-strong:rgba(255,255,255,.16);--border-stronger:rgba(255,255,255,.40);--fill-primary:#efefef;--on-primary:#191919;--fill-ghost-hover:rgba(255,255,255,.075);--fill-ghost-selected:rgba(255,255,255,.15);--bg-accent:rgba(51,140,237,.18);--text-accent:#85b7eb;--bg-danger:rgba(235,98,99,.18);--text-danger:#f09595;--bg-warning:rgba(250,199,117,.14);--text-warning:#fac775}}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 20px 40px;background:var(--bg);color:var(--text-primary);font-family:var(--font-sans);font-size:14px;line-height:1.6}
+.page{max-width:720px;margin:0 auto}
+header{margin-bottom:20px}
+header h1{margin:0 0 6px;font-size:22px;font-weight:500;line-height:1.3}
+header h1 span{display:block;font-size:14px;font-weight:400;color:var(--text-secondary)}
+header p{margin:0;font-size:13px;color:var(--text-secondary)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:14px;font-weight:500}
+.card h3 small{font-size:12px;font-weight:400;color:var(--text-secondary);margin-left:8px}
+.cn{font-size:13px;line-height:1.6;margin:0}
+.en{font-size:12px;line-height:1.6;margin:6px 0 0;color:var(--text-secondary)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:13px;font-weight:500;margin-bottom:4px}
+.op{color:var(--text-secondary);font-weight:400}
+.p{border-radius:6px;padding:2px 8px;background:var(--bg-neutral)}
+.add{background:var(--bg-accent);color:var(--text-accent)}
+.sub{background:var(--bg-danger);color:var(--text-danger)}
+</style>
+</head>
+<body>
+<main class="page">
+<header>
+<h1>通用业务规则<span>General business rules</span></h1>
+<p>整理自《电力交易辅助决策系统 业务需求》· 第 2 张，共 7 张 / Figure 2 of 7, derived from the business requirements document.</p>
+</header>
+<h2 class="sr-only">文档的 8 条通用业务规则。The document's eight general business rules.</h2>
+<div class="grid">
+<div class="card">
+<h3>时点<small>Points in time</small></h3>
+<p class="cn">96 点为每 15 分钟一点，24 点为每小时一点。</p>
+<p class="en">96 points = one every 15 minutes; 24 points = one per hour.</p>
+</div>
+<div class="card">
+<h3>颗粒度换算<small>Granularity</small></h3>
+<p class="cn">96 → 24 合并：电量求和，电价和功率取平均（需要时按电量加权）。<br>24 → 96 拆分：复制。个别事项另有规定。</p>
+<p class="en">96 → 24 merge: sum volume, average price and power (volume-weighted where needed). 24 → 96 split: copy. A few items have their own rule.</p>
+</div>
+<div class="card">
+<h3>精度<small>Precision</small></h3>
+<p class="cn">电价 2 位小数，电量 3 位小数；中间计算不舍入。</p>
+<p class="en">Prices to 2 decimals, volumes to 3; no rounding in intermediate steps.</p>
+</div>
+<div class="card">
+<h3>缺失数据<small>Missing data</small></h3>
+<p class="cn">不补零，不参与平均。</p>
+<p class="en">Never filled with zero; left out of averages.</p>
+</div>
+<div class="card">
+<h3>联络线符号<small>Tie-line sign</small></h3>
+<div class="row"><span class="op">−</span><span class="p sub">负值 · 送出（卖出）</span></div>
+<div class="row"><span class="op">+</span><span class="p add">正值 · 受入（买入）</span></div>
+<p class="en">Negative = sending out (selling). Positive = receiving (buying).</p>
+</div>
+<div class="card">
+<h3>数据权限<small>Data scope</small></h3>
+<p class="cn">只能看到授权的交易市场和交易单元；普通交易员只看本人的策略和申报单。</p>
+<p class="en">Users see only the markets and trading units they are authorized for; an ordinary trader sees only their own strategies and declarations.</p>
+</div>
+<div class="card">
+<h3>导入导出<small>Import and export</small></h3>
+<p class="cn">导入前整体校验并一次列出全部异常，单次不超过 1 万条；导出内容与页面明细一致。</p>
+<p class="en">Imports are validated as a whole and every error is listed at once; at most 10,000 rows per import. Exports match the on-screen detail.</p>
+</div>
+<div class="card">
+<h3>合约品种归类<small>Contract categories</small></h3>
+<p class="cn">按名称关键词归为：滚动撮合、集中竞价、双边协商、挂牌交易、基数合约、其他合约。陕西名称含“回购”的归双边协商。</p>
+<p class="en">Sorted by name keyword into rolling matching, centralized bidding, bilateral negotiation, listed trading, base contracts and others. In Shaanxi, names containing “回购” go to bilateral negotiation.</p>
+</div>
+</div>
+</main>
+</body>
+</html>

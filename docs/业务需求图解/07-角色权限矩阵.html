@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>角色权限矩阵 / Role permission matrix</title>
+<style>
+:root{--font-sans:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;--bg:#fafaf9;--surface-2:#ffffff;--bg-neutral:rgba(11,11,11,.05);--text-primary:#1a1a1a;--text-secondary:#666666;--text-muted:#878787;--border:rgba(11,11,11,.10);--border-strong:rgba(11,11,11,.16);--border-stronger:rgba(11,11,11,.40);--fill-primary:#191919;--on-primary:#ffffff;--fill-ghost-hover:rgba(11,11,11,.05);--fill-ghost-selected:rgba(11,11,11,.10);--bg-accent:rgba(37,125,224,.12);--text-accent:#185fa5;--bg-danger:rgba(226,75,74,.12);--text-danger:#a32d2d;--bg-warning:#faeeda;--text-warning:#854f0b;--radius:8px}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--surface-2:#1f1f1f;--bg-neutral:rgba(255,255,255,.08);--text-primary:#efefef;--text-secondary:#9c9c9c;--text-muted:#878787;--border:rgba(255,255,255,.10);--border-strong:rgba(255,255,255,.16);--border-stronger:rgba(255,255,255,.40);--fill-primary:#efefef;--on-primary:#191919;--fill-ghost-hover:rgba(255,255,255,.075);--fill-ghost-selected:rgba(255,255,255,.15);--bg-accent:rgba(51,140,237,.18);--text-accent:#85b7eb;--bg-danger:rgba(235,98,99,.18);--text-danger:#f09595;--bg-warning:rgba(250,199,117,.14);--text-warning:#fac775}}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 20px 40px;background:var(--bg);color:var(--text-primary);font-family:var(--font-sans);font-size:14px;line-height:1.6}
+.page{max-width:720px;margin:0 auto}
+header{margin-bottom:20px}
+header h1{margin:0 0 6px;font-size:22px;font-weight:500;line-height:1.3}
+header h1 span{display:block;font-size:14px;font-weight:400;color:var(--text-secondary)}
+header p{margin:0;font-size:13px;color:var(--text-secondary)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.m{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed;font-size:12px;line-height:1.4}
+.m th,.m td{padding:8px 4px;text-align:center;vertical-align:middle;border-radius:6px}
+.m th{font-weight:500;color:var(--text-primary)}
+.m th span,.m td span{display:block;font-weight:400;color:var(--text-secondary);font-size:12px}
+.m th:first-child,.m td:first-child{width:116px;text-align:left;padding-left:8px}
+.m td:first-child{font-size:13px;font-weight:500}
+.full{background:var(--fill-primary);color:var(--on-primary)}
+.m td.full span{color:var(--on-primary)}
+.part{background:var(--bg-neutral)}
+.none,.none span{color:var(--text-muted)}
+.leg{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:12px;color:var(--text-secondary);align-items:center}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<main class="page">
+<header>
+<h1>角色权限矩阵<span>Role permission matrix</span></h1>
+<p>整理自《电力交易辅助决策系统 业务需求》· 第 7 张，共 7 张 / Figure 7 of 7, derived from the business requirements document.</p>
+</header>
+<h2 class="sr-only">四类角色在六个功能范围上的权限矩阵。Permission matrix of four roles across six functional areas.</h2>
+<table class="m">
+<tr>
+<th>角色<span>Role</span></th>
+<th>市场分析<span>Market analysis</span></th>
+<th>交易决策与申报<span>Decisions &amp; declaration</span></th>
+<th>出清与结算<span>Clearing &amp; settlement</span></th>
+<th>复盘<span>Review</span></th>
+<th>配置<span>Config</span></th>
+<th>系统管理<span>System admin</span></th>
+</tr>
+<tr>
+<td>超级、系统管理员<span>Super &amp; system admin</span></td>
+<td class="full">全部<span>Full</span></td>
+<td class="full">全部<span>Full</span></td>
+<td class="full">全部<span>Full</span></td>
+<td class="full">全部<span>Full</span></td>
+<td class="full">全部<span>Full</span></td>
+<td class="full">全部<span>Full</span></td>
+</tr>
+<tr>
+<td>交易主管<span>Trading supervisor</span></td>
+<td class="full">全部<span>Full</span></td>
+<td class="full">全部<span>incl. review &amp; push</span></td>
+<td class="full">全部<span>Full</span></td>
+<td class="full">全部<span>Full</span></td>
+<td class="part">浏览、导出<span>View, export</span></td>
+<td class="none">无<span>None</span></td>
+</tr>
+<tr>
+<td>普通交易员<span>Trader</span></td>
+<td class="full">全部<span>Full</span></td>
+<td class="part">浏览，维护本人内容<span>View; own items only</span></td>
+<td class="part">浏览<span>View</span></td>
+<td class="part">浏览、导出<span>View, export</span></td>
+<td class="none">无<span>None</span></td>
+<td class="none">无<span>None</span></td>
+</tr>
+<tr>
+<td>运营运维<span>Operations &amp; maintenance</span></td>
+<td class="full">全部<span>Full</span></td>
+<td class="none">无<span>None</span></td>
+<td class="part">浏览、识别、入库、导入<span>View, recognize, store, import</span></td>
+<td class="part">浏览、导出<span>View, export</span></td>
+<td class="full">全部<span>Full</span></td>
+<td class="part">部分只读<span>Partly read-only</span></td>
+</tr>
+</table>
+<div class="leg">
+<span><span class="sw" style="background:var(--fill-primary)"></span>全部 / full</span>
+<span><span class="sw" style="background:var(--bg-neutral);outline:0.5px solid var(--border-strong);outline-offset:-0.5px"></span>部分 / partial</span>
+<span><span class="sw" style="width:10px;height:10px;border:1px solid var(--border-strong)"></span>无 / none</span>
+</div>
+</main>
+</body>
+</html>

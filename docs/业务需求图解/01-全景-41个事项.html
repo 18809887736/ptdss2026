@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全景：41 个业务事项 / Overview: 41 business items</title>
+<style>
+:root{--font-sans:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;--bg:#fafaf9;--surface-2:#ffffff;--bg-neutral:rgba(11,11,11,.05);--text-primary:#1a1a1a;--text-secondary:#666666;--text-muted:#878787;--border:rgba(11,11,11,.10);--border-strong:rgba(11,11,11,.16);--border-stronger:rgba(11,11,11,.40);--fill-primary:#191919;--on-primary:#ffffff;--fill-ghost-hover:rgba(11,11,11,.05);--fill-ghost-selected:rgba(11,11,11,.10);--bg-accent:rgba(37,125,224,.12);--text-accent:#185fa5;--bg-danger:rgba(226,75,74,.12);--text-danger:#a32d2d;--bg-warning:#faeeda;--text-warning:#854f0b;--radius:8px}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--surface-2:#1f1f1f;--bg-neutral:rgba(255,255,255,.08);--text-primary:#efefef;--text-secondary:#9c9c9c;--text-muted:#878787;--border:rgba(255,255,255,.10);--border-strong:rgba(255,255,255,.16);--border-stronger:rgba(255,255,255,.40);--fill-primary:#efefef;--on-primary:#191919;--fill-ghost-hover:rgba(255,255,255,.075);--fill-ghost-selected:rgba(255,255,255,.15);--bg-accent:rgba(51,140,237,.18);--text-accent:#85b7eb;--bg-danger:rgba(235,98,99,.18);--text-danger:#f09595;--bg-warning:rgba(250,199,117,.14);--text-warning:#fac775}}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 20px 40px;background:var(--bg);color:var(--text-primary);font-family:var(--font-sans);font-size:14px;line-height:1.6}
+.page{max-width:720px;margin:0 auto}
+header{margin-bottom:20px}
+header h1{margin:0 0 6px;font-size:22px;font-weight:500;line-height:1.3}
+header h1 span{display:block;font-size:14px;font-weight:400;color:var(--text-secondary)}
+header p{margin:0;font-size:13px;color:var(--text-secondary)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+button{font:inherit;color:inherit}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.kpi div{background:var(--bg-neutral);border-radius:var(--radius);padding:12px 14px}
+.kpi span{display:block;font-size:13px;color:var(--text-secondary)}
+.kpi b{display:block;font-size:24px;font-weight:500;line-height:1.2;margin-top:4px}
+.flow{display:grid;grid-template-columns:1fr 20px 1fr 20px 1fr 20px 1fr 20px 1fr;gap:4px;align-items:stretch}
+.arr{display:flex;align-items:center;justify-content:center;color:var(--text-secondary)}
+.stage{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:10px 6px;font-size:14px;font-weight:500;line-height:1.35;background:transparent;border:0.5px solid var(--border-strong);border-radius:var(--radius);cursor:pointer}
+.stage:focus-visible{outline:2px solid var(--text-accent);outline-offset:2px}
+.stage small{font-size:12px;font-weight:400;color:var(--text-secondary);text-align:center}
+.stage[aria-pressed="true"]{background:var(--fill-ghost-selected);border-color:var(--border-stronger)}
+.mid{font-size:12px;color:var(--text-secondary);margin:12px 0 8px}
+.sup{display:flex;gap:12px}
+.sup .stage{flex:1}
+.tag{display:inline-block;font-size:12px;padding:0 8px;border-radius:999px;background:var(--bg-neutral);color:var(--text-secondary);margin:4px 6px 0 0;white-space:nowrap}
+.tag.warn{background:var(--bg-warning);color:var(--text-warning)}
+.legend{font-size:12px;color:var(--text-secondary);margin:12px 0 0}
+.tags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;margin:8px 0 0;font-size:12px;color:var(--text-secondary)}
+.tags div{display:flex;gap:8px;align-items:baseline}
+.tags dt{flex:none;margin:0}
+.tags dd{margin:0}
+section{margin-top:16px;padding-top:12px;border-top:0.5px solid var(--border)}
+h3{margin:0;font-size:16px;font-weight:500}
+h3 small{font-size:12px;font-weight:400;color:var(--text-secondary);margin-left:8px}
+.note{font-size:13px;color:var(--text-secondary);margin:4px 0 0}
+ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}
+li{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:var(--radius)}
+li:hover{background:var(--fill-ghost-hover)}
+li div{min-width:0}
+.num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--bg-neutral);font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.cn{font-size:14px;font-weight:500}
+.en{font-size:12px;color:var(--text-secondary)}
+</style>
+</head>
+<body>
+<main class="page">
+<header>
+<h1>全景：41 个业务事项<span>Overview: 41 business items</span></h1>
+<p>点任一分组可展开其中的事项 / Click any group to expand its items.</p>
+<p>整理自《电力交易辅助决策系统 业务需求》· 第 1 张，共 7 张 / Figure 1 of 7, derived from the business requirements document.</p>
+</header>
+<h2 class="sr-only">41 个业务事项分布在五段流程和两组支撑模块中，可按分组查看。The 41 business items sit in five flow stages and two support groups, browsable one group at a time.</h2>
+<div class="kpi">
+<div><span>业务事项 / items</span><b>41</b></div>
+<div><span>流程内 / in flow</span><b>32</b></div>
+<div><span>支撑事项 / support</span><b>9</b></div>
+<div><span>待确认 / to confirm</span><b>6</b></div>
+</div>
+<div class="flow">
+<button class="stage" data-g="a" aria-pressed="true">市场分析<small>Market analysis</small><small>12 项 / 12 items</small></button>
+<span class="arr" aria-hidden="true">→</span>
+<button class="stage" data-g="b" aria-pressed="false">交易决策<small>Trading decisions</small><small>5 项 / 5 items</small></button>
+<span class="arr" aria-hidden="true">→</span>
+<button class="stage" data-g="c" aria-pressed="false">申报执行<small>Declaration</small><small>5 项 / 5 items</small></button>
+<span class="arr" aria-hidden="true">→</span>
+<button class="stage" data-g="d" aria-pressed="false">出清与结算<small>Clearing &amp; settlement</small><small>6 项 / 6 items</small></button>
+<span class="arr" aria-hidden="true">→</span>
+<button class="stage" data-g="e" aria-pressed="false">复盘分析<small>Review</small><small>4 项 / 4 items</small></button>
+</div>
+<p class="mid">以下两组支撑上面整条流程 / The two groups below support the whole flow above</p>
+<div class="sup">
+<button class="stage" data-g="f" aria-pressed="false">基础配置<small>Base configuration</small><small>事项 33–39 · 7 项 / 7 items</small></button>
+<button class="stage" data-g="g" aria-pressed="false">系统管理与权限<small>System administration</small><small>事项 40–41 · 2 项 / 2 items</small></button>
+</div>
+<p class="legend">标签 / tags：</p>
+<dl class="tags">
+<div><dt><span class="tag">省份限定 / province-specific</span></dt><dd>只适用于该省 / Applies only in that province.</dd></div>
+<div><dt><span class="tag warn">待确认 / to confirm</span></dt><dd>文末“需要业务方确认”的事项涉及此项 / One of the open items at the end of the document applies.</dd></div>
+<div><dt><span class="tag warn">推定 / presumed</span></dt><dd>开发文档作者补的设计，原始需求没有写 / Added by the development-document author; the original requirement does not say it.</dd></div>
+<div><dt><span class="tag warn">缺资料 / spec gap</span></dt><dd>缺表单、字段、参数清单或算法口径 / A form, field list, parameter list or algorithm definition is missing.</dd></div>
+</dl>
+<section data-g="a">
+<h3>市场分析 · 事项 1–12<small>Market analysis · items 1–12</small></h3>
+<p class="note">均以查询、导出为主 / Mostly querying and exporting.</p>
+<ul>
+<li><span class="num">1</span><div><div class="cn">市场信息披露</div><div class="en">Market information disclosure</div><div><span class="tag warn">待确认 / to confirm</span></div></div></li>
+<li><span class="num">2</span><div><div class="cn">节点价格对比</div><div class="en">Nodal price comparison</div></div></li>
+<li><span class="num">3</span><div><div class="cn">市场出清概况</div><div class="en">Market clearing overview</div></div></li>
+<li><span class="num">4</span><div><div class="cn">现货供需分析</div><div class="en">Spot supply–demand analysis</div><div><span class="tag warn">待确认 / to confirm</span></div></div></li>
+<li><span class="num">5</span><div><div class="cn">省间现货披露</div><div class="en">Inter-provincial spot disclosure</div></div></li>
+<li><span class="num">6</span><div><div class="cn">交易公告</div><div class="en">Trading announcements</div></div></li>
+<li><span class="num">7</span><div><div class="cn">交易日历</div><div class="en">Trading calendar</div></div></li>
+<li><span class="num">8</span><div><div class="cn">相似日管理</div><div class="en">Similar-day management</div><div><span class="tag warn">缺资料 / spec gap</span></div></div></li>
+<li><span class="num">9</span><div><div class="cn">中长期行情</div><div class="en">Medium/long-term market trends</div></div></li>
+<li><span class="num">10</span><div><div class="cn">外送价格计算器</div><div class="en">Outbound price calculator</div></div></li>
+<li><span class="num">11</span><div><div class="cn">公众号披露</div><div class="en">Official account articles</div></div></li>
+<li><span class="num">12</span><div><div class="cn">网架及热力图</div><div class="en">Grid map and heatmap</div></div></li>
+</ul>
+</section>
+<section data-g="b">
+<h3>交易决策 · 事项 13–17<small>Trading decisions · items 13–17</small></h3>
+<ul>
+<li><span class="num">13</span><div><div class="cn">合约管理</div><div class="en">Contract management</div><div><span class="tag warn">待确认 / to confirm</span></div></div></li>
+<li><span class="num">14</span><div><div class="cn">合约分析</div><div class="en">Contract analysis</div></div></li>
+<li><span class="num">15</span><div><div class="cn">现货价差预测</div><div class="en">Spot price-spread forecast</div><div><span class="tag warn">待确认 / to confirm</span><span class="tag warn">缺资料 / spec gap</span></div></div></li>
+<li><span class="num">16</span><div><div class="cn">现货电价预测</div><div class="en">Spot price forecast</div><div><span class="tag warn">缺资料 / spec gap</span></div></div></li>
+<li><span class="num">17</span><div><div class="cn">现货报价策略</div><div class="en">Spot bidding strategy</div></div></li>
+</ul>
+</section>
+<section data-g="c">
+<h3>申报执行 · 事项 18–22<small>Declaration · items 18–22</small></h3>
+<p class="note">〔推定〕申报单统一经过“提交 → 交易主管审核 → 推送交易中心”，AI 自动申报免审核 / Presumed: every declaration goes submit → supervisor review → push to the trading centre; AI auto-declaration skips review.</p>
+<ul>
+<li><span class="num">18</span><div><div class="cn">省内现货申报</div><div class="en">Provincial spot declaration</div><div><span class="tag">河北南网 / Hebei South</span><span class="tag warn">缺资料 / spec gap</span></div></div></li>
+<li><span class="num">19</span><div><div class="cn">省间现货申报</div><div class="en">Inter-provincial spot declaration</div><div><span class="tag">山西、甘肃 / Shanxi, Gansu</span></div></div></li>
+<li><span class="num">20</span><div><div class="cn">集中竞价申报</div><div class="en">Centralized bidding declaration</div><div><span class="tag">陕西 / Shaanxi</span></div></div></li>
+<li><span class="num">21</span><div><div class="cn">滚动撮合申报</div><div class="en">Rolling matching declaration</div><div><span class="tag warn">缺资料 / spec gap</span></div></div></li>
+<li><span class="num">22</span><div><div class="cn">挂牌交易申报</div><div class="en">Listed trade declaration</div><div><span class="tag warn">待确认 / to confirm</span></div></div></li>
+</ul>
+</section>
+<section data-g="d">
+<h3>出清与结算 · 事项 23–28<small>Clearing &amp; settlement · items 23–28</small></h3>
+<ul>
+<li><span class="num">23</span><div><div class="cn">中长期交易出清</div><div class="en">Medium/long-term clearing</div><div><span class="tag warn">待确认 / to confirm</span></div></div></li>
+<li><span class="num">24</span><div><div class="cn">省内现货出清</div><div class="en">Provincial spot clearing</div></div></li>
+<li><span class="num">25</span><div><div class="cn">省间现货出清</div><div class="en">Inter-provincial spot clearing</div><div><span class="tag warn">待确认 / to confirm</span></div></div></li>
+<li><span class="num">26</span><div><div class="cn">对标分析</div><div class="en">Peer benchmarking</div><div><span class="tag warn">推定 / presumed</span><span class="tag warn">缺资料 / spec gap</span></div></div></li>
+<li><span class="num">27</span><div><div class="cn">结算单管理</div><div class="en">Settlement statement management</div></div></li>
+<li><span class="num">28</span><div><div class="cn">结算单分类汇总</div><div class="en">Settlement statement summary</div><div><span class="tag warn">缺资料 / spec gap</span></div></div></li>
+</ul>
+</section>
+<section data-g="e">
+<h3>复盘分析 · 事项 29–32<small>Review · items 29–32</small></h3>
+<p class="note">均支持聚合维度调整、导出和保存复盘结果〔推定：保存功能〕 / All support changing the aggregation level, exporting and saving results (saving is presumed).</p>
+<ul>
+<li><span class="num">29</span><div><div class="cn">中长期策略复盘</div><div class="en">Medium/long-term strategy review</div><div><span class="tag warn">待确认 / to confirm</span><span class="tag warn">推定 / presumed</span></div></div></li>
+<li><span class="num">30</span><div><div class="cn">省间现货复盘</div><div class="en">Inter-provincial spot review</div><div><span class="tag warn">待确认 / to confirm</span><span class="tag warn">推定 / presumed</span></div></div></li>
+<li><span class="num">31</span><div><div class="cn">省内现货复盘</div><div class="en">Provincial spot review</div><div><span class="tag">陕西 / Shaanxi</span><span class="tag warn">推定 / presumed</span><span class="tag warn">缺资料 / spec gap</span></div></div></li>
+<li><span class="num">32</span><div><div class="cn">功率预测调整复盘</div><div class="en">Power forecast adjustment review</div><div><span class="tag warn">推定 / presumed</span></div></div></li>
+</ul>
+</section>
+<section data-g="f">
+<h3>基础配置 · 事项 33–39<small>Base configuration · items 33–39</small></h3>
+<ul>
+<li><span class="num">33</span><div><div class="cn">功率预测数据</div><div class="en">Power forecast data</div></div></li>
+<li><span class="num">34</span><div><div class="cn">分时段限价</div><div class="en">Time-of-day price limits</div><div><span class="tag warn">缺资料 / spec gap</span></div></div></li>
+<li><span class="num">35</span><div><div class="cn">结算单填报</div><div class="en">Settlement statement entry</div><div><span class="tag warn">缺资料 / spec gap</span></div></div></li>
+<li><span class="num">36</span><div><div class="cn">结算科目维护</div><div class="en">Settlement subject maintenance</div></div></li>
+<li><span class="num">37</span><div><div class="cn">网架图配置</div><div class="en">Grid map configuration</div></div></li>
+<li><span class="num">38</span><div><div class="cn">机组配置</div><div class="en">Unit configuration</div></div></li>
+<li><span class="num">39</span><div><div class="cn">考核参数配置</div><div class="en">Assessment parameter configuration</div><div><span class="tag warn">缺资料 / spec gap</span></div></div></li>
+</ul>
+</section>
+<section data-g="g">
+<h3>系统管理与权限 · 事项 40–41<small>System administration · items 40–41</small></h3>
+<ul>
+<li><span class="num">40</span><div><div class="cn">用户</div><div class="en">Users</div></div></li>
+<li><span class="num">41</span><div><div class="cn">角色权限</div><div class="en">Roles and permissions</div></div></li>
+</ul>
+</section>
+</main>
+<script>
+const btns=[...document.querySelectorAll('button[data-g]')];
+const secs=[...document.querySelectorAll('section[data-g]')];
+function show(id){secs.forEach(s=>{s.hidden=s.dataset.g!==id});btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g===id)))}
+btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.g)));
+show('a');
+</script>
+</body>
+</html>

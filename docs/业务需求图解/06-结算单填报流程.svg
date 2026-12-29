@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="540" viewBox="0 0 680 540" role="img" style="max-width:100%;height:auto">
+<title>结算单填报流程 / Settlement statement entry flow</title>
+<desc>识别后与当前版本科目比对，按一致程度分为正常、冲突、新增三种结果，最终保存入库。After recognition, line items are matched against the current subject version; the outcome is normal, conflict or new, and the statement is saved into the database.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+<path class="ah" d="M2 1.5 L8 5 L2 8.5" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<style>
+text{font-family:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+.bg{fill:#ffffff}
+.t{font-size:14px;fill:#1a1a1a}
+.ts{font-size:12px;fill:#666666}
+.th{font-size:14px;font-weight:500;fill:#1a1a1a}
+.box{fill:#ffffff;stroke:rgba(11,11,11,.16);stroke-width:.5px}
+.arr{fill:none;stroke:#666666;stroke-width:1.5px}
+.ah{stroke:#666666}
+.c-purple>rect,rect.c-purple{fill:#EEEDFE;stroke:#534AB7;stroke-width:.5px}
+.c-purple>.th{fill:#3C3489}
+.c-purple>.ts{fill:#534AB7}
+.c-teal>rect,rect.c-teal{fill:#E1F5EE;stroke:#0F6E56;stroke-width:.5px}
+.c-teal>.th{fill:#085041}
+.c-teal>.ts{fill:#0F6E56}
+.c-blue>rect,rect.c-blue{fill:#E6F1FB;stroke:#185FA5;stroke-width:.5px}
+.c-blue>.th{fill:#0C447C}
+.c-blue>.ts{fill:#185FA5}
+.c-green>rect,rect.c-green{fill:#EAF3DE;stroke:#3B6D11;stroke-width:.5px}
+.c-green>.th{fill:#27500A}
+.c-green>.ts{fill:#3B6D11}
+.c-red>rect,rect.c-red{fill:#FCEBEB;stroke:#A32D2D;stroke-width:.5px}
+.c-red>.th{fill:#791F1F}
+.c-red>.ts{fill:#A32D2D}
+.c-gray>rect,rect.c-gray{fill:#EFEFEF;stroke:#5E5E5E;stroke-width:.5px}
+.c-gray>.th{fill:#444444}
+.c-gray>.ts{fill:#5E5E5E}
+@media (prefers-color-scheme:dark){
+.bg{fill:#191919}
+.t,.th{fill:#efefef}
+.ts{fill:#9c9c9c}
+.box{fill:#1f1f1f;stroke:rgba(255,255,255,.16)}
+.arr{stroke:#9c9c9c}
+.ah{stroke:#9c9c9c}
+.c-purple>rect,rect.c-purple{fill:#3C3489;stroke:#AFA9EC}
+.c-purple>.th{fill:#CECBF6}
+.c-purple>.ts{fill:#AFA9EC}
+.c-teal>rect,rect.c-teal{fill:#085041;stroke:#5DCAA5}
+.c-teal>.th{fill:#9FE1CB}
+.c-teal>.ts{fill:#5DCAA5}
+.c-blue>rect,rect.c-blue{fill:#0C447C;stroke:#85B7EB}
+.c-blue>.th{fill:#B5D4F4}
+.c-blue>.ts{fill:#85B7EB}
+.c-green>rect,rect.c-green{fill:#27500A;stroke:#97C459}
+.c-green>.th{fill:#C0DD97}
+.c-green>.ts{fill:#97C459}
+.c-red>rect,rect.c-red{fill:#791F1F;stroke:#F09595}
+.c-red>.th{fill:#F7C1C1}
+.c-red>.ts{fill:#F09595}
+.c-gray>rect,rect.c-gray{fill:#444444;stroke:#B3B3B3}
+.c-gray>.th{fill:#D1D1D1}
+.c-gray>.ts{fill:#B3B3B3}
+}
+</style>
+<rect class="bg" width="680" height="540"/>
+<rect class="box" x="40" y="40" width="180" height="56" rx="8"/>
+<text class="th" x="130" y="58" text-anchor="middle" dominant-baseline="central">识别结算单</text>
+<text class="ts" x="130" y="76" text-anchor="middle" dominant-baseline="central">Fetch or upload PDF</text>
+<line x1="222" y1="68" x2="247" y2="68" class="arr" marker-end="url(#arrow)"/>
+<rect class="box" x="250" y="40" width="180" height="56" rx="8"/>
+<text class="th" x="340" y="58" text-anchor="middle" dominant-baseline="central">多个数据源时选定</text>
+<text class="ts" x="340" y="76" text-anchor="middle" dominant-baseline="central">Pick one if several</text>
+<line x1="432" y1="68" x2="457" y2="68" class="arr" marker-end="url(#arrow)"/>
+<rect class="box" x="460" y="40" width="180" height="56" rx="8"/>
+<text class="th" x="550" y="58" text-anchor="middle" dominant-baseline="central">与当前版本科目比对</text>
+<text class="ts" x="550" y="76" text-anchor="middle" dominant-baseline="central">Match code and name</text>
+<path d="M550 98 V118 H130 V141" class="arr" marker-end="url(#arrow)"/>
+<line x1="340" y1="118" x2="340" y2="141" class="arr" marker-end="url(#arrow)"/>
+<line x1="550" y1="118" x2="550" y2="141" class="arr" marker-end="url(#arrow)"/>
+<g class="c-green">
+<rect x="40" y="150" width="180" height="56" rx="8"/>
+<text class="th" x="130" y="168" text-anchor="middle" dominant-baseline="central">正常</text>
+<text class="ts" x="130" y="186" text-anchor="middle" dominant-baseline="central">Code + name both match</text>
+</g>
+<g class="c-red">
+<rect x="250" y="150" width="180" height="56" rx="8"/>
+<text class="th" x="340" y="168" text-anchor="middle" dominant-baseline="central">冲突，标红</text>
+<text class="ts" x="340" y="186" text-anchor="middle" dominant-baseline="central">Only one matches</text>
+</g>
+<g class="c-blue">
+<rect x="460" y="150" width="180" height="56" rx="8"/>
+<text class="th" x="550" y="168" text-anchor="middle" dominant-baseline="central">新增</text>
+<text class="ts" x="550" y="186" text-anchor="middle" dominant-baseline="central">Neither matches</text>
+</g>
+<line x1="340" y1="208" x2="340" y2="241" class="arr" marker-end="url(#arrow)"/>
+<path d="M550 208 V278 H441" class="arr" marker-end="url(#arrow)"/>
+<rect class="box" x="250" y="250" width="180" height="56" rx="8"/>
+<text class="th" x="340" y="268" text-anchor="middle" dominant-baseline="central">确认后同步科目库</text>
+<text class="ts" x="340" y="286" text-anchor="middle" dominant-baseline="central">Confirm, then sync</text>
+<line x1="130" y1="208" x2="130" y2="341" class="arr" marker-end="url(#arrow)"/>
+<path d="M340 308 V378 H232" class="arr" marker-end="url(#arrow)"/>
+<rect class="box" x="40" y="350" width="180" height="56" rx="8"/>
+<text class="th" x="130" y="368" text-anchor="middle" dominant-baseline="central">保存入库</text>
+<text class="ts" x="130" y="386" text-anchor="middle" dominant-baseline="central">Status becomes stored</text>
+<rect class="box" x="250" y="430" width="390" height="64" rx="8" stroke-dasharray="4 3"/>
+<text class="th" x="266" y="448" dominant-baseline="central">时效要求 · Speed targets</text>
+<text class="ts" x="266" y="468" dominant-baseline="central">识别 ≤10 秒，准确率 ≥95%；页面加载 ≤3 秒，入库 ≤2 秒</text>
+<text class="ts" x="266" y="486" dominant-baseline="central">Recognition ≤10 s &amp; ≥95%; page ≤3 s; save ≤2 s</text>
+</svg>
