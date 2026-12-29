@@ -61,13 +61,13 @@ public class SmsController
             </div>
 
             <div class="card">
-              <div class="label">换成别的号码再试（格式合法时返回「短信服务未启用」，因为还没配置腾讯云密钥）</div>
+              <div class="label">换成别的号码再试。格式合法时会走真实发送流程：服务端已启用短信时，该号码会收到验证码短信（产生费用，同一手机号 60 秒只能发一次）；未启用或密钥未配时返回相应提示，不会产生费用</div>
               <input id="phone" value="13800138000" maxlength="11">
               <button onclick="call(document.getElementById('phone').value.trim(), document.getElementById('out'))">发送</button>
               <pre id="out" class="muted">还没发送</pre>
             </div>
 
-            <p><small>GET 打开本页面不会发送短信；发送接口只接受 POST，且有每手机号 60 秒、每 IP 每分钟 10 次的限制。</small></p>
+            <p><small>GET 打开本页面不会发送短信；发送接口只接受 POST，且有每手机号 60 秒、每 IP 每分钟 10 次的限制。响应 code=200 只表示腾讯云受理成功，短信是否到达以手机实际收到为准。</small></p>
 
             <script>
             async function call(phone, el) {
