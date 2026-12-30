@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="502" viewBox="0 0 680 502" role="img" style="max-width:100%;height:auto">
+<title>判据对照 / Criteria against the three placements</title>
+<desc>七条判据，三种放法。实心圆是合适，半圆是部分合适，空心圆是不合适。内嵌只在部署成本和小接口拉取上占优；并行除部署成本外都合适；全交给数仓在账号与浏览器会话上不行，申报 RPA 没有归属。Seven criteria against three placements. A filled circle fits, a half circle partly fits, an outline does not. Built in wins only on deployment cost and small pulls. Alongside fits everywhere except deployment cost. Left to the warehouse fails on accounts and browser sessions, where the declaration RPA has no home.</desc>
+<style>
+text{font-family:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+.bg{fill:#ffffff}
+.t{font-size:14px;fill:#1a1a1a}
+.ts{font-size:12px;fill:#666666}
+.th{font-size:14px;font-weight:500;fill:#1a1a1a}
+.box{fill:#ffffff;stroke:rgba(11,11,11,.16);stroke-width:.5px}
+.dsh{fill:none;stroke:rgba(11,11,11,.4);stroke-width:.5px;stroke-dasharray:6 4}
+.ld{fill:none;stroke:rgba(11,11,11,.3);stroke-width:.5px;stroke-dasharray:3 3}
+.hair{stroke:#e7e7e7;stroke-width:1px}
+.arr{fill:none;stroke:#666666;stroke-width:1.5px}
+.ah{stroke:#666666}
+.mk1,.mk2{fill:#0F6E56}
+.mk3{fill:none;stroke:#0F6E56;stroke-width:1px}
+.mk4{fill:none;stroke:#878787;stroke-width:1px}
+
+@media (prefers-color-scheme:dark){
+.bg{fill:#191919}
+.t,.th{fill:#efefef}
+.ts{fill:#9c9c9c}
+.box{fill:#1f1f1f;stroke:rgba(255,255,255,.16)}
+.dsh{stroke:rgba(255,255,255,.4)}
+.ld{stroke:rgba(255,255,255,.3)}
+.hair{stroke:#303030}
+.arr{stroke:#9c9c9c}
+.ah{stroke:#9c9c9c}
+.mk1,.mk2{fill:#5DCAA5}
+.mk3{stroke:#5DCAA5}
+.mk4{stroke:#B3B3B3}
+
+}
+</style>
+<rect class="bg" width="680" height="502"/>
+<text class="th" x="40" y="50" dominant-baseline="central">判据</text>
+<text class="ts" x="40" y="68" dominant-baseline="central">criterion</text>
+<text class="th" x="330" y="50" text-anchor="middle" dominant-baseline="central">A 内嵌</text>
+<text class="ts" x="330" y="68" text-anchor="middle" dominant-baseline="central">built in</text>
+<text class="th" x="450" y="50" text-anchor="middle" dominant-baseline="central">B 并行</text>
+<text class="ts" x="450" y="68" text-anchor="middle" dominant-baseline="central">alongside</text>
+<text class="th" x="570" y="50" text-anchor="middle" dominant-baseline="central">C 交给数仓</text>
+<text class="ts" x="570" y="68" text-anchor="middle" dominant-baseline="central">to the warehouse</text>
+<line class="hair" x1="40" y1="80" x2="630" y2="80" marker-end="none"/>
+<text class="t" x="40" y="97" dominant-baseline="central">抓取要用的技术栈</text>
+<text class="ts" x="40" y="115" dominant-baseline="central">stack the crawlers need</text>
+<circle class="mk4" cx="330" cy="106" r="8"/>
+<circle class="mk1" cx="450" cy="106" r="8"/>
+<circle class="mk1" cx="570" cy="106" r="8"/>
+<line class="hair" x1="40" y1="128" x2="630" y2="128" marker-end="none"/>
+<text class="t" x="40" y="141" dominant-baseline="central">爬虫卡死时的影响范围</text>
+<text class="ts" x="40" y="159" dominant-baseline="central">blast radius of a stuck crawl</text>
+<circle class="mk4" cx="330" cy="150" r="8"/>
+<circle class="mk1" cx="450" cy="150" r="8"/>
+<circle class="mk1" cx="570" cy="150" r="8"/>
+<line class="hair" x1="40" y1="172" x2="630" y2="172" marker-end="none"/>
+<text class="t" x="40" y="185" dominant-baseline="central">页面改版时的发版节奏</text>
+<text class="ts" x="40" y="203" dominant-baseline="central">releases when pages change</text>
+<circle class="mk4" cx="330" cy="194" r="8"/>
+<circle class="mk1" cx="450" cy="194" r="8"/>
+<circle class="mk3" cx="570" cy="194" r="8"/>
+<path class="mk2" d="M570 186 A8 8 0 0 1 570 202 Z"/>
+<line class="hair" x1="40" y1="216" x2="630" y2="216" marker-end="none"/>
+<text class="t" x="40" y="229" dominant-baseline="central">账号登录和浏览器会话</text>
+<text class="ts" x="40" y="247" dominant-baseline="central">accounts, browser sessions</text>
+<circle class="mk4" cx="330" cy="238" r="8"/>
+<circle class="mk1" cx="450" cy="238" r="8"/>
+<circle class="mk4" cx="570" cy="238" r="8"/>
+<line class="hair" x1="40" y1="260" x2="630" y2="260" marker-end="none"/>
+<text class="t" x="40" y="273" dominant-baseline="central">这个团队要部署和监控的服务</text>
+<text class="ts" x="40" y="291" dominant-baseline="central">services this team must run</text>
+<circle class="mk1" cx="330" cy="282" r="8"/>
+<circle class="mk4" cx="450" cy="282" r="8"/>
+<circle class="mk1" cx="570" cy="282" r="8"/>
+<line class="hair" x1="40" y1="304" x2="630" y2="304" marker-end="none"/>
+<text class="t" x="40" y="317" dominant-baseline="central">和开发文档现有设计的一致性</text>
+<text class="ts" x="40" y="335" dominant-baseline="central">match with the dev doc</text>
+<circle class="mk4" cx="330" cy="326" r="8"/>
+<circle class="mk1" cx="450" cy="326" r="8"/>
+<circle class="mk3" cx="570" cy="326" r="8"/>
+<path class="mk2" d="M570 318 A8 8 0 0 1 570 334 Z"/>
+<line class="hair" x1="40" y1="348" x2="630" y2="348" marker-end="none"/>
+<text class="t" x="40" y="361" dominant-baseline="central">小接口拉取，比如 SIS</text>
+<text class="ts" x="40" y="379" dominant-baseline="central">small pulls, e.g. SIS</text>
+<circle class="mk1" cx="330" cy="370" r="8"/>
+<circle class="mk3" cx="450" cy="370" r="8"/>
+<path class="mk2" d="M450 362 A8 8 0 0 1 450 378 Z"/>
+<circle class="mk3" cx="570" cy="370" r="8"/>
+<path class="mk2" d="M570 362 A8 8 0 0 1 570 378 Z"/>
+<line class="hair" x1="40" y1="392" x2="630" y2="392" marker-end="none"/>
+<text class="th" x="40" y="412" dominant-baseline="central">结论</text>
+<text class="ts" x="40" y="430" dominant-baseline="central">verdict</text>
+<text class="ts" x="330" y="410" text-anchor="middle" dominant-baseline="central">只适合小拉取</text>
+<text class="ts" x="330" y="428" text-anchor="middle" dominant-baseline="central">small pulls only</text>
+<text class="ts" x="450" y="410" text-anchor="middle" dominant-baseline="central">推荐</text>
+<text class="ts" x="450" y="428" text-anchor="middle" dominant-baseline="central">recommended</text>
+<text class="ts" x="570" y="410" text-anchor="middle" dominant-baseline="central">看数仓团队接不接</text>
+<text class="ts" x="570" y="428" text-anchor="middle" dominant-baseline="central">if they take it</text>
+<circle class="mk1" cx="44" cy="462" r="8"/>
+<text class="ts" x="58" y="462" dominant-baseline="central">合适 / fits</text>
+<circle class="mk3" cx="174" cy="462" r="8"/>
+<path class="mk2" d="M174 454 A8 8 0 0 1 174 470 Z"/>
+<text class="ts" x="188" y="462" dominant-baseline="central">部分合适 / partly</text>
+<circle class="mk4" cx="344" cy="462" r="8"/>
+<text class="ts" x="358" y="462" dominant-baseline="central">不合适 / falls short</text>
+</svg>

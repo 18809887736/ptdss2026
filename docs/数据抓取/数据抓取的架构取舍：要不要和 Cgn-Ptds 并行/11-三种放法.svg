@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="372" viewBox="0 0 680 372" role="img" style="max-width:100%;height:auto">
+<title>三种放法 / Three placements</title>
+<desc>A 把爬虫和 RPA 塞进 Cgn-Ptds 同一进程：部署最省事，但爬虫一卡整个系统受影响。B 抓取服务单独进程，靠接口和数仓交接：各自重启各自发版，代价是多一个服务要运维。C 披露数据全交给数仓团队，申报 RPA 仍然要有组件来对接。A puts the crawlers and RPA in the same process: fewest deployables, but a stuck crawler drags the app down. B runs capture as its own process and hands over through APIs and the warehouse: separate restarts and releases, at the price of one more service to run. C leaves disclosures to the warehouse team; the declaration RPA still needs a home.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+<path class="ah" d="M2 1.5 L8 5 L2 8.5" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<style>
+text{font-family:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+.bg{fill:#ffffff}
+.t{font-size:14px;fill:#1a1a1a}
+.ts{font-size:12px;fill:#666666}
+.th{font-size:14px;font-weight:500;fill:#1a1a1a}
+.box{fill:#ffffff;stroke:rgba(11,11,11,.16);stroke-width:.5px}
+.dsh{fill:none;stroke:rgba(11,11,11,.4);stroke-width:.5px;stroke-dasharray:6 4}
+.ld{fill:none;stroke:rgba(11,11,11,.3);stroke-width:.5px;stroke-dasharray:3 3}
+.hair{stroke:#e7e7e7;stroke-width:1px}
+.arr{fill:none;stroke:#666666;stroke-width:1.5px}
+.ah{stroke:#666666}
+.mk1,.mk2{fill:#0F6E56}
+.mk3{fill:none;stroke:#0F6E56;stroke-width:1px}
+.mk4{fill:none;stroke:#878787;stroke-width:1px}
+.c-teal>rect,rect.c-teal{fill:#E1F5EE;stroke:#0F6E56;stroke-width:.5px}
+.c-teal>.th{fill:#085041}
+.c-teal>.ts{fill:#0F6E56}
+.c-coral>rect,rect.c-coral{fill:#FAECE7;stroke:#993C1D;stroke-width:.5px}
+.c-coral>.th{fill:#712B13}
+.c-coral>.ts{fill:#993C1D}
+@media (prefers-color-scheme:dark){
+.bg{fill:#191919}
+.t,.th{fill:#efefef}
+.ts{fill:#9c9c9c}
+.box{fill:#1f1f1f;stroke:rgba(255,255,255,.16)}
+.dsh{stroke:rgba(255,255,255,.4)}
+.ld{stroke:rgba(255,255,255,.3)}
+.hair{stroke:#303030}
+.arr{stroke:#9c9c9c}
+.ah{stroke:#9c9c9c}
+.mk1,.mk2{fill:#5DCAA5}
+.mk3{stroke:#5DCAA5}
+.mk4{stroke:#B3B3B3}
+.c-teal>rect,rect.c-teal{fill:#085041;stroke:#5DCAA5;stroke-width:.5px}
+.c-teal>.th{fill:#9FE1CB}
+.c-teal>.ts{fill:#5DCAA5}
+.c-coral>rect,rect.c-coral{fill:#712B13;stroke:#F0997B;stroke-width:.5px}
+.c-coral>.th{fill:#F5C4B3}
+.c-coral>.ts{fill:#F0997B}
+}
+</style>
+<rect class="bg" width="680" height="372"/>
+<g>
+<rect class="dsh" x="40" y="32" width="186" height="300" rx="12"/>
+<text class="th" x="56" y="52" dominant-baseline="central">A 内嵌</text>
+<text class="ts" x="56" y="70" dominant-baseline="central">built in</text>
+<text class="ts" x="56" y="266" dominant-baseline="central">部署最省事；爬虫一卡</text>
+<text class="ts" x="56" y="282" dominant-baseline="central">整个系统跟着受影响</text>
+<text class="ts" x="56" y="304" dominant-baseline="central">one deployable; a stuck</text>
+<text class="ts" x="56" y="320" dominant-baseline="central">crawler stalls the app</text>
+</g>
+<g>
+<rect class="dsh" x="247" y="32" width="186" height="300" rx="12"/>
+<text class="th" x="263" y="52" dominant-baseline="central">B 并行（推荐）</text>
+<text class="ts" x="263" y="70" dominant-baseline="central">alongside; recommended</text>
+<text class="ts" x="263" y="266" dominant-baseline="central">各自重启、各自发版；</text>
+<text class="ts" x="263" y="282" dominant-baseline="central">要多部署和监控一个服务</text>
+<text class="ts" x="263" y="304" dominant-baseline="central">own restarts, releases;</text>
+<text class="ts" x="263" y="320" dominant-baseline="central">one more service to run</text>
+</g>
+<g>
+<rect class="dsh" x="454" y="32" width="186" height="300" rx="12"/>
+<text class="th" x="470" y="52" dominant-baseline="central">C 全交给数仓</text>
+<text class="ts" x="470" y="70" dominant-baseline="central">left to the warehouse</text>
+<text class="ts" x="470" y="266" dominant-baseline="central">披露数据可行；申报 RPA</text>
+<text class="ts" x="470" y="282" dominant-baseline="central">仍然要有组件来对接</text>
+<text class="ts" x="470" y="304" dominant-baseline="central">works for disclosures;</text>
+<text class="ts" x="470" y="320" dominant-baseline="central">RPA still needs a home</text>
+</g>
+<rect class="dsh" x="56" y="84" width="154" height="160" rx="8"/>
+<g class="c-teal">
+<rect class="" x="64" y="94" width="138" height="52" rx="8"/>
+<text class="th" x="133" y="111" text-anchor="middle" dominant-baseline="central">业务模块</text>
+<text class="ts" x="133" y="131" text-anchor="middle" dominant-baseline="central">business features</text>
+</g>
+<text class="ts" x="133" y="164" text-anchor="middle" dominant-baseline="central">同一进程 / same JVM</text>
+<g class="c-coral">
+<rect class="" x="64" y="182" width="138" height="52" rx="8"/>
+<text class="th" x="133" y="199" text-anchor="middle" dominant-baseline="central">爬虫 · RPA</text>
+<text class="ts" x="133" y="219" text-anchor="middle" dominant-baseline="central">in the same process</text>
+</g>
+<g class="c-teal">
+<rect class="" x="263" y="84" width="154" height="44" rx="8"/>
+<text class="th" x="340" y="97" text-anchor="middle" dominant-baseline="central">Cgn-Ptds</text>
+<text class="ts" x="340" y="115" text-anchor="middle" dominant-baseline="central">业务 + 同步任务</text>
+</g>
+<g class="c-coral">
+<rect class="" x="263" y="200" width="154" height="44" rx="8"/>
+<text class="th" x="340" y="213" text-anchor="middle" dominant-baseline="central">抓取服务</text>
+<text class="ts" x="340" y="231" text-anchor="middle" dominant-baseline="central">separate process</text>
+</g>
+<line class="arr" x1="277" y1="132" x2="277" y2="196" marker-end="url(#arrow)"/>
+<line class="arr" x1="419" y1="196" x2="419" y2="132" marker-end="url(#arrow)"/>
+<text class="ts" x="340" y="156" text-anchor="middle" dominant-baseline="central">接口 · 数仓</text>
+<text class="ts" x="340" y="174" text-anchor="middle" dominant-baseline="central">APIs, warehouse</text>
+<g class="c-coral">
+<rect class="" x="470" y="84" width="154" height="44" rx="8"/>
+<text class="th" x="547" y="97" text-anchor="middle" dominant-baseline="central">数仓团队的爬虫</text>
+<text class="ts" x="547" y="115" text-anchor="middle" dominant-baseline="central">their team</text>
+</g>
+<g>
+<rect class="box" x="470" y="144" width="154" height="44" rx="8"/>
+<text class="th" x="547" y="157" text-anchor="middle" dominant-baseline="central">数仓</text>
+<text class="ts" x="547" y="175" text-anchor="middle" dominant-baseline="central">warehouse</text>
+</g>
+<g class="c-teal">
+<rect class="" x="470" y="204" width="154" height="44" rx="8"/>
+<text class="th" x="547" y="217" text-anchor="middle" dominant-baseline="central">Cgn-Ptds</text>
+<text class="ts" x="547" y="235" text-anchor="middle" dominant-baseline="central">sync job only</text>
+</g>
+<line class="arr" x1="547" y1="130" x2="547" y2="142" marker-end="url(#arrow)"/>
+<line class="arr" x1="547" y1="190" x2="547" y2="202" marker-end="url(#arrow)"/>
+</svg>

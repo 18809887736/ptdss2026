@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="450" viewBox="0 0 680 450" role="img" style="max-width:100%;height:auto">
+<title>推荐的边界 / The recommended boundary</title>
+<desc>左边 Cgn-Ptds 只留数据进来之后的部分：同步任务、推送和回执接口、文件登记。右边抓取服务并行运行：披露数据爬虫、申报 RPA、结算单下载。中间是三条交接通道：数仓、任务与回执、文件目录。Cgn-Ptds 的表只由它自己写。Left: Cgn-Ptds keeps only what happens after data arrives: the sync job, the push and receipt APIs, the file registry. Right: the capture service runs alongside: disclosure crawlers, the declaration RPA, bill downloads. In between, three hand-off channels: the warehouse, task and receipt, the file drop. Only this system writes its own tables.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+<path class="ah" d="M2 1.5 L8 5 L2 8.5" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<style>
+text{font-family:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+.bg{fill:#ffffff}
+.t{font-size:14px;fill:#1a1a1a}
+.ts{font-size:12px;fill:#666666}
+.th{font-size:14px;font-weight:500;fill:#1a1a1a}
+.box{fill:#ffffff;stroke:rgba(11,11,11,.16);stroke-width:.5px}
+.dsh{fill:none;stroke:rgba(11,11,11,.4);stroke-width:.5px;stroke-dasharray:6 4}
+.ld{fill:none;stroke:rgba(11,11,11,.3);stroke-width:.5px;stroke-dasharray:3 3}
+.hair{stroke:#e7e7e7;stroke-width:1px}
+.arr{fill:none;stroke:#666666;stroke-width:1.5px}
+.ah{stroke:#666666}
+.mk1,.mk2{fill:#0F6E56}
+.mk3{fill:none;stroke:#0F6E56;stroke-width:1px}
+.mk4{fill:none;stroke:#878787;stroke-width:1px}
+.c-teal>rect,rect.c-teal{fill:#E1F5EE;stroke:#0F6E56;stroke-width:.5px}
+.c-teal>.th{fill:#085041}
+.c-teal>.ts{fill:#0F6E56}
+.c-coral>rect,rect.c-coral{fill:#FAECE7;stroke:#993C1D;stroke-width:.5px}
+.c-coral>.th{fill:#712B13}
+.c-coral>.ts{fill:#993C1D}
+@media (prefers-color-scheme:dark){
+.bg{fill:#191919}
+.t,.th{fill:#efefef}
+.ts{fill:#9c9c9c}
+.box{fill:#1f1f1f;stroke:rgba(255,255,255,.16)}
+.dsh{stroke:rgba(255,255,255,.4)}
+.ld{stroke:rgba(255,255,255,.3)}
+.hair{stroke:#303030}
+.arr{stroke:#9c9c9c}
+.ah{stroke:#9c9c9c}
+.mk1,.mk2{fill:#5DCAA5}
+.mk3{stroke:#5DCAA5}
+.mk4{stroke:#B3B3B3}
+.c-teal>rect,rect.c-teal{fill:#085041;stroke:#5DCAA5;stroke-width:.5px}
+.c-teal>.th{fill:#9FE1CB}
+.c-teal>.ts{fill:#5DCAA5}
+.c-coral>rect,rect.c-coral{fill:#712B13;stroke:#F0997B;stroke-width:.5px}
+.c-coral>.th{fill:#F5C4B3}
+.c-coral>.ts{fill:#F0997B}
+}
+</style>
+<rect class="bg" width="680" height="450"/>
+<g>
+<rect class="dsh" x="40" y="40" width="210" height="320" rx="12"/>
+<text class="th" x="56" y="62" dominant-baseline="central">Cgn-Ptds：只留消费端</text>
+<text class="ts" x="56" y="80" dominant-baseline="central">keeps the consuming side</text>
+</g>
+<g>
+<rect class="dsh" x="430" y="40" width="210" height="320" rx="12"/>
+<text class="th" x="446" y="62" dominant-baseline="central">抓取服务：并行运行</text>
+<text class="ts" x="446" y="80" dominant-baseline="central">capture service, separate</text>
+</g>
+<text class="th" x="340" y="62" text-anchor="middle" dominant-baseline="central">交接</text>
+<text class="ts" x="340" y="80" text-anchor="middle" dominant-baseline="central">hand-off</text>
+<g class="c-teal">
+<rect class="" x="56" y="104" width="178" height="56" rx="8"/>
+<text class="th" x="145" y="123" text-anchor="middle" dominant-baseline="central">同步任务</text>
+<text class="ts" x="145" y="143" text-anchor="middle" dominant-baseline="central">sync job (Quartz, 15 min)</text>
+</g>
+<g>
+<rect class="box" x="288" y="104" width="104" height="56" rx="8"/>
+<text class="th" x="340" y="123" text-anchor="middle" dominant-baseline="central">数仓</text>
+<text class="ts" x="340" y="143" text-anchor="middle" dominant-baseline="central">warehouse</text>
+</g>
+<g class="c-coral">
+<rect class="" x="446" y="104" width="178" height="56" rx="8"/>
+<text class="th" x="535" y="123" text-anchor="middle" dominant-baseline="central">披露数据爬虫</text>
+<text class="ts" x="535" y="143" text-anchor="middle" dominant-baseline="central">disclosure crawlers</text>
+</g>
+<g class="c-teal">
+<rect class="" x="56" y="198" width="178" height="56" rx="8"/>
+<text class="th" x="145" y="217" text-anchor="middle" dominant-baseline="central">推送、回执接口</text>
+<text class="ts" x="145" y="237" text-anchor="middle" dominant-baseline="central">push, receipt APIs</text>
+</g>
+<g>
+<rect class="box" x="288" y="198" width="104" height="56" rx="8"/>
+<text class="th" x="340" y="217" text-anchor="middle" dominant-baseline="central">任务回执</text>
+<text class="ts" x="340" y="237" text-anchor="middle" dominant-baseline="central">task queue</text>
+</g>
+<g class="c-coral">
+<rect class="" x="446" y="198" width="178" height="56" rx="8"/>
+<text class="th" x="535" y="217" text-anchor="middle" dominant-baseline="central">申报 RPA</text>
+<text class="ts" x="535" y="237" text-anchor="middle" dominant-baseline="central">declaration RPA</text>
+</g>
+<g class="c-teal">
+<rect class="" x="56" y="292" width="178" height="56" rx="8"/>
+<text class="th" x="145" y="311" text-anchor="middle" dominant-baseline="central">文件登记</text>
+<text class="ts" x="145" y="331" text-anchor="middle" dominant-baseline="central">file registry</text>
+</g>
+<g>
+<rect class="box" x="288" y="292" width="104" height="56" rx="8"/>
+<text class="th" x="340" y="311" text-anchor="middle" dominant-baseline="central">文件目录</text>
+<text class="ts" x="340" y="331" text-anchor="middle" dominant-baseline="central">file drop</text>
+</g>
+<g class="c-coral">
+<rect class="" x="446" y="292" width="178" height="56" rx="8"/>
+<text class="th" x="535" y="311" text-anchor="middle" dominant-baseline="central">结算单下载</text>
+<text class="ts" x="535" y="331" text-anchor="middle" dominant-baseline="central">bill file download</text>
+</g>
+<line class="arr" x1="444" y1="132" x2="394" y2="132" marker-end="url(#arrow)"/>
+<line class="arr" x1="286" y1="132" x2="236" y2="132" marker-end="url(#arrow)"/>
+<line class="arr" x1="236" y1="218" x2="286" y2="218" marker-end="url(#arrow)"/>
+<line class="arr" x1="286" y1="234" x2="236" y2="234" marker-end="url(#arrow)"/>
+<line class="arr" x1="394" y1="218" x2="444" y2="218" marker-end="url(#arrow)"/>
+<line class="arr" x1="444" y1="234" x2="394" y2="234" marker-end="url(#arrow)"/>
+<line class="arr" x1="444" y1="320" x2="394" y2="320" marker-end="url(#arrow)"/>
+<line class="arr" x1="286" y1="320" x2="236" y2="320" marker-end="url(#arrow)"/>
+<text class="ts" x="40" y="392" dominant-baseline="central">Cgn-Ptds 的表只由它自己写，抓取不直连它的数据库</text>
+<text class="ts" x="40" y="410" dominant-baseline="central">Only this system writes its own tables; the capture service never touches its database</text>
+</svg>

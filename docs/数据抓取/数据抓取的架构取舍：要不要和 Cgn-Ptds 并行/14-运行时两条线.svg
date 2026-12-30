@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="394" viewBox="0 0 680 394" role="img" style="max-width:100%;height:auto">
+<title>运行时的两条线 / The two flows at runtime</title>
+<desc>上线：披露数据每 15 分钟一批，抓取服务爬交易中心、写数仓，Cgn-Ptds 的同步任务用 Quartz 把数仓的数据写进本地表。下线：申报由用户操作触发，Cgn-Ptds 审核后推送，申报 RPA 轮询领任务、登录交易中心申报，再回执，Cgn-Ptds 更新状态。Top: every 15 minutes the capture service crawls the trading center and writes the warehouse; the sync job inside Cgn-Ptds, run by Quartz, copies it into local tables. Bottom: a declaration starts from a user action. Cgn-Ptds reviews and pushes, the RPA polls for the task, logs in and declares, then receipts; Cgn-Ptds updates the status.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+<path class="ah" d="M2 1.5 L8 5 L2 8.5" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<style>
+text{font-family:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+.bg{fill:#ffffff}
+.t{font-size:14px;fill:#1a1a1a}
+.ts{font-size:12px;fill:#666666}
+.th{font-size:14px;font-weight:500;fill:#1a1a1a}
+.box{fill:#ffffff;stroke:rgba(11,11,11,.16);stroke-width:.5px}
+.dsh{fill:none;stroke:rgba(11,11,11,.4);stroke-width:.5px;stroke-dasharray:6 4}
+.ld{fill:none;stroke:rgba(11,11,11,.3);stroke-width:.5px;stroke-dasharray:3 3}
+.hair{stroke:#e7e7e7;stroke-width:1px}
+.arr{fill:none;stroke:#666666;stroke-width:1.5px}
+.ah{stroke:#666666}
+.mk1,.mk2{fill:#0F6E56}
+.mk3{fill:none;stroke:#0F6E56;stroke-width:1px}
+.mk4{fill:none;stroke:#878787;stroke-width:1px}
+.c-teal>rect,rect.c-teal{fill:#E1F5EE;stroke:#0F6E56;stroke-width:.5px}
+.c-teal>.th{fill:#085041}
+.c-teal>.ts{fill:#0F6E56}
+.c-coral>rect,rect.c-coral{fill:#FAECE7;stroke:#993C1D;stroke-width:.5px}
+.c-coral>.th{fill:#712B13}
+.c-coral>.ts{fill:#993C1D}
+@media (prefers-color-scheme:dark){
+.bg{fill:#191919}
+.t,.th{fill:#efefef}
+.ts{fill:#9c9c9c}
+.box{fill:#1f1f1f;stroke:rgba(255,255,255,.16)}
+.dsh{stroke:rgba(255,255,255,.4)}
+.ld{stroke:rgba(255,255,255,.3)}
+.hair{stroke:#303030}
+.arr{stroke:#9c9c9c}
+.ah{stroke:#9c9c9c}
+.mk1,.mk2{fill:#5DCAA5}
+.mk3{stroke:#5DCAA5}
+.mk4{stroke:#B3B3B3}
+.c-teal>rect,rect.c-teal{fill:#085041;stroke:#5DCAA5;stroke-width:.5px}
+.c-teal>.th{fill:#9FE1CB}
+.c-teal>.ts{fill:#5DCAA5}
+.c-coral>rect,rect.c-coral{fill:#712B13;stroke:#F0997B;stroke-width:.5px}
+.c-coral>.th{fill:#F5C4B3}
+.c-coral>.ts{fill:#F0997B}
+}
+</style>
+<rect class="bg" width="680" height="394"/>
+<text class="th" x="40" y="48" dominant-baseline="central">披露数据：定时，每 15 分钟一批 / disclosures: scheduled, every 15 minutes</text>
+<g class="c-coral">
+<rect class="" x="40" y="68" width="132" height="56" rx="8"/>
+<text class="th" x="106" y="87" text-anchor="middle" dominant-baseline="central">爬交易中心</text>
+<text class="ts" x="106" y="107" text-anchor="middle" dominant-baseline="central">crawl the center</text>
+</g>
+<g>
+<rect class="box" x="196" y="68" width="132" height="56" rx="8"/>
+<text class="th" x="262" y="87" text-anchor="middle" dominant-baseline="central">写数仓</text>
+<text class="ts" x="262" y="107" text-anchor="middle" dominant-baseline="central">write warehouse</text>
+</g>
+<g class="c-teal">
+<rect class="" x="352" y="68" width="132" height="56" rx="8"/>
+<text class="th" x="418" y="87" text-anchor="middle" dominant-baseline="central">同步任务</text>
+<text class="ts" x="418" y="107" text-anchor="middle" dominant-baseline="central">sync job, Quartz</text>
+</g>
+<g class="c-teal">
+<rect class="" x="508" y="68" width="132" height="56" rx="8"/>
+<text class="th" x="574" y="87" text-anchor="middle" dominant-baseline="central">本地表 + 日志</text>
+<text class="ts" x="574" y="107" text-anchor="middle" dominant-baseline="central">tables, sync log</text>
+</g>
+<line class="arr" x1="174" y1="96" x2="194" y2="96" marker-end="url(#arrow)"/>
+<line class="arr" x1="330" y1="96" x2="350" y2="96" marker-end="url(#arrow)"/>
+<line class="arr" x1="486" y1="96" x2="506" y2="96" marker-end="url(#arrow)"/>
+<line class="ld" x1="340" y1="60" x2="340" y2="156" marker-end="none"/>
+<text class="ts" x="184" y="148" text-anchor="middle" dominant-baseline="central">抓取服务（并行）/ capture service</text>
+<text class="ts" x="496" y="148" text-anchor="middle" dominant-baseline="central">Cgn-Ptds 内 / inside Cgn-Ptds</text>
+<text class="th" x="40" y="196" dominant-baseline="central">申报：用户操作触发 / declaration: triggered by the user</text>
+<g class="c-teal">
+<rect class="" x="40" y="216" width="132" height="56" rx="8"/>
+<text class="th" x="106" y="235" text-anchor="middle" dominant-baseline="central">审核后推送</text>
+<text class="ts" x="106" y="255" text-anchor="middle" dominant-baseline="central">submit and review</text>
+</g>
+<g class="c-coral">
+<rect class="" x="196" y="216" width="132" height="56" rx="8"/>
+<text class="th" x="262" y="235" text-anchor="middle" dominant-baseline="central">RPA 领任务</text>
+<text class="ts" x="262" y="255" text-anchor="middle" dominant-baseline="central">polls for tasks</text>
+</g>
+<g class="c-coral">
+<rect class="" x="352" y="216" width="132" height="56" rx="8"/>
+<text class="th" x="418" y="235" text-anchor="middle" dominant-baseline="central">登录并申报</text>
+<text class="ts" x="418" y="255" text-anchor="middle" dominant-baseline="central">log in, declare</text>
+</g>
+<g class="c-teal">
+<rect class="" x="508" y="216" width="132" height="56" rx="8"/>
+<text class="th" x="574" y="235" text-anchor="middle" dominant-baseline="central">回执，更新状态</text>
+<text class="ts" x="574" y="255" text-anchor="middle" dominant-baseline="central">receipt, status</text>
+</g>
+<line class="arr" x1="174" y1="244" x2="194" y2="244" marker-end="url(#arrow)"/>
+<line class="arr" x1="330" y1="244" x2="350" y2="244" marker-end="url(#arrow)"/>
+<line class="arr" x1="486" y1="244" x2="506" y2="244" marker-end="url(#arrow)"/>
+<line class="ld" x1="184" y1="208" x2="184" y2="304" marker-end="none"/>
+<line class="ld" x1="496" y1="208" x2="496" y2="304" marker-end="none"/>
+<text class="ts" x="106" y="296" text-anchor="middle" dominant-baseline="central">Cgn-Ptds 内</text>
+<text class="ts" x="420" y="292" text-anchor="middle" dominant-baseline="central">抓取服务（并行）</text>
+<text class="ts" x="420" y="310" text-anchor="middle" dominant-baseline="central">capture service</text>
+<text class="ts" x="574" y="296" text-anchor="middle" dominant-baseline="central">Cgn-Ptds 内</text>
+<text class="ts" x="40" y="334" dominant-baseline="central">任务由 RPA 主动轮询领取，可以先不上消息队列；回执失败发短信</text>
+<text class="ts" x="40" y="352" dominant-baseline="central">The RPA polls for tasks, so a queue can wait; a failed receipt sends an SMS</text>
+</svg>

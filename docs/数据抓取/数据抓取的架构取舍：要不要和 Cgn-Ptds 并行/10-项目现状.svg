@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="396" viewBox="0 0 680 396" role="img" style="max-width:100%;height:auto">
+<title>今天仓库里的全貌 / What the repository looks like today</title>
+<desc>左边是 Cgn-Ptds 单体：前端、六个 Maven 模块、待建的业务模块。右边是仓库里已经独立的三个服务：短信服务已在仓库里，识别服务和算法服务还在规划里。下面的问题是二期的数据抓取放进单体还是并行。Left: the Cgn-Ptds monolith with its front end, six Maven modules and the business module still to be built. Right: three services that are already separate, one in the repository and two planned. The question below is where phase 2 data capture should go.</desc>
+<style>
+text{font-family:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+.bg{fill:#ffffff}
+.t{font-size:14px;fill:#1a1a1a}
+.ts{font-size:12px;fill:#666666}
+.th{font-size:14px;font-weight:500;fill:#1a1a1a}
+.box{fill:#ffffff;stroke:rgba(11,11,11,.16);stroke-width:.5px}
+.dsh{fill:none;stroke:rgba(11,11,11,.4);stroke-width:.5px;stroke-dasharray:6 4}
+.ld{fill:none;stroke:rgba(11,11,11,.3);stroke-width:.5px;stroke-dasharray:3 3}
+.hair{stroke:#e7e7e7;stroke-width:1px}
+.arr{fill:none;stroke:#666666;stroke-width:1.5px}
+.ah{stroke:#666666}
+.mk1,.mk2{fill:#0F6E56}
+.mk3{fill:none;stroke:#0F6E56;stroke-width:1px}
+.mk4{fill:none;stroke:#878787;stroke-width:1px}
+.c-gray>rect,rect.c-gray{fill:#EFEFEF;stroke:#5E5E5E;stroke-width:.5px}
+.c-gray>.th{fill:#444444}
+.c-gray>.ts{fill:#5E5E5E}
+@media (prefers-color-scheme:dark){
+.bg{fill:#191919}
+.t,.th{fill:#efefef}
+.ts{fill:#9c9c9c}
+.box{fill:#1f1f1f;stroke:rgba(255,255,255,.16)}
+.dsh{stroke:rgba(255,255,255,.4)}
+.ld{stroke:rgba(255,255,255,.3)}
+.hair{stroke:#303030}
+.arr{stroke:#9c9c9c}
+.ah{stroke:#9c9c9c}
+.mk1,.mk2{fill:#5DCAA5}
+.mk3{stroke:#5DCAA5}
+.mk4{stroke:#B3B3B3}
+.c-gray>rect,rect.c-gray{fill:#444444;stroke:#B3B3B3;stroke-width:.5px}
+.c-gray>.th{fill:#D1D1D1}
+.c-gray>.ts{fill:#B3B3B3}
+}
+</style>
+<rect class="bg" width="680" height="396"/>
+<g>
+<rect class="dsh" x="40" y="40" width="330" height="224" rx="12"/>
+<text class="th" x="60" y="64" dominant-baseline="central">Cgn-Ptds：一个单体应用</text>
+<text class="ts" x="60" y="82" dominant-baseline="central">Spring Boot 3.5.16 · Java 17</text>
+</g>
+<g>
+<rect class="box" x="60" y="100" width="290" height="44" rx="8"/>
+<text class="th" x="205" y="113" text-anchor="middle" dominant-baseline="central">cgn-ptds-ui 前端</text>
+<text class="ts" x="205" y="131" text-anchor="middle" dominant-baseline="central">Vue 3 · Element Plus · ECharts</text>
+</g>
+<g>
+<rect class="box" x="60" y="152" width="290" height="44" rx="8"/>
+<text class="th" x="205" y="165" text-anchor="middle" dominant-baseline="central">后端 6 个 Maven 模块</text>
+<text class="ts" x="205" y="183" text-anchor="middle" dominant-baseline="central">admin, framework, system, quartz…</text>
+</g>
+<g>
+<rect class="box" x="60" y="204" width="290" height="44" rx="8" stroke-dasharray="4 3"/>
+<text class="th" x="205" y="217" text-anchor="middle" dominant-baseline="central">cgn-ptds-trade 业务模块</text>
+<text class="ts" x="205" y="235" text-anchor="middle" dominant-baseline="central">待建，业务代码都放这里 / not built yet</text>
+</g>
+<g>
+<rect class="dsh" x="386" y="40" width="254" height="224" rx="12"/>
+<text class="th" x="402" y="64" dominant-baseline="central">已经并行的服务</text>
+<text class="ts" x="402" y="82" dominant-baseline="central">already separate</text>
+</g>
+<g class="c-gray">
+<rect class="" x="402" y="100" width="222" height="44" rx="8"/>
+<text class="th" x="513" y="113" text-anchor="middle" dominant-baseline="central">Sms 短信服务</text>
+<text class="ts" x="513" y="131" text-anchor="middle" dominant-baseline="central">独立服务，已在仓库 / in the repo</text>
+</g>
+<g class="c-gray">
+<rect class="" x="402" y="152" width="222" height="44" rx="8"/>
+<text class="th" x="513" y="165" text-anchor="middle" dominant-baseline="central">识别服务</text>
+<text class="ts" x="513" y="183" text-anchor="middle" dominant-baseline="central">一期规划 / planned, phase 1</text>
+</g>
+<g class="c-gray">
+<rect class="" x="402" y="204" width="222" height="44" rx="8"/>
+<text class="th" x="513" y="217" text-anchor="middle" dominant-baseline="central">算法服务</text>
+<text class="ts" x="513" y="235" text-anchor="middle" dominant-baseline="central">三期规划 / planned, phase 3</text>
+</g>
+<g>
+<rect class="dsh" x="40" y="292" width="600" height="64" rx="12"/>
+<text class="th" x="56" y="314" dominant-baseline="central">数据抓取（二期）：放进单体，还是并行？</text>
+<text class="ts" x="56" y="334" dominant-baseline="central">Data capture (phase 2): inside the monolith, or alongside it?</text>
+</g>
+</svg>
