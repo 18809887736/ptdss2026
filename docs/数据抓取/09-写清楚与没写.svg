@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="420" viewBox="0 0 680 420" role="img" style="max-width:100%;height:auto">
+<title>写清楚了什么、缺什么 / What is documented and what is missing</title>
+<desc>写清楚了三处，都是数据进来之后的事：五类数据来源、落表与来源标识、推送与回执接口。没写的十项都在数据怎么进来这一段：抓哪些页面、怎么登录、怎么解析、数仓映射表、抓取频率、任务怎么交付、怎么触发回读、同步任务配置、修正后价格、气象和合约系统。Three places are documented, all about what happens after data arrives: the five sources, storage rules and source tags, and the push and receipt APIs. Ten items are missing, all about how data gets in: which pages, login, parsing, the warehouse mapping table, frequency, task hand-off, read-back triggers, sync job setup, corrected prices, weather and contract systems.</desc>
+<style>
+text{font-family:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+.bg{fill:#ffffff}
+.t{font-size:14px;fill:#1a1a1a}
+.ts{font-size:12px;fill:#666666}
+.th{font-size:14px;font-weight:500;fill:#1a1a1a}
+.box{fill:#ffffff;stroke:rgba(11,11,11,.16);stroke-width:.5px}
+.sw{stroke:rgba(11,11,11,.55);stroke-width:1px}
+.dsh{fill:none;stroke:rgba(11,11,11,.4);stroke-width:.5px;stroke-dasharray:6 4}
+.ld{fill:none;stroke:rgba(11,11,11,.3);stroke-width:.5px;stroke-dasharray:3 3}
+.hair{stroke:#e7e7e7;stroke-width:1px}
+.arr{fill:none;stroke:#666666;stroke-width:1.5px}
+.ah{stroke:#666666}
+.c-teal>rect,rect.c-teal{fill:#E1F5EE;stroke:#0F6E56;stroke-width:.5px}
+.c-teal>.th{fill:#085041}
+.c-teal>.ts{fill:#0F6E56}
+.c-amber>rect,rect.c-amber{fill:#FAEEDA;stroke:#854F0B;stroke-width:.5px}
+.c-amber>.th{fill:#633806}
+.c-amber>.ts{fill:#854F0B}
+@media (prefers-color-scheme:dark){
+.bg{fill:#191919}
+.t,.th{fill:#efefef}
+.ts{fill:#9c9c9c}
+.box{fill:#1f1f1f;stroke:rgba(255,255,255,.16)}
+.sw{stroke:rgba(255,255,255,.55)}
+.dsh{stroke:rgba(255,255,255,.4)}
+.ld{stroke:rgba(255,255,255,.3)}
+.hair{stroke:#303030}
+.arr{stroke:#9c9c9c}
+.ah{stroke:#9c9c9c}
+.c-teal>rect,rect.c-teal{fill:#085041;stroke:#5DCAA5;stroke-width:.5px}
+.c-teal>.th{fill:#9FE1CB}
+.c-teal>.ts{fill:#5DCAA5}
+.c-amber>rect,rect.c-amber{fill:#633806;stroke:#EF9F27;stroke-width:.5px}
+.c-amber>.th{fill:#FAC775}
+.c-amber>.ts{fill:#EF9F27}
+}
+
+</style>
+<rect class="bg" width="680" height="420"/>
+<g>
+<rect class="dsh" x="40" y="40" width="230" height="340" rx="12"/>
+<text class="th" x="56" y="64" dominant-baseline="central">写清楚了</text>
+<text class="ts" x="56" y="84" dominant-baseline="central">Documented</text>
+<text class="ts" x="56" y="102" dominant-baseline="central">数据进来之后 / after data arrives</text>
+</g>
+<g class="c-teal">
+<rect class="" x="56" y="118" width="198" height="52" rx="8"/>
+<text class="th" x="155" y="135" text-anchor="middle" dominant-baseline="central">五类数据来源</text>
+<text class="ts" x="155" y="155" text-anchor="middle" dominant-baseline="central">five sources (5.4)</text>
+</g>
+<g class="c-teal">
+<rect class="" x="56" y="178" width="198" height="52" rx="8"/>
+<text class="th" x="155" y="195" text-anchor="middle" dominant-baseline="central">落表、来源标识、同步日志</text>
+<text class="ts" x="155" y="215" text-anchor="middle" dominant-baseline="central">storage rules (5.2–5.3)</text>
+</g>
+<g class="c-teal">
+<rect class="" x="56" y="238" width="198" height="52" rx="8"/>
+<text class="th" x="155" y="255" text-anchor="middle" dominant-baseline="central">推送与回执接口</text>
+<text class="ts" x="155" y="275" text-anchor="middle" dominant-baseline="central">push and receipt APIs</text>
+</g>
+<text class="ts" x="56" y="322" dominant-baseline="central">写得具体的就是这三处</text>
+<text class="ts" x="56" y="340" dominant-baseline="central">the three places spelled out</text>
+<g>
+<rect class="dsh" x="286" y="40" width="354" height="340" rx="12"/>
+<text class="th" x="302" y="64" dominant-baseline="central">没写</text>
+<text class="ts" x="302" y="84" dominant-baseline="central">Not documented</text>
+<text class="ts" x="302" y="102" dominant-baseline="central">数据怎么进来 / how data gets in</text>
+</g>
+<g class="c-amber">
+<rect class="" x="302" y="118" width="157" height="44" rx="4"/>
+<text class="th" x="380.5" y="131" text-anchor="middle" dominant-baseline="central">抓哪些页面</text>
+<text class="ts" x="380.5" y="149" text-anchor="middle" dominant-baseline="central">which pages</text>
+</g>
+<g class="c-amber">
+<rect class="" x="467" y="118" width="157" height="44" rx="4"/>
+<text class="th" x="545.5" y="131" text-anchor="middle" dominant-baseline="central">怎么登录</text>
+<text class="ts" x="545.5" y="149" text-anchor="middle" dominant-baseline="central">login method</text>
+</g>
+<g class="c-amber">
+<rect class="" x="302" y="170" width="157" height="44" rx="4"/>
+<text class="th" x="380.5" y="183" text-anchor="middle" dominant-baseline="central">怎么解析</text>
+<text class="ts" x="380.5" y="201" text-anchor="middle" dominant-baseline="central">parsing rules</text>
+</g>
+<g class="c-amber">
+<rect class="" x="467" y="170" width="157" height="44" rx="4"/>
+<text class="th" x="545.5" y="183" text-anchor="middle" dominant-baseline="central">数仓映射表</text>
+<text class="ts" x="545.5" y="201" text-anchor="middle" dominant-baseline="central">warehouse mapping</text>
+</g>
+<g class="c-amber">
+<rect class="" x="302" y="222" width="157" height="44" rx="4"/>
+<text class="th" x="380.5" y="235" text-anchor="middle" dominant-baseline="central">抓取频率</text>
+<text class="ts" x="380.5" y="253" text-anchor="middle" dominant-baseline="central">frequency (2 spots)</text>
+</g>
+<g class="c-amber">
+<rect class="" x="467" y="222" width="157" height="44" rx="4"/>
+<text class="th" x="545.5" y="235" text-anchor="middle" dominant-baseline="central">任务怎么交付</text>
+<text class="ts" x="545.5" y="253" text-anchor="middle" dominant-baseline="central">task hand-off</text>
+</g>
+<g class="c-amber">
+<rect class="" x="302" y="274" width="157" height="44" rx="4"/>
+<text class="th" x="380.5" y="287" text-anchor="middle" dominant-baseline="central">怎么触发回读</text>
+<text class="ts" x="380.5" y="305" text-anchor="middle" dominant-baseline="central">read-back trigger</text>
+</g>
+<g class="c-amber">
+<rect class="" x="467" y="274" width="157" height="44" rx="4"/>
+<text class="th" x="545.5" y="287" text-anchor="middle" dominant-baseline="central">同步任务配置</text>
+<text class="ts" x="545.5" y="305" text-anchor="middle" dominant-baseline="central">sync job setup</text>
+</g>
+<g class="c-amber">
+<rect class="" x="302" y="326" width="157" height="44" rx="4"/>
+<text class="th" x="380.5" y="339" text-anchor="middle" dominant-baseline="central">修正后价格</text>
+<text class="ts" x="380.5" y="357" text-anchor="middle" dominant-baseline="central">corrected price</text>
+</g>
+<g class="c-amber">
+<rect class="" x="467" y="326" width="157" height="44" rx="4"/>
+<text class="th" x="545.5" y="339" text-anchor="middle" dominant-baseline="central">气象、合约系统</text>
+<text class="ts" x="545.5" y="357" text-anchor="middle" dominant-baseline="central">weather, contracts</text>
+</g>
+</svg>

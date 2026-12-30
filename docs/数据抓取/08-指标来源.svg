@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="454" viewBox="0 0 680 454" role="img" style="max-width:100%;height:auto">
+<title>哪些指标是爬虫来的 / Which indicators come from the crawler</title>
+<desc>来源字典有七个值：CRAWLER 和 GRID 的值由爬虫采集，FIT 是爬虫没有预测值时算法补的，其余四个与爬虫无关。指标字典 51 个指标按来源拆分：只有爬虫值 26 个，公式计算 13 个，爬虫值加预测值 7 个，算法预测 4 个，只有电网预测 1 个；合计 33 个含 CRAWLER。The source dictionary has seven values: CRAWLER and GRID are collected by the crawler, FIT is the algorithm's fallback, the other four do not involve it. The 51 indicators split as crawler-only 26, calculated 13, crawler plus forecast 7, algorithm 4, grid forecast only 1; 33 list CRAWLER in all.</desc>
+<style>
+text{font-family:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+.bg{fill:#ffffff}
+.t{font-size:14px;fill:#1a1a1a}
+.ts{font-size:12px;fill:#666666}
+.th{font-size:14px;font-weight:500;fill:#1a1a1a}
+.box{fill:#ffffff;stroke:rgba(11,11,11,.16);stroke-width:.5px}
+.sw{stroke:rgba(11,11,11,.55);stroke-width:1px}
+.dsh{fill:none;stroke:rgba(11,11,11,.4);stroke-width:.5px;stroke-dasharray:6 4}
+.ld{fill:none;stroke:rgba(11,11,11,.3);stroke-width:.5px;stroke-dasharray:3 3}
+.hair{stroke:#e7e7e7;stroke-width:1px}
+.arr{fill:none;stroke:#666666;stroke-width:1.5px}
+.ah{stroke:#666666}
+.c-coral>rect,rect.c-coral{fill:#FAECE7;stroke:#993C1D;stroke-width:.5px}
+.c-coral>.th{fill:#712B13}
+.c-coral>.ts{fill:#993C1D}
+.c-gray>rect,rect.c-gray{fill:#EFEFEF;stroke:#5E5E5E;stroke-width:.5px}
+.c-gray>.th{fill:#444444}
+.c-gray>.ts{fill:#5E5E5E}
+@media (prefers-color-scheme:dark){
+.bg{fill:#191919}
+.t,.th{fill:#efefef}
+.ts{fill:#9c9c9c}
+.box{fill:#1f1f1f;stroke:rgba(255,255,255,.16)}
+.sw{stroke:rgba(255,255,255,.55)}
+.dsh{stroke:rgba(255,255,255,.4)}
+.ld{stroke:rgba(255,255,255,.3)}
+.hair{stroke:#303030}
+.arr{stroke:#9c9c9c}
+.ah{stroke:#9c9c9c}
+.c-coral>rect,rect.c-coral{fill:#712B13;stroke:#F0997B;stroke-width:.5px}
+.c-coral>.th{fill:#F5C4B3}
+.c-coral>.ts{fill:#F0997B}
+.c-gray>rect,rect.c-gray{fill:#444444;stroke:#B3B3B3;stroke-width:.5px}
+.c-gray>.th{fill:#D1D1D1}
+.c-gray>.ts{fill:#B3B3B3}
+}
+.b1{fill:#D85A30}
+.b2{fill:#878787}
+</style>
+<rect class="bg" width="680" height="454"/>
+<g class="c-coral">
+<rect class="" x="43" y="36" width="78" height="46" rx="4"/>
+<text class="th" x="82" y="51" text-anchor="middle" dominant-baseline="central">CRAWLER</text>
+<text class="ts" x="82" y="69" text-anchor="middle" dominant-baseline="central">爬虫</text>
+</g>
+<g class="c-coral">
+<rect class="" x="129" y="36" width="78" height="46" rx="4"/>
+<text class="th" x="168" y="51" text-anchor="middle" dominant-baseline="central">GRID</text>
+<text class="ts" x="168" y="69" text-anchor="middle" dominant-baseline="central">电网预测</text>
+</g>
+<g class="c-gray">
+<rect class="" x="215" y="36" width="78" height="46" rx="4"/>
+<text class="th" x="254" y="51" text-anchor="middle" dominant-baseline="central">FIT</text>
+<text class="ts" x="254" y="69" text-anchor="middle" dominant-baseline="central">算法拟合</text>
+</g>
+<g class="c-gray">
+<rect class="" x="301" y="36" width="78" height="46" rx="4"/>
+<text class="th" x="340" y="51" text-anchor="middle" dominant-baseline="central">ALGO</text>
+<text class="ts" x="340" y="69" text-anchor="middle" dominant-baseline="central">算法预测</text>
+</g>
+<g class="c-gray">
+<rect class="" x="387" y="36" width="78" height="46" rx="4"/>
+<text class="th" x="426" y="51" text-anchor="middle" dominant-baseline="central">SIS</text>
+<text class="ts" x="426" y="69" text-anchor="middle" dominant-baseline="central">内部系统</text>
+</g>
+<g class="c-gray">
+<rect class="" x="473" y="36" width="78" height="46" rx="4"/>
+<text class="th" x="512" y="51" text-anchor="middle" dominant-baseline="central">MANUAL</text>
+<text class="ts" x="512" y="69" text-anchor="middle" dominant-baseline="central">人工录入</text>
+</g>
+<g class="c-gray">
+<rect class="" x="559" y="36" width="78" height="46" rx="4"/>
+<text class="th" x="598" y="51" text-anchor="middle" dominant-baseline="central">CALC</text>
+<text class="ts" x="598" y="69" text-anchor="middle" dominant-baseline="central">公式计算</text>
+</g>
+<text class="ts" x="40" y="104" dominant-baseline="central">CRAWLER、GRID 的值由爬虫采集；FIT 是爬虫没有预测值时的算法补位</text>
+<text class="ts" x="40" y="122" dominant-baseline="central">CRAWLER and GRID come from the crawler; FIT is the algorithm's fallback</text>
+<text class="th" x="40" y="152" dominant-baseline="central">51 个指标按数据来源拆分 / The 51 indicators by source</text>
+<rect class="b1" x="40" y="168" width="12" height="12" rx="2"/>
+<text class="ts" x="58" y="174" dominant-baseline="central">和爬虫有关 / crawler-related</text>
+<rect class="b2" x="250" y="168" width="12" height="12" rx="2"/>
+<text class="ts" x="268" y="174" dominant-baseline="central">其它 / other</text>
+<line class="hair" x1="210" y1="196" x2="210" y2="384" marker-end="none"/>
+<g><title>只有爬虫值：26 个，共 51 个 / 26 of 51</title>
+<text class="th" x="40" y="205" dominant-baseline="central">只有爬虫值</text>
+<text class="ts" x="40" y="223" dominant-baseline="central">crawler only</text>
+<path class="b1" d="M210 206 h376 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-376 z"/>
+<text class="th" x="600" y="214" dominant-baseline="central">26</text>
+</g>
+<g><title>公式计算：13 个，共 51 个 / 13 of 51</title>
+<text class="th" x="40" y="245" dominant-baseline="central">公式计算</text>
+<text class="ts" x="40" y="263" dominant-baseline="central">calculated</text>
+<path class="b2" d="M210 246 h186 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-186 z"/>
+<text class="th" x="410" y="254" dominant-baseline="central">13</text>
+</g>
+<g><title>爬虫值加预测值：7 个，共 51 个 / 7 of 51</title>
+<text class="th" x="40" y="285" dominant-baseline="central">爬虫值加预测值</text>
+<text class="ts" x="40" y="303" dominant-baseline="central">crawler + forecast</text>
+<path class="b1" d="M210 286 h98 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-98 z"/>
+<text class="th" x="322" y="294" dominant-baseline="central">7</text>
+</g>
+<g><title>算法预测：4 个，共 51 个 / 4 of 51</title>
+<text class="th" x="40" y="325" dominant-baseline="central">算法预测</text>
+<text class="ts" x="40" y="343" dominant-baseline="central">algorithm</text>
+<path class="b2" d="M210 326 h54 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-54 z"/>
+<text class="th" x="278" y="334" dominant-baseline="central">4</text>
+</g>
+<g><title>只有电网预测：1 个，共 51 个 / 1 of 51</title>
+<text class="th" x="40" y="365" dominant-baseline="central">只有电网预测</text>
+<text class="ts" x="40" y="383" dominant-baseline="central">grid forecast only</text>
+<path class="b2" d="M210 366 h11 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-11 z"/>
+<text class="th" x="235" y="374" dominant-baseline="central">1</text>
+</g>
+<text class="ts" x="40" y="414" dominant-baseline="central">数据来自开发文档 5.3（行 1211–1268）/ source: dev doc 5.3, lines 1211–1268</text>
+</svg>

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="430" viewBox="0 0 680 430" role="img" style="max-width:100%;height:auto">
+<title>时序宽表的一条记录 / One row of the time-series table</title>
+<desc>一条记录由指标、对象、日期、版本、来源五个键加 96 个时点值组成。实时值的来源是 CRAWLER；预测值二选一：爬虫有电网预测值时来源是 GRID，没有时由算法补 FIT。A row is indicator, object, date, version and source, plus 96 point values. Real-time values come from the crawler. A forecast is one of two: GRID when the crawler has the grid forecast, FIT when the algorithm fills in.</desc>
+<style>
+text{font-family:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+.bg{fill:#ffffff}
+.t{font-size:14px;fill:#1a1a1a}
+.ts{font-size:12px;fill:#666666}
+.th{font-size:14px;font-weight:500;fill:#1a1a1a}
+.box{fill:#ffffff;stroke:rgba(11,11,11,.16);stroke-width:.5px}
+.sw{stroke:rgba(11,11,11,.55);stroke-width:1px}
+.dsh{fill:none;stroke:rgba(11,11,11,.4);stroke-width:.5px;stroke-dasharray:6 4}
+.ld{fill:none;stroke:rgba(11,11,11,.3);stroke-width:.5px;stroke-dasharray:3 3}
+.hair{stroke:#e7e7e7;stroke-width:1px}
+.arr{fill:none;stroke:#666666;stroke-width:1.5px}
+.ah{stroke:#666666}
+.c-coral>rect,rect.c-coral{fill:#FAECE7;stroke:#993C1D;stroke-width:.5px}
+.c-coral>.th{fill:#712B13}
+.c-coral>.ts{fill:#993C1D}
+.c-gray>rect,rect.c-gray{fill:#EFEFEF;stroke:#5E5E5E;stroke-width:.5px}
+.c-gray>.th{fill:#444444}
+.c-gray>.ts{fill:#5E5E5E}
+@media (prefers-color-scheme:dark){
+.bg{fill:#191919}
+.t,.th{fill:#efefef}
+.ts{fill:#9c9c9c}
+.box{fill:#1f1f1f;stroke:rgba(255,255,255,.16)}
+.sw{stroke:rgba(255,255,255,.55)}
+.dsh{stroke:rgba(255,255,255,.4)}
+.ld{stroke:rgba(255,255,255,.3)}
+.hair{stroke:#303030}
+.arr{stroke:#9c9c9c}
+.ah{stroke:#9c9c9c}
+.c-coral>rect,rect.c-coral{fill:#712B13;stroke:#F0997B;stroke-width:.5px}
+.c-coral>.th{fill:#F5C4B3}
+.c-coral>.ts{fill:#F0997B}
+.c-gray>rect,rect.c-gray{fill:#444444;stroke:#B3B3B3;stroke-width:.5px}
+.c-gray>.th{fill:#D1D1D1}
+.c-gray>.ts{fill:#B3B3B3}
+}
+
+</style>
+<rect class="bg" width="680" height="430"/>
+<text class="ts" x="40" y="34" dominant-baseline="central">一条记录 = 指标 × 对象 × 日期 × 版本 × 来源，再加 96 个时点值</text>
+<text class="ts" x="40" y="52" dominant-baseline="central">One row = indicator × object × date × version × source, plus 96 point values</text>
+<g>
+<rect class="box" x="40" y="68" width="600" height="64" rx="8"/>
+<line class="hair" x1="110" y1="68" x2="110" y2="132" marker-end="none"/>
+<line class="hair" x1="180" y1="68" x2="180" y2="132" marker-end="none"/>
+<line class="hair" x1="250" y1="68" x2="250" y2="132" marker-end="none"/>
+<line class="hair" x1="320" y1="68" x2="320" y2="132" marker-end="none"/>
+<text class="th" x="75" y="88" text-anchor="middle" dominant-baseline="central">指标</text>
+<text class="ts" x="75" y="112" text-anchor="middle" dominant-baseline="central">indicator</text>
+<text class="th" x="145" y="88" text-anchor="middle" dominant-baseline="central">对象</text>
+<text class="ts" x="145" y="112" text-anchor="middle" dominant-baseline="central">object</text>
+<text class="th" x="215" y="88" text-anchor="middle" dominant-baseline="central">日期</text>
+<text class="ts" x="215" y="112" text-anchor="middle" dominant-baseline="central">date</text>
+<text class="th" x="285" y="88" text-anchor="middle" dominant-baseline="central">版本</text>
+<text class="ts" x="285" y="112" text-anchor="middle" dominant-baseline="central">version</text>
+<rect class="box sw" x="323" y="72" width="64" height="56" rx="4"/>
+<text class="th" x="355" y="88" text-anchor="middle" dominant-baseline="central">来源</text>
+<text class="ts" x="355" y="112" text-anchor="middle" dominant-baseline="central">source</text>
+<text class="th" x="515" y="88" text-anchor="middle" dominant-baseline="central">p001 … p096</text>
+<text class="ts" x="515" y="112" text-anchor="middle" dominant-baseline="central">96 point values</text>
+</g>
+<g class="c-coral">
+<rect class="" x="40" y="164" width="470" height="56" rx="8"/>
+<text class="th" x="275" y="183" text-anchor="middle" dominant-baseline="central">RT + CRAWLER：实时值，爬虫披露的实际值</text>
+<text class="ts" x="275" y="203" text-anchor="middle" dominant-baseline="central">Real-time actual value from the crawler</text>
+</g>
+<g class="c-coral">
+<rect class="" x="40" y="236" width="470" height="56" rx="8"/>
+<text class="th" x="275" y="255" text-anchor="middle" dominant-baseline="central">D1 + GRID：爬虫有电网预测值，就落这一条</text>
+<text class="ts" x="275" y="275" text-anchor="middle" dominant-baseline="central">Grid forecast, stored when the crawler has it</text>
+</g>
+<g class="c-gray">
+<rect class="" x="40" y="308" width="470" height="56" rx="8"/>
+<text class="th" x="275" y="327" text-anchor="middle" dominant-baseline="central">D1 + FIT：爬虫没有预测值时，由算法补这一条</text>
+<text class="ts" x="275" y="347" text-anchor="middle" dominant-baseline="central">Algorithm fit, filled in only when the crawler has none</text>
+</g>
+<text class="ts" x="524" y="182" dominant-baseline="central">实际值</text>
+<text class="ts" x="524" y="200" dominant-baseline="central">Actual</text>
+<line class="ld" x1="518" y1="236" x2="518" y2="364" marker-end="none"/>
+<text class="ts" x="528" y="288" dominant-baseline="central">预测值</text>
+<text class="ts" x="528" y="306" dominant-baseline="central">二选一</text>
+<text class="ts" x="528" y="324" dominant-baseline="central">either/or</text>
+<text class="ts" x="40" y="390" dominant-baseline="central">版本有 RT 实时、DA 日前、D1…D7 预测 / versions: RT, DA, D1…D7</text>
+</svg>

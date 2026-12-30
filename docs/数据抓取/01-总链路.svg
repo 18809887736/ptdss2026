@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="364" viewBox="0 0 680 364" role="img" style="max-width:100%;height:auto">
+<title>数据抓取在链路里的位置 / Where data capture sits in the chain</title>
+<desc>上排是本系统之外、开发文档没写的部分：交易中心、爬虫、数仓。下排是本系统要做的部分（截至 2026-12-30 尚未开发）：同步任务、本系统的表、各页面。Top row, outside this system and not described in the dev doc: trading center, crawler, data warehouse. Bottom row, the part this system has to build, not built as of 2026-12-30: sync job, local tables, pages.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+<path class="ah" d="M2 1.5 L8 5 L2 8.5" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<style>
+text{font-family:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+.bg{fill:#ffffff}
+.t{font-size:14px;fill:#1a1a1a}
+.ts{font-size:12px;fill:#666666}
+.th{font-size:14px;font-weight:500;fill:#1a1a1a}
+.box{fill:#ffffff;stroke:rgba(11,11,11,.16);stroke-width:.5px}
+.sw{stroke:rgba(11,11,11,.55);stroke-width:1px}
+.dsh{fill:none;stroke:rgba(11,11,11,.4);stroke-width:.5px;stroke-dasharray:6 4}
+.ld{fill:none;stroke:rgba(11,11,11,.3);stroke-width:.5px;stroke-dasharray:3 3}
+.hair{stroke:#e7e7e7;stroke-width:1px}
+.arr{fill:none;stroke:#666666;stroke-width:1.5px}
+.ah{stroke:#666666}
+.c-teal>rect,rect.c-teal{fill:#E1F5EE;stroke:#0F6E56;stroke-width:.5px}
+.c-teal>.th{fill:#085041}
+.c-teal>.ts{fill:#0F6E56}
+.c-coral>rect,rect.c-coral{fill:#FAECE7;stroke:#993C1D;stroke-width:.5px}
+.c-coral>.th{fill:#712B13}
+.c-coral>.ts{fill:#993C1D}
+.c-gray>rect,rect.c-gray{fill:#EFEFEF;stroke:#5E5E5E;stroke-width:.5px}
+.c-gray>.th{fill:#444444}
+.c-gray>.ts{fill:#5E5E5E}
+@media (prefers-color-scheme:dark){
+.bg{fill:#191919}
+.t,.th{fill:#efefef}
+.ts{fill:#9c9c9c}
+.box{fill:#1f1f1f;stroke:rgba(255,255,255,.16)}
+.sw{stroke:rgba(255,255,255,.55)}
+.dsh{stroke:rgba(255,255,255,.4)}
+.ld{stroke:rgba(255,255,255,.3)}
+.hair{stroke:#303030}
+.arr{stroke:#9c9c9c}
+.ah{stroke:#9c9c9c}
+.c-teal>rect,rect.c-teal{fill:#085041;stroke:#5DCAA5;stroke-width:.5px}
+.c-teal>.th{fill:#9FE1CB}
+.c-teal>.ts{fill:#5DCAA5}
+.c-coral>rect,rect.c-coral{fill:#712B13;stroke:#F0997B;stroke-width:.5px}
+.c-coral>.th{fill:#F5C4B3}
+.c-coral>.ts{fill:#F0997B}
+.c-gray>rect,rect.c-gray{fill:#444444;stroke:#B3B3B3;stroke-width:.5px}
+.c-gray>.th{fill:#D1D1D1}
+.c-gray>.ts{fill:#B3B3B3}
+}
+
+</style>
+<rect class="bg" width="680" height="364"/>
+<g>
+<rect class="dsh" x="40" y="24" width="600" height="128" rx="16"/>
+<text class="th" x="56" y="46" dominant-baseline="central">本系统之外；开发文档没写这一段怎么运作</text>
+<text class="ts" x="56" y="64" dominant-baseline="central">Outside this system; the dev doc does not describe this part</text>
+</g>
+<g>
+<rect class="box" x="70" y="76" width="160" height="56" rx="8"/>
+<text class="th" x="150" y="95" text-anchor="middle" dominant-baseline="central">交易中心</text>
+<text class="ts" x="150" y="115" text-anchor="middle" dominant-baseline="central">Trading center</text>
+</g>
+<line class="arr" x1="232" y1="104" x2="256" y2="104" marker-end="url(#arrow)"/>
+<g class="c-coral">
+<rect class="" x="260" y="76" width="160" height="56" rx="8"/>
+<text class="th" x="340" y="95" text-anchor="middle" dominant-baseline="central">爬虫 / RPA</text>
+<text class="ts" x="340" y="115" text-anchor="middle" dominant-baseline="central">Crawler</text>
+</g>
+<line class="arr" x1="422" y1="104" x2="446" y2="104" marker-end="url(#arrow)"/>
+<g class="c-gray">
+<rect class="" x="450" y="76" width="160" height="56" rx="8"/>
+<text class="th" x="530" y="95" text-anchor="middle" dominant-baseline="central">数仓</text>
+<text class="ts" x="530" y="115" text-anchor="middle" dominant-baseline="central">Data warehouse</text>
+</g>
+<path class="arr" d="M530 132 L530 178 L150 178 L150 242" fill="none" marker-end="url(#arrow)"/>
+<g>
+<rect class="dsh" x="40" y="196" width="600" height="128" rx="16"/>
+<text class="th" x="624" y="218" text-anchor="end" dominant-baseline="central">本系统要做的部分，尚未开发</text>
+<text class="ts" x="624" y="236" text-anchor="end" dominant-baseline="central">This system's part; not built yet</text>
+</g>
+<g class="c-teal">
+<rect class="" x="70" y="246" width="160" height="56" rx="8"/>
+<text class="th" x="150" y="265" text-anchor="middle" dominant-baseline="central">同步任务</text>
+<text class="ts" x="150" y="285" text-anchor="middle" dominant-baseline="central">Scheduled sync job</text>
+</g>
+<line class="arr" x1="232" y1="274" x2="256" y2="274" marker-end="url(#arrow)"/>
+<g class="c-teal">
+<rect class="" x="260" y="246" width="160" height="56" rx="8"/>
+<text class="th" x="340" y="265" text-anchor="middle" dominant-baseline="central">本系统的表</text>
+<text class="ts" x="340" y="285" text-anchor="middle" dominant-baseline="central">Local tables</text>
+</g>
+<line class="arr" x1="422" y1="274" x2="446" y2="274" marker-end="url(#arrow)"/>
+<g>
+<rect class="box" x="450" y="246" width="160" height="56" rx="8"/>
+<text class="th" x="530" y="265" text-anchor="middle" dominant-baseline="central">各页面</text>
+<text class="ts" x="530" y="285" text-anchor="middle" dominant-baseline="central">Pages</text>
+</g>
+</svg>

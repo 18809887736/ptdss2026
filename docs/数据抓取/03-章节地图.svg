@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="540" viewBox="0 0 680 540" role="img" style="max-width:100%;height:auto">
+<title>开发文档里去哪找 / Where to look in the dev doc</title>
+<desc>开发文档的十章加附录。第 5 章是核心；第 1、4、6、7、9 章和附录 B、C 只有零散或重复内容；第 2、3、8 章和附录 A 没有。The ten chapters plus the appendices of the dev doc. Chapter 5 is the core; chapters 1, 4, 6, 7, 9 and appendices B and C hold scattered or repeated content; chapters 2, 3, 8 and appendix A have none.</desc>
+<style>
+text{font-family:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+.bg{fill:#ffffff}
+.t{font-size:14px;fill:#1a1a1a}
+.ts{font-size:12px;fill:#666666}
+.th{font-size:14px;font-weight:500;fill:#1a1a1a}
+.box{fill:#ffffff;stroke:rgba(11,11,11,.16);stroke-width:.5px}
+.sw{stroke:rgba(11,11,11,.55);stroke-width:1px}
+.dsh{fill:none;stroke:rgba(11,11,11,.4);stroke-width:.5px;stroke-dasharray:6 4}
+.ld{fill:none;stroke:rgba(11,11,11,.3);stroke-width:.5px;stroke-dasharray:3 3}
+.hair{stroke:#e7e7e7;stroke-width:1px}
+.arr{fill:none;stroke:#666666;stroke-width:1.5px}
+.ah{stroke:#666666}
+.c-teal>rect,rect.c-teal{fill:#E1F5EE;stroke:#0F6E56;stroke-width:.5px}
+.c-teal>.th{fill:#085041}
+.c-teal>.ts{fill:#0F6E56}
+.c-gray>rect,rect.c-gray{fill:#EFEFEF;stroke:#5E5E5E;stroke-width:.5px}
+.c-gray>.th{fill:#444444}
+.c-gray>.ts{fill:#5E5E5E}
+@media (prefers-color-scheme:dark){
+.bg{fill:#191919}
+.t,.th{fill:#efefef}
+.ts{fill:#9c9c9c}
+.box{fill:#1f1f1f;stroke:rgba(255,255,255,.16)}
+.sw{stroke:rgba(255,255,255,.55)}
+.dsh{stroke:rgba(255,255,255,.4)}
+.ld{stroke:rgba(255,255,255,.3)}
+.hair{stroke:#303030}
+.arr{stroke:#9c9c9c}
+.ah{stroke:#9c9c9c}
+.c-teal>rect,rect.c-teal{fill:#085041;stroke:#5DCAA5;stroke-width:.5px}
+.c-teal>.th{fill:#9FE1CB}
+.c-teal>.ts{fill:#5DCAA5}
+.c-gray>rect,rect.c-gray{fill:#444444;stroke:#B3B3B3;stroke-width:.5px}
+.c-gray>.th{fill:#D1D1D1}
+.c-gray>.ts{fill:#B3B3B3}
+}
+
+</style>
+<rect class="bg" width="680" height="540"/>
+<g class="c-gray">
+<rect class="" x="40" y="40" width="180" height="96" rx="8"/>
+<text class="th" x="56" y="60" dominant-baseline="central">1 文档说明</text>
+<text class="ts" x="56" y="81" dominant-baseline="central">Introduction</text>
+<text class="ts" x="56" y="104" dominant-baseline="central">行 150：一条假定</text>
+<text class="ts" x="56" y="122" dominant-baseline="central">line 150, one assumption</text>
+</g>
+<g>
+<rect class="box" x="250" y="40" width="180" height="96" rx="8"/>
+<text class="th" x="266" y="60" dominant-baseline="central">2 命名与录入规范</text>
+<text class="ts" x="266" y="81" dominant-baseline="central">Naming conventions</text>
+<text class="ts" x="266" y="104" dominant-baseline="central">没有提到</text>
+<text class="ts" x="266" y="122" dominant-baseline="central">nothing</text>
+</g>
+<g>
+<rect class="box" x="460" y="40" width="180" height="96" rx="8"/>
+<text class="th" x="476" y="60" dominant-baseline="central">3 菜单与路由</text>
+<text class="ts" x="476" y="81" dominant-baseline="central">Menus and routes</text>
+<text class="ts" x="476" y="104" dominant-baseline="central">没有提到</text>
+<text class="ts" x="476" y="122" dominant-baseline="central">nothing</text>
+</g>
+<g class="c-gray">
+<rect class="" x="40" y="152" width="180" height="96" rx="8"/>
+<text class="th" x="56" y="172" dominant-baseline="central">4 数据字典</text>
+<text class="ts" x="56" y="193" dominant-baseline="central">Dictionaries</text>
+<text class="ts" x="56" y="216" dominant-baseline="central">lines 782–788, 916–920</text>
+<text class="ts" x="56" y="234" dominant-baseline="central">971–972, 1037</text>
+</g>
+<g class="c-teal">
+<rect class="" x="250" y="152" width="180" height="96" rx="8"/>
+<text class="th" x="266" y="172" dominant-baseline="central">5 公共数据模型</text>
+<text class="ts" x="266" y="193" dominant-baseline="central">Shared data model</text>
+<text class="ts" x="266" y="216" dominant-baseline="central">行 1131–1308：核心</text>
+<text class="ts" x="266" y="234" dominant-baseline="central">lines 1131–1308, the core</text>
+</g>
+<g class="c-gray">
+<rect class="" x="460" y="152" width="180" height="96" rx="8"/>
+<text class="th" x="476" y="172" dominant-baseline="central">6 业务事件详细设计</text>
+<text class="ts" x="476" y="193" dominant-baseline="central">The 41 business events</text>
+<text class="ts" x="476" y="216" dominant-baseline="central">29 个事件涉及抓取</text>
+<text class="ts" x="476" y="234" dominant-baseline="central">29 of 41 involve capture</text>
+</g>
+<g class="c-gray">
+<rect class="" x="40" y="264" width="180" height="96" rx="8"/>
+<text class="th" x="56" y="284" dominant-baseline="central">7 接口总表</text>
+<text class="ts" x="56" y="305" dominant-baseline="central">API summary</text>
+<text class="ts" x="56" y="328" dominant-baseline="central">行 8041–8100</text>
+<text class="ts" x="56" y="346" dominant-baseline="central">push, receipt, refresh</text>
+</g>
+<g>
+<rect class="box" x="250" y="264" width="180" height="96" rx="8"/>
+<text class="th" x="266" y="284" dominant-baseline="central">8 权限与角色</text>
+<text class="ts" x="266" y="305" dominant-baseline="central">Roles</text>
+<text class="ts" x="266" y="328" dominant-baseline="central">没有提到</text>
+<text class="ts" x="266" y="346" dominant-baseline="central">nothing</text>
+</g>
+<g class="c-gray">
+<rect class="" x="460" y="264" width="180" height="96" rx="8"/>
+<text class="th" x="476" y="284" dominant-baseline="central">9 开发顺序与待确认</text>
+<text class="ts" x="476" y="305" dominant-baseline="central">Order and open items</text>
+<text class="ts" x="476" y="328" dominant-baseline="central">行 8353–8380、8390–8723</text>
+<text class="ts" x="476" y="346" dominant-baseline="central">lines 8353–8723</text>
+</g>
+<g class="c-gray">
+<rect class="" x="40" y="376" width="180" height="96" rx="8"/>
+<text class="th" x="56" y="396" dominant-baseline="central">附录 A–C</text>
+<text class="ts" x="56" y="417" dominant-baseline="central">Appendices</text>
+<text class="ts" x="56" y="440" dominant-baseline="central">附录 B、C 有重复内容</text>
+<text class="ts" x="56" y="458" dominant-baseline="central">B and C repeat the body</text>
+</g>
+<rect class="c-teal" x="40" y="490" width="12" height="12" rx="2"/>
+<text class="th" x="60" y="496" dominant-baseline="central">核心内容 / core</text>
+<rect class="c-gray" x="200" y="490" width="12" height="12" rx="2"/>
+<text class="th" x="220" y="496" dominant-baseline="central">零散或重复 / scattered</text>
+<rect class="box" x="390" y="490" width="12" height="12" rx="2"/>
+<text class="th" x="410" y="496" dominant-baseline="central">没有 / none</text>
+</svg>

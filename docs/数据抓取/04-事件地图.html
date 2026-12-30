@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>事件地图：41 个事件 / Event map: 41 events</title>
+<style>
+:root{--font-sans:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;--bg:#fafaf9;--surface-2:#ffffff;--bg-neutral:rgba(11,11,11,.05);--text-primary:#1a1a1a;--text-secondary:#666666;--border:rgba(11,11,11,.10);--border-strong:rgba(11,11,11,.16);--radius:8px;--y-bg:#FAECE7;--y-fg:#712B13;--y-br:#993C1D;--a-bg:#FAEEDA;--a-fg:#633806;--a-br:#854F0B;--n-bg:#EFEFEF;--n-fg:#444444;--n-br:#B3B3B3}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--surface-2:#1f1f1f;--bg-neutral:rgba(255,255,255,.08);--text-primary:#efefef;--text-secondary:#9c9c9c;--border:rgba(255,255,255,.10);--border-strong:rgba(255,255,255,.16);--y-bg:#712B13;--y-fg:#F5C4B3;--y-br:#F0997B;--a-bg:#633806;--a-fg:#FAC775;--a-br:#EF9F27;--n-bg:#444444;--n-fg:#D1D1D1;--n-br:#9c9c9c}}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 20px 40px;background:var(--bg);color:var(--text-primary);font-family:var(--font-sans);font-size:14px;line-height:1.6}
+.page{max-width:720px;margin:0 auto}
+header{margin-bottom:16px}
+header h1{margin:0 0 6px;font-size:22px;font-weight:500;line-height:1.3}
+header h1 span{display:block;font-size:14px;font-weight:400;color:var(--text-secondary)}
+header p{margin:0;font-size:13px;color:var(--text-secondary)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.leg{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 16px;font-size:12px;color:var(--text-secondary);align-items:center}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:-1px}
+.row{display:flex;align-items:flex-start;gap:12px;margin:0 0 8px}
+.lab{flex:0 0 196px;font-size:13px;color:var(--text-secondary);padding-top:4px}
+.lab span{display:block;font-size:12px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.tile{width:46px;height:36px;padding:0;font:inherit;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;border-radius:6px;cursor:pointer}
+.tile.y{background:var(--y-bg);color:var(--y-fg);border:1px solid var(--y-br)}
+.tile.a{background:var(--a-bg);color:var(--a-fg);border:1px dashed var(--a-br)}
+.tile.n{background:var(--n-bg);color:var(--n-fg);border:1px dotted var(--n-br)}
+.tile[aria-pressed="true"]{outline:2px solid var(--text-primary);outline-offset:1px}
+.tile:focus-visible{outline:2px solid var(--text-primary);outline-offset:2px}
+.detail{border:.5px solid var(--border-strong);border-radius:12px;padding:16px 20px;margin-top:12px;background:var(--surface-2)}
+.head{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.head b{font-size:16px;font-weight:500}
+.badge{font-size:12px;padding:2px 10px;border-radius:999px}
+.badge.y{background:var(--y-bg);color:var(--y-fg)}
+.badge.a{background:var(--a-bg);color:var(--a-fg)}
+.badge.n{background:var(--n-bg);color:var(--n-fg)}
+.kv{display:flex;gap:12px;margin-top:10px}
+.kv[hidden]{display:none}
+.kv .k{flex:0 0 196px;color:var(--text-secondary);font-size:13px;padding-top:2px}
+.kv .k span{display:block}
+.kv .v{min-width:0;overflow-wrap:anywhere}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:13px;white-space:pre-line}
+.hint{font-size:12px;color:var(--text-secondary);margin-top:12px}
+@media (max-width:560px){.row{flex-direction:column;gap:4px}.lab{flex:none;padding-top:0}.kv{flex-direction:column;gap:2px}.kv .k{flex:none}}
+</style>
+</head>
+<body>
+<main class="page">
+<header>
+<h1>事件地图：41 个事件<span>Event map: 41 events</span></h1>
+<p>整理自《数据抓取》· 第 4 张，共 9 张 / Figure 4 of 9, derived from the data capture document.</p>
+</header>
+<h2 class="sr-only">41 个业务事件里哪些和爬虫有关，各自抓什么、落到哪张表。Which of the 41 business events involve the crawler, what each captures and where it lands.</h2>
+<div class="leg">
+<span><span class="sw" style="background:var(--y-bg);outline:1px solid var(--y-br);outline-offset:-1px"></span>写明爬虫 21 个 / crawler stated</span>
+<span><span class="sw" style="background:var(--a-bg);outline:1px dashed var(--a-br);outline-offset:-1px"></span>来源未写明或待定 8 个 / source unstated or open</span>
+<span><span class="sw" style="background:var(--n-bg);outline:1px dotted var(--n-br);outline-offset:-1px"></span>没提到 12 个 / not mentioned</span>
+</div>
+<div class="row"><span class="lab">市场分析<span>Market analysis</span></span><span class="tiles"><button type="button" class="tile y" data-n="1" aria-pressed="true" aria-label="事件1 市场信息披露">1</button><button type="button" class="tile a" data-n="2" aria-pressed="false" aria-label="事件2 节点价格对比">2</button><button type="button" class="tile a" data-n="3" aria-pressed="false" aria-label="事件3 市场出清概况">3</button><button type="button" class="tile y" data-n="4" aria-pressed="false" aria-label="事件4 现货供需分析">4</button><button type="button" class="tile a" data-n="5" aria-pressed="false" aria-label="事件5 省间现货披露">5</button><button type="button" class="tile y" data-n="6" aria-pressed="false" aria-label="事件6 交易公告">6</button><button type="button" class="tile y" data-n="7" aria-pressed="false" aria-label="事件7 交易日历">7</button><button type="button" class="tile n" data-n="8" aria-pressed="false" aria-label="事件8 相似日管理">8</button><button type="button" class="tile y" data-n="9" aria-pressed="false" aria-label="事件9 中长期行情">9</button><button type="button" class="tile n" data-n="10" aria-pressed="false" aria-label="事件10 外送价格计算器">10</button><button type="button" class="tile y" data-n="11" aria-pressed="false" aria-label="事件11 公众号披露">11</button><button type="button" class="tile y" data-n="12" aria-pressed="false" aria-label="事件12 网架及热力图">12</button></span></div>
+<div class="row"><span class="lab">交易决策<span>Trading decisions</span></span><span class="tiles"><button type="button" class="tile y" data-n="13" aria-pressed="false" aria-label="事件13 合约管理">13</button><button type="button" class="tile y" data-n="14" aria-pressed="false" aria-label="事件14 合约分析">14</button><button type="button" class="tile y" data-n="15" aria-pressed="false" aria-label="事件15 现货价差预测">15</button><button type="button" class="tile y" data-n="16" aria-pressed="false" aria-label="事件16 现货电价预测">16</button><button type="button" class="tile n" data-n="17" aria-pressed="false" aria-label="事件17 现货报价策略">17</button></span></div>
+<div class="row"><span class="lab">交易操作台<span>Trading desk</span></span><span class="tiles"><button type="button" class="tile y" data-n="18" aria-pressed="false" aria-label="事件18 省内现货申报">18</button><button type="button" class="tile y" data-n="19" aria-pressed="false" aria-label="事件19 省间现货申报">19</button><button type="button" class="tile y" data-n="20" aria-pressed="false" aria-label="事件20 集中竞价申报">20</button><button type="button" class="tile y" data-n="21" aria-pressed="false" aria-label="事件21 滚动撮合申报">21</button><button type="button" class="tile y" data-n="22" aria-pressed="false" aria-label="事件22 挂牌交易申报">22</button></span></div>
+<div class="row"><span class="lab">出清与结算<span>Clearing and settlement</span></span><span class="tiles"><button type="button" class="tile y" data-n="23" aria-pressed="false" aria-label="事件23 中长期交易出清">23</button><button type="button" class="tile a" data-n="24" aria-pressed="false" aria-label="事件24 省内现货出清">24</button><button type="button" class="tile a" data-n="25" aria-pressed="false" aria-label="事件25 省间现货出清">25</button><button type="button" class="tile a" data-n="26" aria-pressed="false" aria-label="事件26 对标分析">26</button><button type="button" class="tile y" data-n="27" aria-pressed="false" aria-label="事件27 结算单管理">27</button><button type="button" class="tile n" data-n="28" aria-pressed="false" aria-label="事件28 结算单分类汇总">28</button></span></div>
+<div class="row"><span class="lab">复盘分析<span>Review</span></span><span class="tiles"><button type="button" class="tile y" data-n="29" aria-pressed="false" aria-label="事件29 中长期策略复盘">29</button><button type="button" class="tile a" data-n="30" aria-pressed="false" aria-label="事件30 省间现货复盘">30</button><button type="button" class="tile n" data-n="31" aria-pressed="false" aria-label="事件31 省内现货复盘">31</button><button type="button" class="tile a" data-n="32" aria-pressed="false" aria-label="事件32 预测功率调整复盘">32</button></span></div>
+<div class="row"><span class="lab">配置<span>Configuration</span></span><span class="tiles"><button type="button" class="tile n" data-n="33" aria-pressed="false" aria-label="事件33 功率预测数据配置">33</button><button type="button" class="tile n" data-n="34" aria-pressed="false" aria-label="事件34 分时段交易限价">34</button><button type="button" class="tile y" data-n="35" aria-pressed="false" aria-label="事件35 电费结算单填报">35</button><button type="button" class="tile n" data-n="36" aria-pressed="false" aria-label="事件36 结算科目数据维护">36</button><button type="button" class="tile n" data-n="37" aria-pressed="false" aria-label="事件37 网架图配置">37</button><button type="button" class="tile y" data-n="38" aria-pressed="false" aria-label="事件38 机组配置">38</button><button type="button" class="tile n" data-n="39" aria-pressed="false" aria-label="事件39 考核参数配置">39</button></span></div>
+<div class="row"><span class="lab">系统管理<span>System</span></span><span class="tiles"><button type="button" class="tile n" data-n="40" aria-pressed="false" aria-label="事件40 用户管理">40</button><button type="button" class="tile n" data-n="41" aria-pressed="false" aria-label="事件41 角色管理">41</button></span></div>
+<div class="detail" aria-live="polite" aria-atomic="true">
+<div class="head"><b id="d-title">事件1 市场信息披露</b><span id="d-cat" class="badge y">写明爬虫 / crawler stated</span></div>
+<div class="kv"><span class="k">抓取的内容<span>Captured</span></span><span class="v" id="d-what">现货日前、实时出清价格；省内负荷、联络线、新能源、非市场机组出力、水电的实时值和电网 D-1…D-7 预测</span></div>
+<div class="kv"><span class="k">落到哪<span>Lands in</span></span><span class="v mono" id="d-table">ptds_common_ts_day</span></div>
+<div class="kv" hidden><span class="k">接口<span>APIs</span></span><span class="v mono" id="d-api"></span></div>
+<div class="kv"><span class="k">开发文档位置<span>Dev doc location</span></span><span class="v mono" id="d-where">6.1.1：1347、1367</span></div>
+<div class="kv"><span class="k">备注<span>Notes</span></span><span class="v" id="d-note">预测值爬虫有就取爬虫（图例「电网D-n预测」），没有时由算法拟合（「拟合D-n预测」）</span></div>
+</div>
+<p class="hint">点编号看该事件抓什么、落到哪张表、在开发文档哪一行。网址后面加 #18 可以直接打开事件18。/ Click a number to see what that event captures, where it lands and where it sits in the dev doc. Append #18 to the URL to open event 18.</p>
+</main>
+<script>
+const NAMES={"1":"市场信息披露","2":"节点价格对比","3":"市场出清概况","4":"现货供需分析","5":"省间现货披露","6":"交易公告","7":"交易日历","8":"相似日管理","9":"中长期行情","10":"外送价格计算器","11":"公众号披露","12":"网架及热力图","13":"合约管理","14":"合约分析","15":"现货价差预测","16":"现货电价预测","17":"现货报价策略","18":"省内现货申报","19":"省间现货申报","20":"集中竞价申报","21":"滚动撮合申报","22":"挂牌交易申报","23":"中长期交易出清","24":"省内现货出清","25":"省间现货出清","26":"对标分析","27":"结算单管理","28":"结算单分类汇总","29":"中长期策略复盘","30":"省间现货复盘","31":"省内现货复盘","32":"预测功率调整复盘","33":"功率预测数据配置","34":"分时段交易限价","35":"电费结算单填报","36":"结算科目数据维护","37":"网架图配置","38":"机组配置","39":"考核参数配置","40":"用户管理","41":"角色管理"};
+const CAT={y:['写明爬虫','crawler stated'],a:['来源未写明或待定','source unstated or open'],n:['没提到','not mentioned']};
+const E={"1":["y","现货日前、实时出清价格；省内负荷、联络线、新能源、非市场机组出力、水电的实时值和电网 D-1…D-7 预测","ptds_common_ts_day","6.1.1：1347、1367","","预测值爬虫有就取爬虫（图例「电网D-n预测」），没有时由算法拟合（「拟合D-n预测」）"],"2":["a","节点出清价","ptds_common_ts_day","6.1.2：1575；9.3：8413","","原文未写来源，按爬虫处理"],"3":["a","出清数据","ptds_common_ts_day","6.1.3：1668；9.3：8415","","原文未写来源，按爬虫处理"],"4":["y","机组开停机状态","ptds_market_unit_run_status","6.1.4：1690、1703、1719、1805；9.3：8425","","原文写爬虫，5.4 写的是内部系统接口，两种来源都落本表；同一机组同一目标日只保留最新一次抓取"],"5":["a","省间现货出清结果、省间联络线通道输电数据","ptds_market_inter_clear、ptds_market_inter_tie_flow","6.1.5：1839、1985；9.3：8432","","原文未写来源，暂按爬虫同步"],"6":["y","交易公告（名称、发布单位、发布时间、正文、附件、平台模块）；同步时再从正文解析出交易序列","ptds_market_announcement、ptds_market_trade_series、ptds_market_trade_series_unit","6.1.6：2007、2022、2030、2143、2151","","按源站标识 source_key 去重；平台模块按爬虫源站栏目映射；解析规则需与爬虫团队确认"],"7":["y","不直接抓；序列待办来自事件6 解析出的交易序列","ptds_market_trade_series","6.1.7：2167、2200","",""],"8":["n","开发文档正文里没有提到爬虫","","","","用到的价格数据读的是同一批公共时序指标"],"9":["y","日前出清价（算日均价用）；动力煤数据","ptds_common_ts_day、ptds_market_series_price_stat","6.1.9：2482、2606、2608","","动力煤来源（爬虫或人工）未定；「历史序列价格与数仓映射表」没有提供"],"10":["n","开发文档正文里没有提到爬虫","","","",""],"11":["y","各交易中心公众号文章的信息来源、发布时间、标题","ptds_market_wechat_article","6.1.11：2751、2769、2772","","原文「爬虫获取，数仓聚合提供」；按每日同步、源站标识去重"],"12":["y","山西交易中心「实际输电断面约束及阻塞」日前、实时两张表（只落越限记录）；场站的日前、实时电价","ptds_market_section_overlimit、ptds_common_ts_day","6.1.12：2852、2886","","同一交易市场、日期、类型整批覆盖"],"13":["y","中长期合约清单和合同曲线（名称、类型、起止时间、售电方、购电方、各时点电量电价）","ptds_decision_contract、ptds_decision_contract_curve","6.2.1：3024、3041–3046、3055–3056；9.3：8511、8513、8515","","同步时按售电方 / 购电方名称匹配本方交易单元，匹配规则等数仓映射表；曲线存爬虫原值"],"14":["y","同事件13","不建表","6.2.2：3194","",""],"15":["y","日前、实时出清价","ptds_common_ts_day","6.2.3：3336、3361","","预测值是算法来源"],"16":["y","各场站的日前、实时出清电价；系统负荷、联络线、水电、新能源的电网预测值","ptds_common_ts_day","6.2.4：3457、3478、3482、3487","","「新能源预测-自研」是算法来源"],"17":["n","开发文档正文里没有提到爬虫","","","",""],"18":["y","申报推送给爬虫；方案拆成发电侧、用电侧两份曲线","ptds_declare_bill、ptds_declare_curve、ptds_declare_limit","6.3.1：3782、3788、3882–3909","PUT /declare/spot-declare/bill/push；PUT /declare/spot-declare/bill/receipt","回执失败时发短信"],"19":["y","爬虫在申报窗口内申报，回读申报结果和限额电量","同事件18 的公共表","6.3.2：4166、4182、4198、4252","PUT /declare/inter-spot-declare/bill/push；PUT /declare/inter-spot-declare/bill/receipt","点刷新只读库里的最新数据"],"20":["y","爬虫提交申报并按时段回执；同步申报时间段和序列限额","ptds_declare_central_period，其余同事件18","6.3.3：4336、4368–4371、4423–4440、4456","PUT /declare/centralized-bidding-declare/bill/push；PUT /declare/centralized-bidding-declare/bill/receipt","定时申报由框架定时任务每分钟扫描"],"21":["y","行情、成交由爬虫回读；委托由爬虫申报，撤销任务由爬虫执行","ptds_declare_roll_quote、ptds_declare_roll_deal","6.3.4：4499、4528–4529、4582","PUT /declare/rolling-match-declare/bill/push；PUT /declare/rolling-match-declare/bill/receipt","开市期间每 15 分钟同步一次；需求原文没提爬虫，这是开发文档的设计"],"22":["y","挂牌信息、摘牌成交记录由爬虫定时回读；挂牌、摘牌、撤单由爬虫在交易中心执行","ptds_declare_listing_info、ptds_declare_listing_deal","6.3.5：4667、4686–4699、4740–4752","POST /declare/listing-declare/refresh；POST /declare/listing-declare/limit/refresh；PUT /declare/listing-declare/bill/push；PUT /declare/listing-declare/bill/receipt","爬虫要用各交易单元账号登录交易中心"],"23":["y","交易中心的「交易结果查询」「申报数据查询」两份数据","ptds_settlement_ml_deal、ptds_settlement_ml_declare","6.4.1：4844、4877、4880；9.3：8607、8610","","申报数据取交易中心爬虫数据，不取本系统自己的申报记录"],"24":["a","日前、实时出清功率和出清电价","ptds_common_ts_day","6.4.2：5003、5017–5020；9.3：8614","","原文写「数仓爬取」；按交易单元级 96 点处理"],"25":["a","省间日前、日内的申报电量电价和出清电量电价","ptds_common_ts_day（INTER_* 指标）","6.4.3：5113、5220","","原文未写来源，按数仓爬取处理"],"26":["a","其他市场主体的收益、报价、出力","ptds_settlement_bench_data","6.4.4：5366；9.3：8626","","来源未定，暂按「数仓同步或 Excel 导入」"],"27":["y","交易中心的结算单文件（日清分、月结算、月附表、月调整）","ptds_settlement_bill；文件存在 cgn-ptds.profile 目录","6.4.5：5389、5402、5411、5498","","按「交易市场 + 交易单元 + 文件名」判重；交易单元按交易中心账号对应的场站匹配"],"28":["n","开发文档正文里没有提到爬虫","","","",""],"29":["y","日结算数据：日前、实时正负偏差电量电费，实际结算电量，日前电厂结算价格","ptds_common_ts_day（DAYSETTLE_*、UNIT_SETTLE_PRICE_DA）","5.3：1258–1267；6.5.1：5765","","指标字典标为 CRAWLER；出处是交易中心「信息披露 → 发电特定信息 → 日结算」"],"30":["a","省间日前、日内电量电价（同事件25）；省内参考电费","ptds_common_ts_day（INTER_*、PROV_REF_FEE_RT）","6.5.2：5879、5901–5909、5979；9.3：8658","","原文写「数仓爬取」；省内参考电费爬的是哪个页面未说明"],"31":["n","开发文档正文里没有提到爬虫","","","","用到的价格数据读的是同一批公共时序指标"],"32":["a","合约电量，日前 / 实时申报电量，结算电量，基数电量，偏差回收、考核费用","ptds_review_power_adjust_metric、ptds_review_power_adjust","6.5.4：6176–6189、6211；9.3：8670–8674","","原文写「时点数据源数仓爬取」「直接数仓取数」"],"33":["n","开发文档正文里没有提到爬虫","","","",""],"34":["n","开发文档正文里没有提到爬虫","","","",""],"35":["y","不抓；「数据库识别」读事件27 抓到的月结算、月调整文件","ptds_settlement_bill","6.6.3：6613、6629、6647、6706","","一期只读人工上传的文件，交易中心爬虫放到二期"],"36":["n","开发文档正文里没有提到爬虫","","","",""],"37":["n","开发文档正文里没有提到爬虫","","","",""],"38":["y","市场成员、机组、交易单元的名称和交易中心编码（用于表单反显和左侧切换列）","不落本页的表，爬虫表名待定","6.6.6：7205、7245、7286；9.3：8723","GET /config/unit-config/crawler/options","表名和同步方式待数仓映射表确定后对齐"],"39":["n","开发文档正文里没有提到爬虫","","","",""],"40":["n","开发文档正文里没有提到爬虫","","","",""],"41":["n","开发文档正文里没有提到爬虫","","","",""]};
+function put(id,v){const el=document.getElementById(id),row=el.closest('.kv');if(v){el.textContent=id==='d-api'?v.replace(/；/g,'\n'):v;row.hidden=false;}else{el.textContent='';row.hidden=true;}}
+function show(k){const e=E[k];
+document.getElementById('d-title').textContent='事件'+k+' '+NAMES[k];
+const badge=document.getElementById('d-cat');badge.textContent=CAT[e[0]][0]+' / '+CAT[e[0]][1];badge.className='badge '+e[0];
+put('d-what',e[1]);put('d-table',e[2]);put('d-where',e[3]);put('d-api',e[4]);put('d-note',e[5]);
+document.querySelectorAll('.tile').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.n)===k)));}
+document.querySelectorAll('.tile').forEach(b=>b.addEventListener('click',()=>show(Number(b.dataset.n))));
+const start=parseInt(location.hash.slice(1),10);show(E[start]?start:1);
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="420" viewBox="0 0 680 420" role="img" style="max-width:100%;height:auto">
+<title>申报单状态 / Declaration states</title>
+<desc>申报单依次经过草稿、待审核、已审核、已推送、已完成；审核驳回后进入已驳回，修改后重新提交；撤单或撤销成功后是已撤销。爬虫只介入已推送之后：回执决定执行状态，可能是成功、失败、部分成功或已撤销。A declaration moves through draft, in review, approved, pushed and completed. A rejected one goes to rejected and comes back after edits; a successful cancel makes it cancelled. The crawler is involved only after the push: its receipt sets the execution status to success, fail, partial or cancelled.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+<path class="ah" d="M2 1.5 L8 5 L2 8.5" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<style>
+text{font-family:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+.bg{fill:#ffffff}
+.t{font-size:14px;fill:#1a1a1a}
+.ts{font-size:12px;fill:#666666}
+.th{font-size:14px;font-weight:500;fill:#1a1a1a}
+.box{fill:#ffffff;stroke:rgba(11,11,11,.16);stroke-width:.5px}
+.sw{stroke:rgba(11,11,11,.55);stroke-width:1px}
+.dsh{fill:none;stroke:rgba(11,11,11,.4);stroke-width:.5px;stroke-dasharray:6 4}
+.ld{fill:none;stroke:rgba(11,11,11,.3);stroke-width:.5px;stroke-dasharray:3 3}
+.hair{stroke:#e7e7e7;stroke-width:1px}
+.arr{fill:none;stroke:#666666;stroke-width:1.5px}
+.ah{stroke:#666666}
+.c-coral>rect,rect.c-coral{fill:#FAECE7;stroke:#993C1D;stroke-width:.5px}
+.c-coral>.th{fill:#712B13}
+.c-coral>.ts{fill:#993C1D}
+@media (prefers-color-scheme:dark){
+.bg{fill:#191919}
+.t,.th{fill:#efefef}
+.ts{fill:#9c9c9c}
+.box{fill:#1f1f1f;stroke:rgba(255,255,255,.16)}
+.sw{stroke:rgba(255,255,255,.55)}
+.dsh{stroke:rgba(255,255,255,.4)}
+.ld{stroke:rgba(255,255,255,.3)}
+.hair{stroke:#303030}
+.arr{stroke:#9c9c9c}
+.ah{stroke:#9c9c9c}
+.c-coral>rect,rect.c-coral{fill:#712B13;stroke:#F0997B;stroke-width:.5px}
+.c-coral>.th{fill:#F5C4B3}
+.c-coral>.ts{fill:#F0997B}
+}
+
+</style>
+<rect class="bg" width="680" height="420"/>
+<g>
+<rect class="box" x="40" y="48" width="108" height="56" rx="8"/>
+<text class="th" x="94" y="67" text-anchor="middle" dominant-baseline="central">草稿</text>
+<text class="ts" x="94" y="87" text-anchor="middle" dominant-baseline="central">Draft</text>
+</g>
+<g>
+<rect class="box" x="163" y="48" width="108" height="56" rx="8"/>
+<text class="th" x="217" y="67" text-anchor="middle" dominant-baseline="central">待审核</text>
+<text class="ts" x="217" y="87" text-anchor="middle" dominant-baseline="central">In review</text>
+</g>
+<g>
+<rect class="box" x="286" y="48" width="108" height="56" rx="8"/>
+<text class="th" x="340" y="67" text-anchor="middle" dominant-baseline="central">已审核</text>
+<text class="ts" x="340" y="87" text-anchor="middle" dominant-baseline="central">Approved</text>
+</g>
+<g class="c-coral">
+<rect class="" x="409" y="48" width="108" height="56" rx="8"/>
+<text class="th" x="463" y="67" text-anchor="middle" dominant-baseline="central">已推送</text>
+<text class="ts" x="463" y="87" text-anchor="middle" dominant-baseline="central">Pushed</text>
+</g>
+<g class="c-coral">
+<rect class="" x="532" y="48" width="108" height="56" rx="8"/>
+<text class="th" x="586" y="67" text-anchor="middle" dominant-baseline="central">已完成</text>
+<text class="ts" x="586" y="87" text-anchor="middle" dominant-baseline="central">Completed</text>
+</g>
+<line class="arr" x1="150" y1="76" x2="161" y2="76" marker-end="url(#arrow)"/>
+<line class="arr" x1="273" y1="76" x2="284" y2="76" marker-end="url(#arrow)"/>
+<line class="arr" x1="396" y1="76" x2="407" y2="76" marker-end="url(#arrow)"/>
+<line class="arr" x1="519" y1="76" x2="530" y2="76" marker-end="url(#arrow)"/>
+<text class="ts" x="156.5" y="30" text-anchor="middle" dominant-baseline="central">提交 / submit</text>
+<text class="ts" x="279.5" y="30" text-anchor="middle" dominant-baseline="central">审核通过 / approved</text>
+<text class="ts" x="402.5" y="30" text-anchor="middle" dominant-baseline="central">推送 / push</text>
+<text class="ts" x="525.5" y="30" text-anchor="middle" dominant-baseline="central">回执 / receipt</text>
+<g>
+<rect class="box" x="163" y="168" width="108" height="56" rx="8"/>
+<text class="th" x="217" y="187" text-anchor="middle" dominant-baseline="central">已驳回</text>
+<text class="ts" x="217" y="207" text-anchor="middle" dominant-baseline="central">Rejected</text>
+</g>
+<g>
+<rect class="box" x="409" y="168" width="108" height="56" rx="8"/>
+<text class="th" x="463" y="187" text-anchor="middle" dominant-baseline="central">已撤销</text>
+<text class="ts" x="463" y="207" text-anchor="middle" dominant-baseline="central">Cancelled</text>
+</g>
+<line class="arr" x1="197" y1="106" x2="197" y2="166" marker-end="url(#arrow)"/>
+<line class="arr" x1="237" y1="166" x2="237" y2="108" marker-end="url(#arrow)"/>
+<line class="arr" x1="463" y1="106" x2="463" y2="166" marker-end="url(#arrow)"/>
+<text class="ts" x="189" y="128" text-anchor="end" dominant-baseline="central">审核驳回 / rejected</text>
+<text class="ts" x="245" y="148" dominant-baseline="central">修改后重提 / edit, resend</text>
+<text class="ts" x="475" y="136" dominant-baseline="central">撤单、撤销成功 / cancel ok</text>
+<g>
+<rect class="dsh" x="40" y="256" width="600" height="100" rx="8"/>
+<text class="th" x="56" y="278" dominant-baseline="central">推送后的执行状态，由爬虫回执决定</text>
+<text class="ts" x="56" y="300" dominant-baseline="central">Exec status after the push, set by the crawler's receipt</text>
+<text class="ts" x="56" y="322" dominant-baseline="central">待执行 → 成功 / 失败 / 部分成功 / 已撤销</text>
+<text class="ts" x="56" y="340" dominant-baseline="central">pending → success / fail / partial / cancelled</text>
+</g>
+<text class="ts" x="40" y="378" dominant-baseline="central">点「申报」生成草稿，推送后才有执行状态 / draft on Declare; exec status after push</text>
+</svg>

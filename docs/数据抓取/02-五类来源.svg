@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="424" viewBox="0 0 680 424" role="img" style="max-width:100%;height:auto">
+<title>五类数据来源怎么进系统 / How the five data sources enter the system</title>
+<desc>左边是五类来源，右边是三类落表。爬虫的披露数据和算法结果经数仓同步任务写进时序宽表；SIS 经接口对接进事件4 的机组状态表；申报用的爬虫 RPA 和人工录入进各事件自己的表。Left: five sources. Right: three groups of tables. Crawler disclosures and algorithm results go through the warehouse sync job into the time-series wide table; SIS goes through an API into the event 4 unit status table; the declaration RPA and manual entry go into per-event tables.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+<path class="ah" d="M2 1.5 L8 5 L2 8.5" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<style>
+text{font-family:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+.bg{fill:#ffffff}
+.t{font-size:14px;fill:#1a1a1a}
+.ts{font-size:12px;fill:#666666}
+.th{font-size:14px;font-weight:500;fill:#1a1a1a}
+.box{fill:#ffffff;stroke:rgba(11,11,11,.16);stroke-width:.5px}
+.sw{stroke:rgba(11,11,11,.55);stroke-width:1px}
+.dsh{fill:none;stroke:rgba(11,11,11,.4);stroke-width:.5px;stroke-dasharray:6 4}
+.ld{fill:none;stroke:rgba(11,11,11,.3);stroke-width:.5px;stroke-dasharray:3 3}
+.hair{stroke:#e7e7e7;stroke-width:1px}
+.arr{fill:none;stroke:#666666;stroke-width:1.5px}
+.ah{stroke:#666666}
+.c-coral>rect,rect.c-coral{fill:#FAECE7;stroke:#993C1D;stroke-width:.5px}
+.c-coral>.th{fill:#712B13}
+.c-coral>.ts{fill:#993C1D}
+.c-gray>rect,rect.c-gray{fill:#EFEFEF;stroke:#5E5E5E;stroke-width:.5px}
+.c-gray>.th{fill:#444444}
+.c-gray>.ts{fill:#5E5E5E}
+@media (prefers-color-scheme:dark){
+.bg{fill:#191919}
+.t,.th{fill:#efefef}
+.ts{fill:#9c9c9c}
+.box{fill:#1f1f1f;stroke:rgba(255,255,255,.16)}
+.sw{stroke:rgba(255,255,255,.55)}
+.dsh{stroke:rgba(255,255,255,.4)}
+.ld{stroke:rgba(255,255,255,.3)}
+.hair{stroke:#303030}
+.arr{stroke:#9c9c9c}
+.ah{stroke:#9c9c9c}
+.c-coral>rect,rect.c-coral{fill:#712B13;stroke:#F0997B;stroke-width:.5px}
+.c-coral>.th{fill:#F5C4B3}
+.c-coral>.ts{fill:#F0997B}
+.c-gray>rect,rect.c-gray{fill:#444444;stroke:#B3B3B3;stroke-width:.5px}
+.c-gray>.th{fill:#D1D1D1}
+.c-gray>.ts{fill:#B3B3B3}
+}
+
+</style>
+<rect class="bg" width="680" height="424"/>
+<g class="c-coral">
+<rect class="" x="40" y="40" width="150" height="56" rx="8"/>
+<text class="th" x="115" y="59" text-anchor="middle" dominant-baseline="central">爬虫</text>
+<text class="ts" x="115" y="79" text-anchor="middle" dominant-baseline="central">Crawler</text>
+</g>
+<g class="c-gray">
+<rect class="" x="40" y="112" width="150" height="56" rx="8"/>
+<text class="th" x="115" y="131" text-anchor="middle" dominant-baseline="central">算法</text>
+<text class="ts" x="115" y="151" text-anchor="middle" dominant-baseline="central">Algorithms</text>
+</g>
+<g class="c-gray">
+<rect class="" x="40" y="184" width="150" height="56" rx="8"/>
+<text class="th" x="115" y="203" text-anchor="middle" dominant-baseline="central">SIS 等内部系统</text>
+<text class="ts" x="115" y="223" text-anchor="middle" dominant-baseline="central">Internal systems</text>
+</g>
+<g class="c-coral">
+<rect class="" x="40" y="256" width="150" height="56" rx="8"/>
+<text class="th" x="115" y="275" text-anchor="middle" dominant-baseline="central">爬虫（RPA）</text>
+<text class="ts" x="115" y="295" text-anchor="middle" dominant-baseline="central">Crawler (RPA)</text>
+</g>
+<g class="c-gray">
+<rect class="" x="40" y="328" width="150" height="56" rx="8"/>
+<text class="th" x="115" y="347" text-anchor="middle" dominant-baseline="central">人工</text>
+<text class="ts" x="115" y="367" text-anchor="middle" dominant-baseline="central">Manual</text>
+</g>
+<g>
+<rect class="box" x="430" y="56" width="210" height="96" rx="8"/>
+<text class="th" x="535" y="95" text-anchor="middle" dominant-baseline="central">ptds_common_ts_day</text>
+<text class="ts" x="535" y="115" text-anchor="middle" dominant-baseline="central">Time-series wide table</text>
+</g>
+<g>
+<rect class="box" x="430" y="184" width="210" height="56" rx="8"/>
+<text class="th" x="535" y="203" text-anchor="middle" dominant-baseline="central">机组开停机状态表</text>
+<text class="ts" x="535" y="223" text-anchor="middle" dominant-baseline="central">Event 4 unit status</text>
+</g>
+<g>
+<rect class="box" x="430" y="272" width="210" height="96" rx="8"/>
+<text class="th" x="535" y="311" text-anchor="middle" dominant-baseline="central">各事件自己的表</text>
+<text class="ts" x="535" y="331" text-anchor="middle" dominant-baseline="central">Per-event tables</text>
+</g>
+<line class="arr" x1="192" y1="68" x2="428" y2="68" marker-end="url(#arrow)"/>
+<line class="arr" x1="192" y1="140" x2="428" y2="140" marker-end="url(#arrow)"/>
+<line class="arr" x1="192" y1="212" x2="428" y2="212" marker-end="url(#arrow)"/>
+<line class="arr" x1="192" y1="284" x2="428" y2="284" marker-end="url(#arrow)"/>
+<line class="arr" x1="192" y1="356" x2="428" y2="356" marker-end="url(#arrow)"/>
+<text class="ts" x="310" y="96" text-anchor="middle" dominant-baseline="central">数仓同步任务，每 15 分钟</text>
+<text class="ts" x="310" y="114" text-anchor="middle" dominant-baseline="central">warehouse sync job, every 15 min</text>
+<text class="ts" x="310" y="182" text-anchor="middle" dominant-baseline="central">接口对接，定时拉取</text>
+<text class="ts" x="310" y="200" text-anchor="middle" dominant-baseline="central">API integration, scheduled pull</text>
+<text class="ts" x="310" y="254" text-anchor="middle" dominant-baseline="central">登录各交易单元账号</text>
+<text class="ts" x="310" y="272" text-anchor="middle" dominant-baseline="central">log in with each unit's account</text>
+<text class="ts" x="310" y="326" text-anchor="middle" dominant-baseline="central">页面导入，先校验</text>
+<text class="ts" x="310" y="344" text-anchor="middle" dominant-baseline="central">page import, validated first</text>
+</svg>

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="564" viewBox="0 0 680 564" role="img" style="max-width:100%;height:auto">
+<title>申报怎么交给爬虫 / How a declaration is handed to the crawler</title>
+<desc>四条竖线从左到右是用户、本系统、爬虫、交易中心。提交、审核、推送发生在用户和本系统之间；推送生成爬虫任务，但任务怎么交给爬虫文档没写；爬虫登录交易中心申报后，用回执接口把结果传回本系统，失败时发短信；爬虫还回读限额等数据。Four lanes from left to right: user, this system, crawler, trading center. Submit, review and push happen between the user and this system. Push creates a crawler task, but how the task reaches the crawler is not documented. The crawler logs in, declares, then returns a receipt; a failure sends an SMS. The crawler also reads back limits and deals.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+<path class="ah" d="M2 1.5 L8 5 L2 8.5" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<style>
+text{font-family:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+.bg{fill:#ffffff}
+.t{font-size:14px;fill:#1a1a1a}
+.ts{font-size:12px;fill:#666666}
+.th{font-size:14px;font-weight:500;fill:#1a1a1a}
+.box{fill:#ffffff;stroke:rgba(11,11,11,.16);stroke-width:.5px}
+.sw{stroke:rgba(11,11,11,.55);stroke-width:1px}
+.dsh{fill:none;stroke:rgba(11,11,11,.4);stroke-width:.5px;stroke-dasharray:6 4}
+.ld{fill:none;stroke:rgba(11,11,11,.3);stroke-width:.5px;stroke-dasharray:3 3}
+.hair{stroke:#e7e7e7;stroke-width:1px}
+.arr{fill:none;stroke:#666666;stroke-width:1.5px}
+.ah{stroke:#666666}
+.c-teal>rect,rect.c-teal{fill:#E1F5EE;stroke:#0F6E56;stroke-width:.5px}
+.c-teal>.th{fill:#085041}
+.c-teal>.ts{fill:#0F6E56}
+.c-coral>rect,rect.c-coral{fill:#FAECE7;stroke:#993C1D;stroke-width:.5px}
+.c-coral>.th{fill:#712B13}
+.c-coral>.ts{fill:#993C1D}
+@media (prefers-color-scheme:dark){
+.bg{fill:#191919}
+.t,.th{fill:#efefef}
+.ts{fill:#9c9c9c}
+.box{fill:#1f1f1f;stroke:rgba(255,255,255,.16)}
+.sw{stroke:rgba(255,255,255,.55)}
+.dsh{stroke:rgba(255,255,255,.4)}
+.ld{stroke:rgba(255,255,255,.3)}
+.hair{stroke:#303030}
+.arr{stroke:#9c9c9c}
+.ah{stroke:#9c9c9c}
+.c-teal>rect,rect.c-teal{fill:#085041;stroke:#5DCAA5;stroke-width:.5px}
+.c-teal>.th{fill:#9FE1CB}
+.c-teal>.ts{fill:#5DCAA5}
+.c-coral>rect,rect.c-coral{fill:#712B13;stroke:#F0997B;stroke-width:.5px}
+.c-coral>.th{fill:#F5C4B3}
+.c-coral>.ts{fill:#F0997B}
+}
+
+</style>
+<rect class="bg" width="680" height="564"/>
+<g>
+<rect class="box" x="40" y="20" width="140" height="44" rx="8"/>
+<text class="th" x="110" y="33" text-anchor="middle" dominant-baseline="central">用户</text>
+<text class="ts" x="110" y="51" text-anchor="middle" dominant-baseline="central">Trader, supervisor</text>
+</g>
+<g class="c-teal">
+<rect class="" x="193" y="20" width="140" height="44" rx="8"/>
+<text class="th" x="263" y="33" text-anchor="middle" dominant-baseline="central">本系统</text>
+<text class="ts" x="263" y="51" text-anchor="middle" dominant-baseline="central">This system</text>
+</g>
+<g class="c-coral">
+<rect class="" x="346" y="20" width="140" height="44" rx="8"/>
+<text class="th" x="416" y="33" text-anchor="middle" dominant-baseline="central">爬虫</text>
+<text class="ts" x="416" y="51" text-anchor="middle" dominant-baseline="central">RPA</text>
+</g>
+<g>
+<rect class="box" x="499" y="20" width="140" height="44" rx="8"/>
+<text class="th" x="569" y="33" text-anchor="middle" dominant-baseline="central">交易中心</text>
+<text class="ts" x="569" y="51" text-anchor="middle" dominant-baseline="central">Trading center</text>
+</g>
+<line class="ld" x1="110" y1="64" x2="110" y2="500" marker-end="none"/>
+<line class="ld" x1="263" y1="64" x2="263" y2="500" marker-end="none"/>
+<line class="ld" x1="416" y1="64" x2="416" y2="500" marker-end="none"/>
+<line class="ld" x1="569" y1="64" x2="569" y2="500" marker-end="none"/>
+<text class="t" x="186.5" y="87" text-anchor="middle" dominant-baseline="central">提交申报</text>
+<text class="ts" x="186.5" y="105" text-anchor="middle" dominant-baseline="central">submit</text>
+<line class="arr" x1="112" y1="115" x2="261" y2="115" marker-end="url(#arrow)"/>
+<text class="t" x="186.5" y="139" text-anchor="middle" dominant-baseline="central">主管审核</text>
+<text class="ts" x="186.5" y="157" text-anchor="middle" dominant-baseline="central">supervisor review</text>
+<line class="arr" x1="112" y1="167" x2="261" y2="167" marker-end="url(#arrow)"/>
+<text class="t" x="186.5" y="191" text-anchor="middle" dominant-baseline="central">推送</text>
+<text class="ts" x="186.5" y="209" text-anchor="middle" dominant-baseline="central">push</text>
+<line class="arr" x1="112" y1="219" x2="261" y2="219" marker-end="url(#arrow)"/>
+<text class="t" x="339.5" y="243" text-anchor="middle" dominant-baseline="central">爬虫任务</text>
+<text class="ts" x="339.5" y="261" text-anchor="middle" dominant-baseline="central">task (hand-off open)</text>
+<line class="arr" x1="265" y1="271" x2="414" y2="271" marker-end="url(#arrow)" stroke-dasharray="5 4"/>
+<text class="t" x="492.5" y="295" text-anchor="middle" dominant-baseline="central">登录并申报</text>
+<text class="ts" x="492.5" y="313" text-anchor="middle" dominant-baseline="central">log in and declare</text>
+<line class="arr" x1="418" y1="323" x2="567" y2="323" marker-end="url(#arrow)"/>
+<text class="t" x="339.5" y="347" text-anchor="middle" dominant-baseline="central">回执</text>
+<text class="ts" x="339.5" y="365" text-anchor="middle" dominant-baseline="central">receipt</text>
+<line class="arr" x1="414" y1="375" x2="265" y2="375" marker-end="url(#arrow)"/>
+<text class="t" x="186.5" y="399" text-anchor="middle" dominant-baseline="central">成功或失败</text>
+<text class="ts" x="186.5" y="417" text-anchor="middle" dominant-baseline="central">result; SMS if failed</text>
+<line class="arr" x1="261" y1="427" x2="112" y2="427" marker-end="url(#arrow)"/>
+<text class="t" x="339.5" y="451" text-anchor="middle" dominant-baseline="central">回读限额、成交</text>
+<text class="ts" x="339.5" y="469" text-anchor="middle" dominant-baseline="central">read back limits</text>
+<line class="arr" x1="414" y1="479" x2="265" y2="479" marker-end="url(#arrow)"/>
+<text class="ts" x="40" y="522" dominant-baseline="central">虚线 = 文档没写任务怎么交给爬虫 / dashed = the task hand-off is not documented</text>
+</svg>
