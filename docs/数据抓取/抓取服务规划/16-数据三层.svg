@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="356" viewBox="0 0 680 356" role="img" style="max-width:100%;height:auto">
+<title>数据三层和写入归属 / Three data layers and who writes them</title>
+<desc>数据从左到右分三层：原始快照存文件，暂存表由抓取服务写，业务表由同步任务写，页面读业务表。同步任务按水位只取暂存表里变化过的行。映射表规定每张暂存表怎么同步：7 张按唯一键更新，10 张按范围整批覆盖，5 张自定义展开，另有 3 张主数据镜像只读。Data flows left to right: raw snapshots in files, staging tables written by the capture service, business tables written by the sync job, pages reading business tables. The sync job takes only staging rows changed since its cursor. The mapping table says how each staging table syncs: 7 by unique key, 10 by replacing a scope, 5 with custom expansion, plus 3 read-only master-data mirrors.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+<path class="ah" d="M2 1.5 L8 5 L2 8.5" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<style>
+text{font-family:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+.bg{fill:#ffffff}
+.t{font-size:14px;fill:#1a1a1a}
+.ts{font-size:12px;fill:#666666}
+.th{font-size:14px;font-weight:500;fill:#1a1a1a}
+.box{fill:#ffffff;stroke:rgba(11,11,11,.16);stroke-width:.5px}
+.dsh{fill:none;stroke:rgba(11,11,11,.4);stroke-width:.5px;stroke-dasharray:6 4}
+.ld{fill:none;stroke:rgba(11,11,11,.3);stroke-width:.5px;stroke-dasharray:3 3}
+.arr{fill:none;stroke:#666666;stroke-width:1.5px}
+.ah{stroke:#666666}
+.c-teal>rect,rect.c-teal{fill:#E1F5EE;stroke:#0F6E56;stroke-width:.5px}
+.c-teal>.th{fill:#085041}
+.c-teal>.ts{fill:#0F6E56}
+.c-coral>rect,rect.c-coral{fill:#FAECE7;stroke:#993C1D;stroke-width:.5px}
+.c-coral>.th{fill:#712B13}
+.c-coral>.ts{fill:#993C1D}
+.c-gray>rect,rect.c-gray{fill:#EFEFEF;stroke:#5E5E5E;stroke-width:.5px}
+.c-gray>.th{fill:#444444}
+.c-gray>.ts{fill:#5E5E5E}
+@media (prefers-color-scheme:dark){
+.bg{fill:#191919}
+.t,.th{fill:#efefef}
+.ts{fill:#9c9c9c}
+.box{fill:#1f1f1f;stroke:rgba(255,255,255,.16)}
+.dsh{stroke:rgba(255,255,255,.4)}
+.ld{stroke:rgba(255,255,255,.3)}
+.arr{stroke:#9c9c9c}
+.ah{stroke:#9c9c9c}
+.c-teal>rect,rect.c-teal{fill:#085041;stroke:#5DCAA5;stroke-width:.5px}
+.c-teal>.th{fill:#9FE1CB}
+.c-teal>.ts{fill:#5DCAA5}
+.c-coral>rect,rect.c-coral{fill:#712B13;stroke:#F0997B;stroke-width:.5px}
+.c-coral>.th{fill:#F5C4B3}
+.c-coral>.ts{fill:#F0997B}
+.c-gray>rect,rect.c-gray{fill:#444444;stroke:#B3B3B3;stroke-width:.5px}
+.c-gray>.th{fill:#D1D1D1}
+.c-gray>.ts{fill:#B3B3B3}
+}
+</style>
+<rect class="bg" width="680" height="356"/>
+<g class="c-gray">
+<rect class="" x="40" y="48" width="132" height="64" rx="8"/>
+<text class="th" x="106" y="71" text-anchor="middle" dominant-baseline="central">原始快照</text>
+<text class="ts" x="106" y="91" text-anchor="middle" dominant-baseline="central">files, replayable</text>
+</g>
+<g class="c-coral">
+<rect class="" x="196" y="48" width="132" height="64" rx="8"/>
+<text class="th" x="262" y="71" text-anchor="middle" dominant-baseline="central">暂存表</text>
+<text class="ts" x="262" y="91" text-anchor="middle" dominant-baseline="central">written by capture</text>
+</g>
+<g class="c-teal">
+<rect class="" x="352" y="48" width="132" height="64" rx="8"/>
+<text class="th" x="418" y="71" text-anchor="middle" dominant-baseline="central">业务表</text>
+<text class="ts" x="418" y="91" text-anchor="middle" dominant-baseline="central">written by sync job</text>
+</g>
+<g>
+<rect class="box" x="508" y="48" width="132" height="64" rx="8"/>
+<text class="th" x="574" y="71" text-anchor="middle" dominant-baseline="central">页面</text>
+<text class="ts" x="574" y="91" text-anchor="middle" dominant-baseline="central">pages</text>
+</g>
+<line class="arr" x1="174" y1="80" x2="194" y2="80" marker-end="url(#arrow)"/>
+<line class="arr" x1="330" y1="80" x2="350" y2="80" marker-end="url(#arrow)"/>
+<line class="arr" x1="486" y1="80" x2="506" y2="80" marker-end="url(#arrow)"/>
+<path class="arr" d="M418 112 L418 140 L262 140 L262 114" fill="none" marker-end="url(#arrow)"/>
+<text class="ts" x="340" y="160" text-anchor="middle" dominant-baseline="central">同步任务按水位只取变化过的行 / the sync job reads only rows changed since its cursor</text>
+<text class="th" x="40" y="200" dominant-baseline="central">映射表规定每张暂存表怎么同步 / how each staging table syncs</text>
+<g>
+<rect class="box" x="40" y="224" width="186" height="64" rx="8"/>
+<text class="th" x="133" y="247" text-anchor="middle" dominant-baseline="central">按唯一键更新</text>
+<text class="ts" x="133" y="267" text-anchor="middle" dominant-baseline="central">UPSERT, 7 tables</text>
+</g>
+<g>
+<rect class="box" x="247" y="224" width="186" height="64" rx="8"/>
+<text class="th" x="340" y="247" text-anchor="middle" dominant-baseline="central">按范围整批覆盖</text>
+<text class="ts" x="340" y="267" text-anchor="middle" dominant-baseline="central">REPLACE_SCOPE, 10 tables</text>
+</g>
+<g>
+<rect class="box" x="454" y="224" width="186" height="64" rx="8"/>
+<text class="th" x="547" y="247" text-anchor="middle" dominant-baseline="central">自定义展开</text>
+<text class="ts" x="547" y="267" text-anchor="middle" dominant-baseline="central">EXPAND, 5 tables</text>
+</g>
+<text class="ts" x="40" y="316" dominant-baseline="central">另有 3 张主数据镜像表只读，不同步 / 3 read-only master-data mirrors are read directly</text>
+</svg>

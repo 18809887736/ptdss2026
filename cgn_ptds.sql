@@ -1,17 +1,17 @@
 /*
  Navicat Premium Data Transfer
 
- Source Server         : 腾讯43.155.156.140_8.0
+ Source Server         : 10.0.0.159
  Source Server Type    : MySQL
- Source Server Version : 80046 (8.0.46)
- Source Host           : 43.155.156.140:13306
+ Source Server Version : 80043 (8.0.43-0kylin0.20.04.1+esm1k0.1)
+ Source Host           : 10.0.0.159:13306
  Source Schema         : cgn_ptds
 
  Target Server Type    : MySQL
- Target Server Version : 80046 (8.0.46)
+ Target Server Version : 80043 (8.0.43-0kylin0.20.04.1+esm1k0.1)
  File Encoding         : 65001
 
- Date: 30/12/2026 14:41:04
+ Date: 30/12/2026 15:07:48
 */
 
 SET NAMES utf8mb4;
